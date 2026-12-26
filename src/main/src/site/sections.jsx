@@ -6,8 +6,9 @@ import {
   Button, Container, ContactForm, IconBox, Pill, ProjectCard, Reveal, SectionHead, SmartLink, Stars, Title,
   contactChannels, phoneList, PhoneLinks, plain, telLink, useSection,
 } from './ui.jsx';
-import { Screen } from './mocks.jsx';
-import { CompareSlider } from './compare.jsx';
+import { BrowserFrame, Screen } from './mocks.jsx';
+import { CaseVisual, TypeBadge, typeIcon } from './casevisual.jsx';
+import { Showreel } from './showreel.jsx';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -322,22 +323,37 @@ export function Work({ service, title, subtitle, eyebrow }) {
   );
 }
 
-/* ================================================================== Featured case study */
+/* ================================================================== Case studies showcase */
 export function CaseStudyTeaser() {
   const { content } = useContent();
   const sec = useSection('casestudy');
   const list = visible(content.caseStudies);
-  const cs = list.find((c) => c.featured) || list[0];
+  const first = Math.max(0, list.findIndex((c) => c.featured));
+  const [pick, setPick] = useState(null);
+  const cs = list[pick ?? first];
   if (!cs) return null;
   return (
     <section className="bg-card py-24 lg:py-32">
       <Container>
         <SectionHead eyebrow={sec.eyebrow} title={sec.title} subtitle={sec.subtitle} side={list.length > 1 ? <Button to="/case-studies" variant="white" icon="arrow">All case studies</Button> : true} />
-        <Reveal className="grid items-center gap-10 rounded-[36px] rounded-tr-[110px] bg-gradient-to-br from-tint3/70 via-tint to-tint2 p-6 ring-1 ring-primary/10 sm:p-10 lg:grid-cols-[1fr_1.25fr]">
+        {list.length > 1 && (
+          <div className="no-scrollbar mb-6 flex gap-2 overflow-x-auto pb-1" role="tablist">
+            {list.map((c, i) => {
+              const on = c.id === cs.id;
+              return (
+                <button key={c.id} role="tab" aria-selected={on} onClick={() => setPick(i)} className={`flex shrink-0 items-center gap-2.5 rounded-2xl px-4 py-2.5 text-left transition ${on ? 'bg-night text-white shadow-soft' : 'bg-paper ring-1 ring-line hover:ring-ink/30'}`}>
+                  <span className={`grid size-8 place-items-center rounded-xl ${on ? 'bg-brand' : 'bg-card text-primary ring-1 ring-line'}`}><Icon name={typeIcon(c.type)} className="size-4" /></span>
+                  <span><span className={`block text-[11px] font-semibold uppercase tracking-wider ${on ? 'text-white/60' : 'text-muted'}`}>{c.type || 'Case study'}</span><span className="block text-sm font-semibold">{plain(c.client).split(' (')[0]}</span></span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+        <div key={cs.id} className="fade-in grid items-center gap-10 rounded-[36px] rounded-tr-[110px] bg-gradient-to-br from-tint3/70 via-tint to-tint2 p-6 ring-1 ring-primary/10 sm:p-10 lg:grid-cols-[1fr_1.25fr]">
           <div>
-            <span className="rounded-full bg-card px-3 py-1 text-xs font-semibold text-primary ring-1 ring-primary/15">{plain(cs.client)}</span>
+            <div className="flex flex-wrap items-center gap-2"><TypeBadge type={cs.type} /><span className="rounded-full bg-card px-3 py-1 text-xs font-semibold text-primary ring-1 ring-primary/15">{plain(cs.client)}</span></div>
             <h3 className="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl"><Title text={cs.title} /></h3>
-            <p className="mt-4 leading-relaxed text-muted">{cs.intro}</p>
+            <p className="mt-4 line-clamp-4 leading-relaxed text-muted">{cs.intro}</p>
             <div className="mt-6 grid grid-cols-3 gap-3">
               {(cs.results || []).slice(0, 3).map((r) => (
                 <div key={r.label} className="rounded-2xl bg-card p-4 ring-1 ring-line"><div className="text-2xl font-semibold text-brand">{r.badge || r.after}</div><div className="mt-1 text-xs text-muted">{r.label}</div></div>
@@ -345,11 +361,8 @@ export function CaseStudyTeaser() {
             </div>
             <Button to={`/case-study/${cs.id}`} icon="arrow" className="mt-7">Read the full case study</Button>
           </div>
-          <div>
-            <CompareSlider compare={cs.compare} />
-            <p className="mt-3 text-center text-xs text-muted">Drag the handle to compare before and after.</p>
-          </div>
-        </Reveal>
+          <div className="min-w-0"><CaseVisual cs={cs} /></div>
+        </div>
       </Container>
     </section>
   );
@@ -699,8 +712,44 @@ export function Contact({ source }) {
   );
 }
 
+/* Live demo websites: full sites we built for different industries, each opens in a new tab. */
+export const isLiveDemo = (p) => (p.url || '').startsWith('/demos/') || p.urlLabel === 'Live demo';
+export function LiveDemos({ title, subtitle, eyebrow, className = 'bg-paper' }) {
+  const { content } = useContent();
+  const sec = useSection('demos');
+  const list = visible(content.projects).filter((p) => p.url && isLiveDemo(p));
+  if (!list.length) return null;
+  return (
+    <section className={`${className} py-24 lg:py-28`}>
+      <Container>
+        <SectionHead eyebrow={eyebrow || sec.eyebrow || 'Live demos'} title={title || sec.title || 'Click around *real websites* we built'} subtitle={subtitle ?? sec.subtitle} />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((p, i) => (
+            <Reveal key={p.id} delay={(i % 3) * 80}>
+              <a href={p.url} target="_blank" rel="noreferrer" className="group block">
+                <BrowserFrame url={p.domain || p.id} className="transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
+                  <div className="aspect-[16/10]"><Screen image={p.image} mock={p.mock} alt={p.title} /></div>
+                </BrowserFrame>
+                <div className="mt-4 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-primary">{p.category}{p.country ? ` · ${p.country}` : ''}</div>
+                    <div className="mt-1 font-display text-lg font-semibold leading-snug">{p.title}</div>
+                  </div>
+                  <span className="mt-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-tint px-3 py-1.5 text-xs font-semibold text-primary transition group-hover:bg-brand group-hover:text-white">
+                    <span className="size-1.5 rounded-full bg-emerald-500" />{p.urlLabel || 'Live demo'}<Icon name="arrowUpRight" className="size-3.5" />
+                  </span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 export const HOME_SECTIONS = {
-  clients: Clients, services: Services, ai: AiShowcase, products: Products, solutions: Solutions, work: Work, casestudy: CaseStudyTeaser,
+  clients: Clients, showreel: Showreel, services: Services, ai: AiShowcase, products: Products, solutions: Solutions, work: Work, demos: LiveDemos, casestudy: CaseStudyTeaser,
   why: Why, process: Process, testimonials: Testimonials, about: AboutShort, founder: Founder, tech: Tech, pricing: PricingTeaser,
   faq: Faq, cta: Cta, contact: Contact,
 };

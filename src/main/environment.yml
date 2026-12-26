@@ -1,13 +1,22 @@
-# Conda environment for the Q1 Solution website.
-# Keeps Node.js inside its own environment, separate from the rest of the system.
+# Conda environment for the Q1 Solution website and its media tools.
+# Keeps Node.js and Python (voice + music for the About film, QR codes for the business cards) inside one
+# environment, separate from the rest of the system.
 #
 #   conda env create -f environment.yml
-#   conda activate venv-qonesolution
+#   conda activate venv_qonesolution
 #   npm ci
 #
 # npm packages are installed into ./node_modules (inside the project), not globally.
-name: venv-qonesolution
+name: venv_qonesolution
 channels:
   - conda-forge
 dependencies:
   - nodejs=22
+  - python=3.11
+  - numpy
+  - scipy
+  - pip
+  - pip:
+      - kokoro-onnx        # offline English voice-over (model files go in ../../media/voices)
+      - soundfile
+      - qrcode[pil]        # QR codes on the business cards

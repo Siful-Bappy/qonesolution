@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bazaro · Online shopping, thousands of sellers</title>
+<meta name="description" content="Bazaro multi-vendor marketplace. Demo website designed and developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f85606'/><text x='16' y='23' text-anchor='middle' font-family='Arial' font-weight='900' font-size='19' fill='white'>b</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="util"><a href="#">Save more on app</a><a href="#sell">Sell on Bazaro</a><a href="#">Customer care</a><a href="#">Track my order</a><a href="#">Login</a><a href="#">Sign up</a></div>
+<header class="top">
+  <a class="logo" href="#">bazaro</a>
+  <div class="search"><input id="q" placeholder="Search in Bazaro"><button id="qb" aria-label="Search">⌕</button></div>
+  <button class="cart" data-open-cart aria-label="Cart">🛒<b data-cart-count>0</b></button>
+</header>
+
+<main class="wrap">
+  <section class="first">
+    <aside class="side"><a href="#" data-cat="Electronics">Electronic Devices</a><a href="#" data-cat="Electronics">Electronic Accessories</a><a href="#" data-cat="Fashion">Women’s & Girls’ Fashion</a><a href="#" data-cat="Fashion">Men’s & Boys’ Fashion</a><a href="#" data-cat="Home">Home & Lifestyle</a><a href="#" data-cat="Beauty">Health & Beauty</a><a href="#" data-cat="Grocery">Groceries & Pets</a><a href="#" data-cat="Sports">Sports & Outdoor</a><a href="#" data-cat="Home">Babies & Toys</a></aside>
+    <div class="slider" id="slider">
+      <div class="slide on" style="--a:#f85606;--b:#ff9a3c"><small>11.11 MEGA SALE</small><h1>Up to 80% off</h1><p>Free delivery · Vouchers up to ৳1,111</p><button class="b">Shop now</button><div class="sart" data-art="m-phone"></div></div>
+      <div class="slide" style="--a:#7c3aed;--b:#ec4899"><small>FASHION WEEK</small><h1>Styles from ৳199</h1><p>2,000+ brands · Easy returns</p><button class="b">Explore</button><div class="sart" data-art="m-shirt"></div></div>
+      <div class="slide" style="--a:#059669;--b:#84cc16"><small>GROCERY DAYS</small><h1>Fresh, fast, cheaper</h1><p>Delivered in 2 hours in Dhaka</p><button class="b">Order now</button><div class="sart" data-art="m-leaf"></div></div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="app"><b>Download the Bazaro app</b><p>⭐ 4.8 rated · Exclusive app deals</p><div class="qr">▦</div><div class="stores"><span>App Store</span><span>Google Play</span></div></div>
+  </section>
+
+  <section class="vouchers"><div class="v"><b>৳150 OFF</b>Min. spend ৳999<button data-v>Collect</button></div><div class="v"><b>FREE SHIPPING</b>On all orders today<button data-v>Collect</button></div><div class="v"><b>10% bKash</b>Cashback up to ৳200<button data-v>Collect</button></div><div class="v"><b>৳300 OFF</b>New users · Min. ৳1,500<button data-v>Collect</button></div></section>
+
+  <section class="box">
+    <div class="bh"><h2>Flash Sale</h2><div class="cd">On sale now · Ending in <b id="h">00</b><b id="m">00</b><b id="s">00</b></div><a href="#all" class="more">SHOP ALL PRODUCTS</a></div>
+    <div class="flash" id="flash"></div>
+  </section>
+
+  <section class="box">
+    <div class="bh"><h2>Categories</h2></div>
+    <div class="catgrid" id="catgrid"></div>
+  </section>
+
+  <section class="box">
+    <div class="bh"><h2>Bazaro Mall</h2><span class="sub">100% authentic · 15-day returns · Free delivery</span></div>
+    <div class="mall"><a>Nova Official</a><a>Urban Thread</a><a>FreshCart</a><a>Aurelle</a><a>HomeNest</a><a>KidZone</a><a>SportMax</a><a>TechPoint</a></div>
+  </section>
+
+  <section class="box" id="all">
+    <div class="bh"><h2 id="jt">Just For You</h2></div>
+    <div class="jfy" id="jfy"></div>
+  </section>
+
+  <section class="sell" id="sell"><div><h2>Start selling to 12 million customers</h2><p>Open your shop in 10 minutes. Seller Centre, fast payouts, nationwide delivery.</p></div><form data-demo-form="form"><input required placeholder="Shop name"><input required placeholder="Phone number"><button class="b">Become a seller</button></form></section>
+</main>
+
+<footer class="foot"><div class="cols"><div><b>Customer care</b><a href="#">Help center</a><a href="#">How to buy</a><a href="#">Returns & refunds</a></div><div><b>Bazaro</b><a href="#">About us</a><a href="#">Careers</a><a href="#sell">Sell on Bazaro</a></div><div><b>Payment methods</b><p>Cash on delivery · bKash · Nagad · Visa · Mastercard</p></div></div><p class="small">© Bazaro (demo brand). Prices and sellers are fictional.</p><div data-q1-credit></div></footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

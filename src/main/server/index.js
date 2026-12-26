@@ -291,6 +291,8 @@ if (IS_PROD) {
   const indexHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
   const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  // Demo websites (copied into dist/demos at build time) are plain static sites with their own index.html.
+  app.use('/demos', express.static(path.join(DIST, 'demos'), { maxAge: '1h' }));
   app.use(express.static(DIST, { index: false, maxAge: '1y', immutable: true }));
   app.get(/.*/, (req, res) => {
     const s = getContent().settings;

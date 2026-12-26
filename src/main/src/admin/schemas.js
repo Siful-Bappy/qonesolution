@@ -3,10 +3,8 @@
 const HL = 'Wrap a word in *stars* to colour it, e.g. Real problems, *measurable results*.';
 
 // Illustrated screens shown until a real screenshot is uploaded.
-export const MOCK_OPTIONS = [
-  ['inbox-ai', 'AI chat inbox'], ['inbox-old', 'Old, overloaded inbox'], ['erp', 'ERP dashboard'], ['sheet-old', 'Old spreadsheet'],
-  ['workflow', 'Automation workflow'], ['invoice-old', 'Paper invoices'], ['site', 'Website'], ['mobile', 'Mobile app'], ['cloud', 'Cloud monitoring'], ['baccarat', 'Baccarat table'],
-];
+import { MOCK_OPTIONS } from '../site/mockList.js';
+export { MOCK_OPTIONS };
 const mock = (key, label) => ({ key, label, type: 'select', options: MOCK_OPTIONS, hint: 'Used when no image is uploaded.' });
 
 const link = (key, label) => ({ key, label, type: 'group', fields: [{ key: 'label', label: 'Button text' }, { key: 'href', label: 'Link', hint: 'e.g. /contact, /portfolio, /#solutions or https://…' }] });
@@ -115,12 +113,16 @@ export const productSchema = [
   { key: 'notice', label: 'Notice box (optional)', type: 'textarea', rows: 2, hint: 'E.g. legal or usage notes. Leave empty to hide.' },
   { key: 'details', label: 'More details (product page)', type: 'markdown', hint: 'Use ## for headings and - for lists.' },
   { key: 'url', label: 'Product website (optional)', wide: true },
+  { type: 'heading', label: 'Live demo' },
+  { key: 'demo', label: 'Animated demo on the product page', type: 'select', options: [['', 'None'], ['baccarat', 'Baccarat table (deals real hands)'], ['erp-flow', 'ERP data flow']] },
+  { key: 'demoTitle', label: 'Demo heading', hint: HL }, { key: 'demoText', label: 'Text under the demo heading', type: 'textarea', rows: 2 },
 ];
 
 export const projectSchema = (services, caseStudies = []) => [
   { key: 'title', label: 'Project name' },
   { key: 'id', label: 'Page address', hint: '/portfolio/<this>' },
   { key: 'client', label: 'Client' },
+  { key: 'country', label: 'Country', placeholder: 'United Kingdom' },
   { key: 'category', label: 'Category (portfolio filter)', placeholder: 'AI Agent, ERP, Web App…' },
   { key: 'service', label: 'Service (shows on that service page)', type: 'select', options: services.map((s) => [s.id, s.title]) },
   { key: 'featured', label: 'Featured', type: 'toggle', toggleLabel: 'Show first on the home page' },
@@ -133,7 +135,9 @@ export const projectSchema = (services, caseStudies = []) => [
   { key: 'results', label: 'Results', type: 'items', addLabel: 'Add result', fields: [{ key: 'value', label: 'Value, e.g. 3.2×' }, { key: 'label', label: 'Label' }] },
   { key: 'challenge', label: 'The challenge', type: 'textarea' },
   { key: 'solution', label: 'What we built', type: 'textarea' },
-  { key: 'url', label: 'Live link (optional)', wide: true },
+  { key: 'url', label: 'Live link (optional)', hint: 'A live website or a demo site.' },
+  { key: 'urlLabel', label: 'Live link button text', placeholder: 'Visit site / Live demo' },
+  { key: 'sample', label: 'Sample entry', type: 'toggle', toggleLabel: 'Sample text: replace with a real project before launch' },
 ];
 
 export const clientSchema = [
@@ -238,6 +242,7 @@ export const caseStudySchema = [
   { type: 'heading', label: 'Top of the page' },
   { key: 'client', label: 'Client name (short)', placeholder: 'ShopDesk (fashion retail)' },
   { key: 'id', label: 'Page address', hint: '/case-study/<this>' },
+  { key: 'type', label: 'Type of story', placeholder: 'Website redesign, Speed & performance, AI agent…', hint: 'Shown as a badge and used for the filter on the case studies page.' },
   { key: 'title', label: 'Headline', wide: true, hint: HL },
   { key: 'intro', label: 'Intro', type: 'textarea' },
   { key: 'tags', label: 'Tags', type: 'list' },
@@ -256,6 +261,15 @@ export const caseStudySchema = [
     { key: 'url', label: 'Address shown in the browser frame', wide: true },
   ] },
   { key: 'highlights', label: 'Highlight cards', type: 'items', addLabel: 'Add highlight', fields: [{ key: 'title', label: 'Title' }, { key: 'text', label: 'Text', wide: true }] },
+
+  { key: 'speed', label: 'Speed test (for speed stories; leave empty otherwise)', type: 'group', fields: [
+    mock('beforeMock', 'Before screen'), { key: 'beforeImage', label: 'Before screenshot', type: 'image' },
+    mock('afterMock', 'After screen'), { key: 'afterImage', label: 'After screenshot', type: 'image' },
+    { key: 'beforeTime', label: 'Load time before (seconds)', type: 'number' }, { key: 'afterTime', label: 'Load time after (seconds)', type: 'number' },
+    { key: 'beforeScore', label: 'Score before (0–100)', type: 'number' }, { key: 'afterScore', label: 'Score after (0–100)', type: 'number' },
+    { key: 'url', label: 'Address in the browser frame' },
+    { key: 'vitals', label: 'Measurements', type: 'items', addLabel: 'Add measurement', fields: [{ key: 'short', label: 'Short name, e.g. LCP' }, { key: 'label', label: 'Full name' }, { key: 'before', label: 'Before' }, { key: 'after', label: 'After' }] },
+  ] },
 
   { type: 'heading', label: 'Step by step' },
   { key: 'pagesEyebrow', label: 'Small label' }, { key: 'pagesTitle', label: 'Heading', hint: HL },
@@ -324,4 +338,58 @@ export const hireSchema = [
   { type: 'heading', label: 'Questions' },
   txt('faqTitle', 'Heading', { hint: HL }),
   { key: 'faqs', label: 'Questions', type: 'items', addLabel: 'Add question', fields: [{ key: 'q', label: 'Question', wide: true }, { key: 'a', label: 'Answer', type: 'textarea', rows: 2, wide: true }] },
+];
+
+export const SCENE_OPTIONS = [['intro', 'Intro: years counter'], ['web', 'Websites & redesign'], ['shop', 'E-commerce'], ['mobile', 'Mobile apps'], ['ai', 'AI agent chat'], ['erp', 'ERP / business software'], ['tracking', 'Tracking & analytics'], ['cloud', 'Cloud & security'], ['outro', 'Ending: call to action']];
+export const showreelSchema = [
+  { key: 'years', label: 'Years of experience (counter)', type: 'number' },
+  { key: 'stats', label: 'Numbers (intro scene and next to the player)', type: 'items', addLabel: 'Add number', fields: [{ key: 'value', label: 'Value, e.g. 120+' }, { key: 'label', label: 'Label' }] },
+  { key: 'chips', label: 'Service words on the last scene', type: 'list' },
+  { key: 'scenes', label: 'Scenes (about 5.6 seconds each)', type: 'items', addLabel: 'Add scene', fields: [
+    { key: 'kind', label: 'Animation', type: 'select', options: SCENE_OPTIONS },
+    { key: 'label', label: 'Small label / button text' },
+    { key: 'title', label: 'Heading', wide: true },
+    { key: 'text', label: 'Text', type: 'textarea', rows: 2, wide: true },
+  ] },
+  { type: 'heading', label: 'Real video (optional)' },
+  { key: 'videoUrl', label: 'Video link', wide: true, hint: 'An .mp4 link or a YouTube/Vimeo embed link. When filled, it replaces the animation.' },
+  { key: 'poster', label: 'Video cover image', type: 'image' },
+];
+
+export const FILM_OPTIONS = [
+  ['logo', 'Logo reveal'], ['story', 'Who we are (text over the office)'], ['office', 'Offices: Dhaka lobby, Dhaka floor, Narayanganj floor'], ['korea', 'South Korea client office (Seoul at night + client call)'], ['founder', 'Founder: client visits from Dhaka on the map'], ['build', 'What we build (5 parts: web, apps, speed, chatbots, automation)'], ['saas', 'Our products (ERP + AI vision)'], ['world', 'World map with offices and countries'],
+  ['work', 'Selected work (product videos or scrolling screenshots)'], ['improve', 'Before / after and speed'], ['solutions', 'Services grid'], ['numbers', 'Big numbers'], ['outro', 'Closing with contacts'],
+];
+export const filmSchema = [
+  { key: 'enabled', label: 'Show the film on the About page', type: 'toggle' },
+  { key: 'eyebrow', label: 'Small label above the title' },
+  { key: 'title', label: 'Title (wrap words in *stars* to colour them)', wide: true },
+  { key: 'subtitle', label: 'Text under the title', type: 'textarea', rows: 2, wide: true },
+  { key: 'site', label: 'Website shown at the end, e.g. qonesolution.com' },
+  { key: 'chapters', label: 'Chapters (each has a fixed animation; change its texts, order or hide it)', type: 'items', addLabel: 'Add chapter', fields: [
+    { key: 'kind', label: 'Animation', type: 'select', options: FILM_OPTIONS },
+    { key: 'label', label: 'Chapter name' },
+    { key: 'title', label: 'Heading', wide: true },
+    { key: 'text', label: 'Text', type: 'textarea', rows: 2, wide: true },
+    { key: 'voice', label: 'Voice-over (English, what the narrator says)', type: 'textarea', rows: 3, wide: true },
+  ] },
+  { type: 'heading', label: 'Voice-over' },
+  { key: 'voiceNote', type: 'note', label: 'After changing a voice-over text, rebuild the sound once on the computer: conda run -n venv_qonesolution python scripts/media/build-film-audio.py. Until then the old sound plays and chapter timings stay as they were.' },
+  { type: 'heading', label: 'Founder chapter' },
+  { key: 'founderName', label: 'Founder name (shown on the founder chapter)' },
+  { type: 'heading', label: 'Selected work' },
+  { key: 'shots', label: 'Projects for “Selected work” (a screen recording, or a tall full-page screenshot about 900 px wide)', type: 'items', addLabel: 'Add project', fields: [
+    { key: 'video', label: 'Screen recording (.mp4 link, e.g. /film/clip-aurelle.mp4)', wide: true },
+    { key: 'from', label: 'Start the recording at (seconds)', type: 'number' },
+    { key: 'image', label: 'Screenshot (used when there is no recording)', type: 'image' },
+    { key: 'title', label: 'Project name' },
+    { key: 'caption', label: 'Small line, e.g. E-commerce · Beauty' },
+    { key: 'url', label: 'Address shown in the browser bar' },
+    { key: 'ratio', label: 'Height ÷ width of the screenshot (for the scroll)', type: 'number' },
+  ] },
+  { key: 'countries', label: 'Client countries on the world map (English names, e.g. United Kingdom)', type: 'list' },
+  { key: 'stats', label: 'Numbers (leave empty to use the showreel numbers)', type: 'items', addLabel: 'Add number', fields: [{ key: 'value', label: 'Value, e.g. 120+' }, { key: 'label', label: 'Label' }] },
+  { type: 'heading', label: 'Real video (optional)' },
+  { key: 'videoUrl', label: 'Video link', wide: true, hint: 'An .mp4 link or a YouTube/Vimeo embed link. When filled, it replaces the animated film.' },
+  { key: 'poster', label: 'Video cover image', type: 'image' },
 ];

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sattva Yoga Studio · Breathe. Move. Return to yourself.</title>
+<meta name="description" content="Sattva Yoga studio. Demo website designed and developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%235b6b4e'/><path d='M16 7c3 4 3 8 0 12-3-4-3-8 0-12zM7 15c4 0 7 2 9 5-4 1-7 0-9-5zm18 0c-4 0-7 2-9 5 4 1 7 0 9-5z' fill='%23f3ede2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32"><path d="M16 5c3.5 4.5 3.5 9 0 13.5-3.5-4.5-3.5-9 0-13.5zM5 14c4.5 0 8 2.3 10.5 6-4.5 1.2-8.2 0-10.5-6zm22 0c-4.5 0-8 2.3-10.5 6 4.5 1.2 8.2 0 10.5-6z" fill="currentColor"/><path d="M6 24h20" stroke="currentColor" stroke-width="1.6"/></svg>Sattva</a>
+  <nav><a href="#schedule">Schedule</a><a href="#styles">Classes</a><a href="#pricing">Memberships</a><a href="#retreat">Retreats</a><a href="#online">Online</a></nav>
+  <a class="btn sm" href="#pricing">First week free</a>
+</header>
+
+<section class="hero">
+  <div class="hero-txt">
+    <span class="eyebrow">Yoga · Breathwork · Meditation — Bali & online</span>
+    <h1>Breathe. Move.<br><em>Return to yourself.</em></h1>
+    <p>A calm, light-filled studio with 42 classes a week for every body. New here? Your first week of unlimited classes is on us.</p>
+    <div class="row"><a class="btn" href="#schedule">See today’s classes</a><a class="btn ghost" href="#online">Try an online class</a></div>
+    <div class="stats"><div><b>4.9★</b><span>1,200+ reviews</span></div><div><b>42</b><span>classes / week</span></div><div><b>11</b><span>certified teachers</span></div></div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 480 520" class="pose">
+      <defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c48d"/><stop offset="1" stop-color="#e59c6b"/></linearGradient></defs>
+      <rect width="480" height="520" rx="240" fill="#e8dfcf"/>
+      <circle cx="240" cy="210" r="120" fill="url(#sun)" class="sunc"/>
+      <path d="M0 360q120-60 240-10t240-20v190H0z" fill="#a9b394"/><path d="M0 410q140-50 260 0t220-10v120H0z" fill="#7d8b69"/>
+      <g fill="#3d3a33" class="figure">
+        <circle cx="240" cy="200" r="20"/>
+        <path d="M240 222c-14 0-22 10-22 26v58c0 6 4 10 10 10h24c6 0 10-4 10-10v-58c0-16-8-26-22-26z"/>
+        <path d="M222 236L170 160l-10 6 50 84z"/><path d="M258 236l52-76 10 6-50 84z"/>
+        <path d="M222 310c-40 6-70 16-80 34l8 10c18-12 44-18 82-20z"/><path d="M258 310c40 6 70 16 80 34l-8 10c-18-12-44-18-82-20z"/>
+        <ellipse cx="240" cy="352" rx="120" ry="8" opacity=".2"/>
+      </g>
+    </svg>
+    <div class="chip c1"><b>Sunrise Vinyasa</b><span>6:30 am · 5 spots left</span></div>
+    <div class="chip c2"><span class="dot"></span><b>Live now</b><span>Yin & Sound Bath</span></div>
+  </div>
+</section>
+
+<section class="sec" id="schedule">
+  <div class="head"><div><span class="eyebrow">Weekly schedule</span><h2>Find your class</h2></div>
+    <div class="filters" id="levelF"><button class="on" data-lv="">All levels</button><button data-lv="Beginner">Beginner</button><button data-lv="All levels">Open</button><button data-lv="Intermediate">Intermediate</button></div></div>
+  <div class="days" id="days"></div>
+  <div class="slots" id="slots"></div>
+</section>
+
+<section class="sec styles" id="styles">
+  <div class="head"><div><span class="eyebrow">Our classes</span><h2>Something for every day</h2></div></div>
+  <div class="sgrid" id="sgrid"></div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="head center"><div><span class="eyebrow">Memberships</span><h2>Simple, honest pricing</h2></div>
+    <div class="toggle"><button class="on" data-bill="m">Monthly</button><button data-bill="y">Yearly <i>save 20%</i></button></div></div>
+  <div class="plans" id="plans"></div>
+</section>
+
+<section class="retreat" id="retreat">
+  <div class="rart"><svg viewBox="0 0 600 420"><rect width="600" height="420" fill="#cfd9c4"/><circle cx="470" cy="110" r="60" fill="#f3d9a8"/><path d="M0 260q150-90 300-30t300-40v230H0z" fill="#8fa27e"/><path d="M0 310q180-60 320-10t280-10v130H0z" fill="#5d7050"/><path d="M90 300v-90m0 0q-30 10-50 0m50 0q30 10 50 0m-50-20q-20-30-50-30m50 30q20-30 50-30" stroke="#3b4a33" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="0" y="360" width="600" height="60" fill="#6fa3b5" opacity=".6"/></svg></div>
+  <div class="rtxt"><span class="eyebrow">Retreat · 14–20 March 2027</span><h2>7 days of silence, surf and sunrise practice in Uluwatu</h2><ul><li>Two classes a day + guided meditation</li><li>Plant-based meals by our in-house chef</li><li>Ocean-view rooms, all levels welcome</li></ul><div class="row"><b class="price">from $1,290</b><span class="left">Only 6 of 16 places left</span></div><button class="btn" data-book="Uluwatu Silent Retreat · 14–20 March 2027">Reserve my place</button></div>
+</section>
+
+<section class="sec online" id="online">
+  <div class="head"><div><span class="eyebrow">Sattva Online</span><h2>Practice from anywhere</h2></div><a class="btn ghost" href="#pricing">Included in Unlimited</a></div>
+  <div class="vids" id="vids"></div>
+</section>
+
+<section class="sec teachers">
+  <div class="head"><div><span class="eyebrow">Teachers</span><h2>Guided by people who care</h2></div></div>
+  <div class="tgrid" id="tgrid"></div>
+</section>
+
+<section class="news"><h2>A little calm in your inbox</h2><p>One short email a week: the schedule, a 5-minute practice and studio news.</p><form data-demo-form="form"><input type="email" required placeholder="Your email"><button class="btn">Subscribe</button></form></section>
+
+<footer class="foot"><a class="logo" href="#"><svg viewBox="0 0 32 32"><path d="M16 5c3.5 4.5 3.5 9 0 13.5-3.5-4.5-3.5-9 0-13.5zM5 14c4.5 0 8 2.3 10.5 6-4.5 1.2-8.2 0-10.5-6zm22 0c-4.5 0-8 2.3-10.5 6 4.5 1.2 8.2 0 10.5-6z" fill="currentColor"/></svg>Sattva</a><p>Jl. Pantai Batu Bolong, Canggu · Open daily 6am – 9pm</p><p class="small">© Sattva Yoga Studio (demo brand). Classes, teachers and prices are illustrative.</p><div data-q1-credit></div></footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

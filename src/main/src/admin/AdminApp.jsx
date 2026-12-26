@@ -42,9 +42,9 @@ function Login({ onIn }) {
 /* ------------------------------------------------------------------ Navigation */
 const NAV = [
   { group: '', items: [['', 'Overview', 'home'], ['leads', 'Enquiries', 'inbox']] },
-  { group: 'Home page', items: [['hero', 'Hero', 'sparkles'], ['sections', 'Sections & order', 'grid'], ['ai-demo', 'AI chat demo', 'bot'], ['solutions', 'Solution finder', 'help'], ['why', 'Why us & process', 'check'], ['tech', 'Tech stack', 'cpu']] },
+  { group: 'Home page', items: [['hero', 'Hero', 'sparkles'], ['sections', 'Sections & order', 'grid'], ['showreel', 'Showreel video', 'sparkles'], ['ai-demo', 'AI chat demo', 'bot'], ['solutions', 'Solution finder', 'help'], ['why', 'Why us & process', 'check'], ['tech', 'Tech stack', 'cpu']] },
   { group: 'Content', items: [['case-studies', 'Case studies', 'file'], ['services', 'Services', 'layers'], ['products', 'Products', 'cart'], ['portfolio', 'Portfolio', 'briefcase'], ['clients', 'Client logos', 'star'], ['testimonials', 'Testimonials', 'quote'], ['pricing', 'Pricing', 'tag'], ['faqs', 'FAQ', 'help']] },
-  { group: 'Company', items: [['about', 'About & founder', 'info'], ['team', 'Team', 'users'], ['hire', 'Hire Us page', 'rocket'], ['careers', 'Careers', 'briefcase'], ['pages', 'Legal pages', 'file']] },
+  { group: 'Company', items: [['about', 'About & founder', 'info'], ['film', 'About film (video)', 'sparkles'], ['team', 'Team', 'users'], ['hire', 'Hire Us page', 'rocket'], ['careers', 'Careers', 'briefcase'], ['pages', 'Legal pages', 'file']] },
   { group: 'System', items: [['media', 'Media library', 'image'], ['settings', 'Settings', 'settings']] },
 ];
 
@@ -94,6 +94,8 @@ function launchChecklist(c) {
     ['Real testimonials (names)', !c.testimonials.some((t) => t.name === 'Client name' && t.visible !== false)],
     ['Team members', !c.team.some((m) => /^team member$/i.test(m.name) && m.visible !== false)],
     ['Founder name', !/^founder name$/i.test(c.about.founder?.name || '')],
+    ['Sample portfolio projects replaced with real work', !(c.projects || []).some((x) => x.visible !== false && x.sample)],
+    ['Sample case studies replaced with real stories', !(c.caseStudies || []).some((x) => x.visible !== false && x.sample)],
     ['Case study quotes (client names)', !(c.caseStudies || []).some((x) => x.visible !== false && x.testimonial?.name === 'Client name')],
     ['Portfolio screenshots (optional)', c.projects.filter((p) => p.visible !== false).every((p) => p.image)],
     ['Client logos', c.clients.filter((x) => x.visible !== false).every((x) => x.logo)],
@@ -255,7 +257,7 @@ function NotesBox({ lead, onSave }) {
 }
 
 /* ------------------------------------------------------------------ Home sections */
-const SECTION_NAMES = { clients: 'Client logos', services: 'Services', ai: 'AI showcase (chat demo)', products: 'Products', solutions: 'Solution finder', work: 'Portfolio carousel', casestudy: 'Case study preview', about: 'About us (short)', founder: 'Founder message', why: 'Why us', process: 'How we work', testimonials: 'Testimonials', tech: 'Tech stack', pricing: 'Pricing preview', faq: 'FAQ', cta: 'Call to action banner', contact: 'Contact form' };
+const SECTION_NAMES = { clients: 'Client logos', showreel: 'Showreel (animated video)', services: 'Services', ai: 'AI showcase (chat demo)', products: 'Products', solutions: 'Solution finder', work: 'Portfolio carousel', demos: 'Live demo websites', casestudy: 'Case study preview', about: 'About us (short)', founder: 'Founder message', why: 'Why us', process: 'How we work', testimonials: 'Testimonials', tech: 'Tech stack', pricing: 'Pricing preview', faq: 'FAQ', cta: 'Call to action banner', contact: 'Contact form' };
 
 function SectionsEditor() {
   const d = useDraft('sections');
@@ -453,6 +455,8 @@ export default function AdminApp() {
             <Route path="leads" element={<Leads leads={leads} setLeads={setLeads} />} />
             <Route path="hero" element={<ObjectEditor contentKey="hero" title="Hero" subtitle="The first thing visitors see on the home page. The headline is first part + coloured word(s) + last part." schema={S.heroSchema} preview="/" />} />
             <Route path="sections" element={<SectionsEditor />} />
+            <Route path="film" element={<ObjectEditor contentKey="film" title="About film" subtitle="The documentary-style film on the About page: logo, who we are, the office, the world map, your work, before/after, services, numbers and contacts. Change texts, screenshots, countries and chapter order, or paste a real video link." schema={S.filmSchema} preview="/about" />} />
+            <Route path="showreel" element={<ObjectEditor contentKey="showreel" title="Showreel" subtitle="The animated “video” on the home, services, about and Hire Us pages. Each scene has a fixed animation; change its texts, order or hide it. Paste a real video link to show a video instead." schema={S.showreelSchema} preview="/" />} />
             <Route path="ai-demo" element={<ObjectEditor contentKey="aiDemo" title="AI chat demo" subtitle="The animated WhatsApp conversation in the AI section of the home page." schema={S.aiDemoSchema} preview="/" />} />
             <Route path="solutions" element={<CollectionEditor contentKey="solutions" title="Solution finder" subtitle="Goals the visitor can pick, and what you recommend for each." schema={S.solutionSchema(services)} hasVisible={false} display={(x) => ({ title: x.goal, subtitle: x.title, icon: 'help' })} blank={{ goal: 'New goal', title: '', points: [], service: '' }} preview="/" />} />
             <Route path="why" element={<WhyProcess />} />

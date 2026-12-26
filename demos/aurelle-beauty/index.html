@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelle · Clean skincare & beauty</title>
+<meta name="description" content="Aurelle clean skincare and makeup. Demo website designed and developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23b4846c'/><text x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='18' fill='white'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="promo">Free shipping over $50 · Cruelty-free & vegan · 30-day happy-skin guarantee</div>
+<header class="nav">
+  <nav class="links"><a href="#shop">Shop</a><a href="#concerns">Skin concerns</a><a href="#routine">Routines</a><a href="#ingredients">Ingredients</a></nav>
+  <a class="logo" href="#">Aurelle</a>
+  <div class="icons">
+    <button class="pill-btn" data-quiz>Skin quiz</button>
+    <button aria-label="Search">⌕</button>
+    <button aria-label="Cart" data-open-cart class="cart">Bag <span data-cart-count>0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text" data-reveal>
+    <p class="eyebrow">New · Barrier Repair Collection</p>
+    <h1>Skin, but <em>calmer</em>, brighter and happier.</h1>
+    <p class="lead">Clinically tested formulas with ingredients your skin understands. Made for humid summers, dry winters and everything in between.</p>
+    <div class="row"><a class="btn" href="#shop">Shop bestsellers</a><button class="btn ghost" data-quiz>Find my routine</button></div>
+    <div class="trust"><span>★ 4.8</span> from 12,400 reviews · Dermatologist approved</div>
+  </div>
+  <div class="hero-art" data-reveal>
+    <div class="big" data-art="serum-glow"></div>
+    <div class="small" data-art="cream-barrier"></div>
+    <div class="tag"><b>-38%</b> redness in 4 weeks*</div>
+  </div>
+</section>
+
+<section class="press"><span>As seen in</span><b>VOGUE</b><b>ELLE</b><b>Allure</b><b>Harper’s</b><b>Byrdie</b></section>
+
+<section class="sec" id="shop">
+  <div class="head"><h2>Bestsellers</h2><div class="tabs" role="tablist"><button class="on" data-tab="all">All</button><button data-tab="Skincare">Skincare</button><button data-tab="Makeup">Makeup</button><button data-tab="Fragrance">Fragrance</button></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec concerns" id="concerns">
+  <div class="head"><h2>Shop by skin concern</h2><p>Tell us what bothers you. We’ll show what helps.</p></div>
+  <div class="chips">
+    <button data-concern="Acne">Breakouts</button><button data-concern="Dryness">Dryness</button><button data-concern="Glow">Dullness</button><button data-concern="Aging">Fine lines</button><button data-concern="Sensitive">Sensitivity</button>
+  </div>
+  <div class="concern-result" id="concernResult"></div>
+</section>
+
+<section class="ingredients" id="ingredients">
+  <div class="ing-art" data-reveal><div data-art="serum-niacin"></div></div>
+  <div data-reveal>
+    <p class="eyebrow">Ingredient spotlight</p>
+    <h2>10% Niacinamide + Zinc</h2>
+    <p>Visibly smaller pores and fewer breakouts in 14 days, without the sting. Balanced at pH 5.5 for daily use, even on sensitive skin.</p>
+    <div class="stats"><div><b>92%</b>saw smoother skin</div><div><b>14</b>days to see results</div><div><b>0%</b>fragrance or alcohol</div></div>
+    <button class="btn" data-quick="serum-niacin">Shop the serum</button>
+  </div>
+</section>
+
+<section class="sec" id="routine">
+  <div class="head"><h2>Your routine in 3 steps</h2><div class="tabs"><button class="on" data-time="am">Morning</button><button data-time="pm">Night</button></div></div>
+  <div class="routine" id="routineList"></div>
+</section>
+
+<section class="sec reviews">
+  <div class="head"><h2>Real skin, real results</h2></div>
+  <div class="quotes">
+    <figure data-reveal><p>“My skin finally stopped reacting to everything. The barrier cream is a holy grail.”</p><figcaption>Sofia · combination skin</figcaption></figure>
+    <figure data-reveal><p>“Three weeks of the niacinamide serum and my pores look half the size. Not exaggerating.”</p><figcaption>Amara · oily skin</figcaption></figure>
+    <figure data-reveal><p>“Lightweight, smells like nothing, works. Reordered twice already.”</p><figcaption>Lena · sensitive skin</figcaption></figure>
+  </div>
+</section>
+
+<section class="news">
+  <h2>Get 15% off your first order</h2>
+  <p>Skin tips, early access to launches and members-only offers.</p>
+  <form data-demo-form="form"><input type="email" required placeholder="Your email address"><button class="btn">Subscribe</button></form>
+</section>
+
+<footer class="foot">
+  <div class="cols">
+    <div><a class="logo" href="#">Aurelle</a><p>Clean, clinical skincare made with care.</p></div>
+    <div><b>Shop</b><a href="#shop">Skincare</a><a href="#shop">Makeup</a><a href="#shop">Fragrance</a><a href="#shop">Gift sets</a></div>
+    <div><b>Help</b><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Track order</a><a href="#">Contact</a></div>
+    <div><b>About</b><a href="#">Our story</a><a href="#ingredients">Ingredients</a><a href="#">Sustainability</a></div>
+  </div>
+  <p class="small">*Self-assessment by 112 participants after 4 weeks. © Aurelle (demo brand)</p>
+  <div data-q1-credit></div>
+</footer>
+
+<script src="kit/q1-kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

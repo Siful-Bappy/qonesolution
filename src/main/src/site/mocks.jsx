@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 // Illustrated UI screens. Used for case studies, portfolio and products until real screenshots are uploaded.
 // Each mock fills its parent; give the parent a size (e.g. aspect-[16/10]).
 import { Icon } from '../lib/icons.jsx';
+import { WEB_MOCKS } from './webmocks.jsx';
 
 const Bar = ({ w = '100%', c = 'bg-black/10', h = 'h-1.5' }) => <div className={`${h} rounded-full ${c}`} style={{ width: w }} />;
 
@@ -222,7 +223,7 @@ function Cloud() {
 
 /* Baccarat table (Q Baccarat). Cards, bets and a Big Road scoreboard. */
 const SUIT = { s: '♠', h: '♥', d: '♦', c: '♣' };
-function PlayingCard({ r, su, tilt = 0 }) {
+export function PlayingCard({ r, su, tilt = 0 }) {
   const red = su === 'h' || su === 'd';
   return (
     <div className="relative h-[58px] w-[42px] rounded-md bg-white shadow-[0_6px_14px_rgba(0,0,0,.35)] ring-1 ring-black/10" style={{ transform: `rotate(${tilt}deg)` }}>
@@ -231,7 +232,7 @@ function PlayingCard({ r, su, tilt = 0 }) {
     </div>
   );
 }
-function Chip({ v, c }) {
+export function Chip({ v, c }) {
   return <span className={`grid size-7 place-items-center rounded-full border-[3px] border-dashed border-white/70 text-[8px] font-bold text-white shadow ${c}`}>{v}</span>;
 }
 function Baccarat() {
@@ -288,6 +289,7 @@ function Baccarat() {
 export const MOCKS = {
   'inbox-old': InboxOld, 'inbox-ai': InboxAi, 'sheet-old': SheetOld, erp: Erp,
   'invoice-old': InvoiceOld, workflow: Workflow, site: Site, mobile: Mobile, cloud: Cloud, baccarat: Baccarat,
+  ...WEB_MOCKS,
 };
 export const MOCK_NAMES = Object.keys(MOCKS);
 
@@ -295,12 +297,12 @@ export const MOCK_NAMES = Object.keys(MOCKS);
 export function Screen({ image, mock, alt = '', className = '' }) {
   if (image) return <img src={image} alt={alt} loading="lazy" className={`h-full w-full object-cover object-top ${className}`} />;
   const M = MOCKS[mock] || Site;
-  return <Scaled className={className}><M /></Scaled>;
+  return <Scaled className={className} fixedW={M.designW}><M /></Scaled>;
 }
 
 /** Renders a mock at a capped design width and scales it to fill its box, so big frames are not left half empty. */
 const DESIGN_W = 720;
-function Scaled({ children, className = '' }) {
+export function Scaled({ children, className = '', fixedW }) {
   const ref = useRef(null);
   const [box, setBox] = useState(null);
   useLayoutEffect(() => {
@@ -313,7 +315,7 @@ function Scaled({ children, className = '' }) {
     return () => ro.disconnect();
   }, []);
   // Natural size between 380px and 720px wide; scaled down below, scaled up above.
-  const designW = box?.w ? Math.min(Math.max(box.w, 380), DESIGN_W) : DESIGN_W;
+  const designW = fixedW || (box?.w ? Math.min(Math.max(box.w, 380), DESIGN_W) : DESIGN_W);
   const scale = box?.w ? box.w / designW : 1;
   return (
     <div ref={ref} className={`theme-light relative h-full w-full overflow-hidden ${className}`}>

@@ -5,6 +5,7 @@ import { useContent, usePageTitle, visible } from '../lib/content.jsx';
 import { Icon } from '../lib/icons.jsx';
 import { Crumbs } from './pages.jsx';
 import { Cta, Faq } from './sections.jsx';
+import { Showreel } from './showreel.jsx';
 import { Button, Container, FieldLabel, IconBox, Reveal, SectionHead, Title, fieldCls, phoneList, waFor } from './ui.jsx';
 
 /* The Hire Us page: a quick hiring form next to the pitch, hiring models, roles, steps and FAQ. */
@@ -118,6 +119,7 @@ export function HirePage() {
         </section>
       )}
 
+      <Showreel compact eyebrow="What you get" title="See what our team *builds*" />
       {(h.faqs || []).length > 0 && <Faq items={h.faqs} title={h.faqTitle || 'Questions about *hiring us*'} />}
       <Cta />
     </>

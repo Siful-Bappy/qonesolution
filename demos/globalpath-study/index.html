@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlobalPath · Study abroad, without the stress</title>
+<meta name="description" content="GlobalPath study abroad consultancy. Demo website designed and developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d4ed8'/><circle cx='16' cy='16' r='8' fill='none' stroke='white' stroke-width='2.5'/><path d='M8 16h16M16 8c3 3 3 13 0 16M16 8c-3 3-3 13 0 16' stroke='white' stroke-width='1.8' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#"><i>◎</i>GlobalPath</a>
+  <nav><a href="#find">Find a course</a><a href="#dest">Destinations</a><a href="#check">Eligibility</a><a href="#stories">Success stories</a></nav>
+  <a class="btn sm" href="#book">Free counselling</a>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="pill">🎓 8,400+ students placed in 14 countries</span>
+    <h1>Study abroad,<br><span>without the stress.</span></h1>
+    <p>From choosing the right course to your visa and first week abroad, one counsellor guides you all the way. Free of charge.</p>
+    <form class="finder" id="finderForm">
+      <label>What to study<select id="fSub"><option value="">Any subject</option><option>Computer Science</option><option>Business</option><option>Engineering</option><option>Health</option><option>Design</option></select></label>
+      <label>Where<select id="fCountry"><option value="">Any country</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Germany</option><option>Malaysia</option></select></label>
+      <label>Level<select id="fLevel"><option value="">Any level</option><option>Bachelor</option><option>Master</option></select></label>
+      <button class="btn">Search courses</button>
+    </form>
+  </div>
+  <div class="hero-cards">
+    <div class="offer o1"><b>Offer received 🎉</b><span>MSc Data Science · University of Leeds</span></div>
+    <div class="offer o2"><b>Visa approved ✓</b><span>Study permit · Toronto, Canada</span></div>
+    <div class="globe"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="#dbeafe"/><path d="M40 70q30-20 55 0t60-5M28 110q40 18 70 0t74 10M60 150q30-15 80 0" stroke="#93c5fd" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="100" cy="100" r="88" fill="none" stroke="#1d4ed8" stroke-width="3"/><path d="M60 52 Q100 20 150 60" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 6"/><circle cx="150" cy="60" r="7" fill="#f59e0b"/></svg></div>
+  </div>
+</section>
+
+<section class="logos"><span>Partner universities</span><b>Leeds</b><b>Toronto Metropolitan</b><b>Monash</b><b>TU Munich</b><b>Coventry</b><b>Taylor’s</b></section>
+
+<section class="sec" id="find">
+  <div class="head"><h2 id="resTitle">Popular courses</h2><span id="resCount"></span></div>
+  <div class="courses" id="courses"></div>
+</section>
+
+<section class="sec dest" id="dest">
+  <div class="head"><h2>Choose your destination</h2></div>
+  <div class="dgrid" id="dgrid"></div>
+</section>
+
+<section class="check" id="check">
+  <div><h2>Am I eligible?</h2><p>Answer three questions and see which countries fit your profile and budget. Takes 30 seconds.</p></div>
+  <div class="ebox">
+    <label>Your IELTS score <output id="ieltsOut">6.5</output><input type="range" id="ielts" min="5" max="8.5" step=".5" value="6.5"></label>
+    <label>Your GPA / CGPA (out of 4) <output id="gpaOut">3.2</output><input type="range" id="gpa" min="2" max="4" step=".1" value="3.2"></label>
+    <label>Yearly budget (tuition + living) <output id="budOut">$25,000</output><input type="range" id="bud" min="8000" max="60000" step="1000" value="25000"></label>
+    <div class="match" id="match"></div>
+  </div>
+</section>
+
+<section class="sec" id="stories">
+  <div class="head"><h2>Students who made it</h2></div>
+  <div class="stories">
+    <figure><div class="av" style="--c:#1d4ed8">R</div><p>“They found a scholarship I didn’t know existed. I’m now doing my master’s in Leeds with 50% off tuition.”</p><figcaption><b>Rafi A.</b>MSc Data Science · UK</figcaption></figure>
+    <figure><div class="av" style="--c:#f59e0b">N</div><p>“My visa was refused once before. GlobalPath fixed my financial documents and it was approved in 3 weeks.”</p><figcaption><b>Nadia K.</b>Business · Canada</figcaption></figure>
+    <figure><div class="av" style="--c:#10b981">T</div><p>“From airport pickup to finding a flat, someone was always there. Best decision of my life.”</p><figcaption><b>Tanvir H.</b>Engineering · Australia</figcaption></figure>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div><h2>Book a free counselling session</h2><p>Talk to a certified counsellor about courses, costs, scholarships and visas. In person in Dhaka or online.</p><ul><li>✓ No fees for students</li><li>✓ Reply within 2 hours</li><li>✓ British Council trained counsellors</li></ul></div>
+  <form data-demo-form="form"><input required placeholder="Full name"><input required placeholder="Phone / WhatsApp"><select><option>Preferred country</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Germany</option></select><select><option>Intake</option><option>September 2027</option><option>January 2028</option><option>May 2028</option></select><button class="btn">Book my session</button></form>
+</section>
+
+<footer class="foot"><a class="logo" href="#"><i>◎</i>GlobalPath</a><p>Dhaka · Chattogram · London (partner office)</p><p class="small">© GlobalPath Education (demo brand). Universities and figures are illustrative.</p><div data-q1-credit></div></footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

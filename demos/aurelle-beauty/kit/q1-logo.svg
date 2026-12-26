@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="196 196 632 632" width="632" height="632">
+  <title>Q1 Solution</title>
+  <defs>
+    <!-- Ring: dark navy at top-left and bottom-right, bright blue band across the middle -->
+    <linearGradient id="q1-ring" gradientUnits="userSpaceOnUse" x1="204" y1="204" x2="819" y2="819">
+      <stop offset="0" stop-color="#112142"/>
+      <stop offset="0.22" stop-color="#112142"/>
+      <stop offset="0.34" stop-color="#0b3378"/>
+      <stop offset="0.47" stop-color="#005cf3"/>
+      <stop offset="0.53" stop-color="#0062ff"/>
+      <stop offset="0.62" stop-color="#044ac3"/>
+      <stop offset="0.70" stop-color="#0a3481"/>
+      <stop offset="0.76" stop-color="#112143"/>
+      <stop offset="1" stop-color="#112142"/>
+    </linearGradient>
+    <!-- The "1" tail: blue at the top to cyan at the foot -->
+    <linearGradient id="q1-tail" gradientUnits="userSpaceOnUse" x1="560" y1="519" x2="780" y2="818">
+      <stop offset="0" stop-color="#0543a8"/>
+      <stop offset="0.27" stop-color="#0159ef"/>
+      <stop offset="0.44" stop-color="#0078ff"/>
+      <stop offset="0.6" stop-color="#009dfe"/>
+      <stop offset="0.77" stop-color="#00c3ff"/>
+      <stop offset="1" stop-color="#05d6ff"/>
+    </linearGradient>
+    <!-- Gap in the ring around the tail -->
+    <mask id="q1-cut" maskUnits="userSpaceOnUse" x="196" y="196" width="632" height="632">
+      <rect x="196" y="196" width="632" height="632" fill="#fff"/>
+      <path d="M429.7 500 L722.3 900 L910.2 900 L617.6 500 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <path mask="url(#q1-cut)" fill="url(#q1-ring)" fill-rule="evenodd"
+        d="M511.5 204 a307.5 307.5 0 1 0 0.01 0 Z M511.5 324 a187.5 187.5 0 1 1 -0.01 0 Z"/>
+  <path fill="url(#q1-tail)"
+        d="M527 519 L599.5 519 L818 818 L695 818 L555.5 626 L487 626 L471 604 A87 87 0 0 0 527 519 Z"/>
+</svg>

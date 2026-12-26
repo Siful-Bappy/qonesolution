@@ -16,3 +16,19 @@ dist/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Top-level media folder: voice model, raw photos and footage, rendered films and print PDFs.
+# Large or private, so it stays out of Git. Only the scripts that make the business cards and
+# the prospectus are kept (their PDFs and images are rebuilt from them).
+# The leading "/" matters: src/main/scripts/media/ (film scripts) must stay in Git.
+/media/*
+!/media/business-card/
+/media/business-card/*
+!/media/business-card/build-card.mjs
+!/media/business-card/build-card-sky.mjs
+!/media/business-card/make-qr.py
+!/media/business-card/card.json
+!/media/business-card/people/
+!/media/prospectus/
+/media/prospectus/*
+!/media/prospectus/build-prospectus.mjs

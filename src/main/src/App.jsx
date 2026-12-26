@@ -11,6 +11,8 @@ import { HirePage } from './site/hire.jsx';
 
 // The dashboard is loaded only when someone opens /admin, so visitors never download it.
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
+const DevGallery = import.meta.env.DEV ? lazy(() => import('./site/devgallery.jsx')) : null;
+const DevFilm = import.meta.env.DEV ? lazy(() => import('./site/devfilm.jsx')) : null;
 
 function Loader() {
   return <div className="grid min-h-screen place-items-center"><div className="size-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" /></div>;
@@ -23,6 +25,8 @@ function Site() {
   return (
     <Routes>
       <Route path="/admin/*" element={<Suspense fallback={<Loader />}><AdminApp /></Suspense>} />
+      {DevGallery && <Route path="/dev/mocks" element={<Suspense fallback={<Loader />}><DevGallery /></Suspense>} />}
+      {DevFilm && <Route path="/dev/film" element={<Suspense fallback={<Loader />}><DevFilm /></Suspense>} />}
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="services" element={<ServicesPage />} />

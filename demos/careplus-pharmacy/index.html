@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarePlus Pharmacy · Medicines delivered in 60 minutes</title>
+<meta name="description" content="CarePlus online pharmacy. Demo website designed and developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f9d7a'/><path d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="strip"><span>📍 Deliver to <b>Kuala Lumpur 50450</b></span><span>Licensed pharmacy · Reg. PH-20419</span><span>Need help? <b>1-800-CARE</b></span></div>
+<header class="top">
+  <a class="logo" href="#"><i>+</i>CarePlus</a>
+  <div class="search"><input id="q" placeholder="Search medicines, vitamins, health products…"><button id="qbtn">Search</button></div>
+  <a class="rx" href="#rx">Upload prescription</a>
+  <button class="cart" data-open-cart>Cart <b data-cart-count>0</b></button>
+</header>
+
+<section class="hero">
+  <div data-reveal>
+    <span class="pill">⚡ 60-minute delivery in KL & Selangor</span>
+    <h1>Your pharmacy,<br><span>now at your door.</span></h1>
+    <p>Genuine medicines from a licensed pharmacy. Upload a prescription, our pharmacist checks it, and a rider brings it to you.</p>
+    <div class="row"><a class="btn" href="#rx">Upload prescription</a><a class="btn ghost" href="#shop">Shop health products</a></div>
+    <div class="trust"><div><b>250k+</b>orders delivered</div><div><b>4.9★</b>app rating</div><div><b>24/7</b>pharmacist chat</div></div>
+  </div>
+  <div class="hero-card" data-reveal>
+    <div class="track">
+      <div class="tr-head"><b>Order #CP-48213</b><span>Arriving in <b id="eta">38</b> min</span></div>
+      <ol id="steps"><li class="done">Prescription uploaded</li><li class="done">Verified by pharmacist</li><li class="now">Packed & with rider</li><li>Delivered</li></ol>
+      <div class="map"><span class="dot rider"></span><span class="dot home"></span><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M20 90 C 80 20, 140 110, 200 50 S 270 40, 280 30" fill="none" stroke="#0f9d7a" stroke-width="3" stroke-dasharray="6 6"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="cats" id="shop">
+  <h2>Shop by category</h2>
+  <div class="cat-row" id="cats"></div>
+</section>
+
+<section class="sec">
+  <div class="head"><h2 id="gridTitle">Popular right now</h2><span class="note">Prescription items need a valid prescription.</span></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="rx" id="rx">
+  <div data-reveal><h2>Order with a prescription in 3 steps</h2>
+    <ol class="how"><li><b>Upload</b>Take a photo of your prescription.</li><li><b>We verify</b>A licensed pharmacist checks it within 10 minutes.</li><li><b>Delivered</b>Pay on delivery or online, track your rider live.</li></ol>
+  </div>
+  <form class="up" data-demo-form="form" data-reveal>
+    <label class="drop" id="drop"><input type="file" accept="image/*,.pdf" id="file" hidden><span class="ico">⬆</span><b id="fname">Drop your prescription here</b><small>JPG, PNG or PDF · max 10 MB</small></label>
+    <input required placeholder="Full name"><input required placeholder="Phone number">
+    <button class="btn">Send to pharmacist</button>
+  </form>
+</section>
+
+<section class="sec tips">
+  <div class="head"><h2>Health tips from our pharmacists</h2></div>
+  <div class="tip-row"><article><span>Vitamins</span><b>Do you really need vitamin D in summer?</b><p>4 min read</p></article><article><span>Diabetes</span><b>Checking your blood sugar at home, the right way</b><p>6 min read</p></article><article><span>Kids</span><b>Fever in children: when to see a doctor</b><p>5 min read</p></article></div>
+</section>
+
+<footer class="foot"><div class="cols"><div><a class="logo" href="#"><i>+</i>CarePlus</a><p>Licensed online pharmacy. Always read the label and follow your doctor’s advice.</p></div><div><b>Shop</b><a href="#shop">Medicines</a><a href="#shop">Vitamins</a><a href="#shop">Baby care</a></div><div><b>Help</b><a href="#">Delivery areas</a><a href="#">Returns</a><a href="#">Contact</a></div></div><p class="small">© CarePlus Pharmacy (demo brand). Products shown are illustrative.</p><div data-q1-credit></div></footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GadgetHive · Phones, laptops & audio</title>
+<meta name="description" content="GadgetHive electronics store. Demo website designed and developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='16' fill='white'>G</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><span>G</span>GadgetHive</a>
+  <div class="search"><input placeholder="Search phones, laptops, earbuds…"><button>Search</button></div>
+  <nav><a href="#deals">Deals</a><a href="#shop">Shop</a><a href="#emi">EMI</a><button data-open-cart class="cart">Cart <i data-cart-count>0</i></button></nav>
+</header>
+<div class="cats"><a href="#shop" data-cat="Phones">Phones</a><a href="#shop" data-cat="Laptops">Laptops</a><a href="#shop" data-cat="Audio">Audio</a><a href="#shop" data-cat="Wearables">Wearables</a><a href="#shop" data-cat="Cameras">Cameras</a><a href="#shop" data-cat="all">All products</a></div>
+
+<section class="hero">
+  <div class="glow"></div>
+  <div class="txt" data-reveal>
+    <span class="chip">New · Nova X Pro</span>
+    <h1>Titanium.<br><span>Faster than ever.</span></h1>
+    <p>The Nova X Pro with a 120 Hz display, 50 MP triple camera and two-day battery. Order today, delivered tomorrow.</p>
+    <div class="row"><button class="btn" data-add="nova-pro">Buy · AED 4,299</button><button class="btn ghost" data-quick="nova-pro">See specs</button></div>
+    <div class="perks"><span>✓ 0% EMI up to 12 months</span><span>✓ Same-day delivery in Dubai</span><span>✓ 2-year warranty</span></div>
+  </div>
+  <div class="art" data-reveal><div data-art="nova-pro"></div><div class="spec s1"><b>120 Hz</b>ProMotion</div><div class="spec s2"><b>50 MP</b>Triple camera</div><div class="spec s3"><b>5,000</b>mAh</div></div>
+</section>
+
+<section class="deals" id="deals">
+  <div class="head"><h2>Mega tech week</h2><div class="timer">Ends in <b id="h">00</b>:<b id="m">00</b>:<b id="s">00</b></div></div>
+  <div class="deal-row" id="deals-row"></div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="head"><h2>Shop all</h2><div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="emi" id="emi">
+  <div data-reveal><span class="chip">0% EMI</span><h2>Pay in easy monthly instalments</h2><p>Split any order over AED 500 into 3, 6 or 12 months with zero interest on major cards.</p></div>
+  <div class="calc" data-reveal>
+    <label>Product<select id="emiProd"></select></label>
+    <label>Months<div class="months" id="months"><button data-m="3">3</button><button data-m="6" class="on">6</button><button data-m="12">12</button></div></label>
+    <div class="result"><span>Monthly</span><b id="emiOut">—</b><small>0% interest · No hidden fees</small></div>
+  </div>
+</section>
+
+<section class="why">
+  <div><b>Same-day delivery</b><span>Order before 2pm in Dubai & Sharjah</span></div>
+  <div><b>Genuine products</b><span>Official warranty on every device</span></div>
+  <div><b>Trade-in</b><span>Up to AED 2,000 for your old phone</span></div>
+  <div><b>14-day returns</b><span>No questions asked</span></div>
+</section>
+
+<div class="compare-bar" id="cmpBar"><span id="cmpTxt"></span><button class="btn" id="cmpGo">Compare</button><button class="link" id="cmpClear">Clear</button></div>
+
+<footer class="foot">
+  <div class="cols"><div><a class="logo" href="#"><span>G</span>GadgetHive</a><p>Electronics you can trust, delivered fast.</p></div><div><b>Shop</b><a href="#shop">Phones</a><a href="#shop">Laptops</a><a href="#shop">Audio</a></div><div><b>Support</b><a href="#">Track order</a><a href="#">Warranty</a><a href="#">Returns</a></div><div><b>Company</b><a href="#">About</a><a href="#">Stores</a><a href="#">Careers</a></div></div>
+  <p class="small">© GadgetHive (demo brand). Product names and prices are fictional.</p>
+  <div data-q1-credit></div>
+</footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

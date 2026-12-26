@@ -4,10 +4,13 @@ import { useContent, usePageTitle, visible } from '../lib/content.jsx';
 import { Button, Container, Pill, Reveal, SectionHead, Stars, Title, plain } from './ui.jsx';
 import { BrowserFrame, Screen } from './mocks.jsx';
 import { CompareSlider } from './compare.jsx';
+import { SpeedRace, SpeedScores } from './speed.jsx';
+import { typeIcon } from './casevisual.jsx';
 import { Contact, Cta } from './sections.jsx';
 import { NotFound } from './pages.jsx';
 
 const pad = (n) => String(n).padStart(2, '0');
+
 
 function BeforeAfter({ before = [], after = [] }) {
   if (!before.length && !after.length) return null;
@@ -44,6 +47,7 @@ export function CaseStudyPage() {
             <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted">
               <Link to="/" className="hover:text-ink">Home</Link> / <Link to="/case-studies" className="hover:text-ink">Case Studies</Link> / <span className="rounded-full bg-tint px-2.5 py-0.5 font-medium text-primary">{plain(cs.client)}</span>
             </nav>
+            {cs.type && <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-night px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white"><Icon name={typeIcon(cs.type)} className="size-3.5" />{cs.type}</div>}
             <h1 className="text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-balance sm:text-[56px]"><Title text={cs.title} /></h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted">{cs.intro}</p>
             <div className="mt-6 flex flex-wrap gap-2">{(cs.tags || []).map((t) => <span key={t} className="rounded-full bg-card px-3 py-1 text-sm ring-1 ring-line">{t}</span>)}</div>
@@ -86,6 +90,9 @@ export function CaseStudyPage() {
               <p className="mt-3 text-center text-xs text-muted">Drag the handle to compare. {cs.compare.beforeImage ? '' : 'Screens are illustrated recreations.'}</p>
             </Reveal>
           )}
+          {cs.speed && (cs.speed.beforeMock || cs.speed.beforeImage) && (
+            <Reveal className="mt-14"><SpeedRace speed={cs.speed} /></Reveal>
+          )}
           {(cs.highlights || []).length > 0 && (
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {cs.highlights.map((h) => (
@@ -99,6 +106,17 @@ export function CaseStudyPage() {
           )}
         </Container>
       </section>
+
+      {/* ---------- Speed scores (dark) ---------- */}
+      {cs.speed && (cs.speed.beforeScore || (cs.speed.vitals || []).length > 0) && (
+        <section className="relative overflow-hidden bg-night py-24 text-white">
+          <div className="absolute left-1/2 top-0 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-primary/30 blur-[130px]" />
+          <Container className="relative">
+            <SectionHead dark center eyebrow="Performance score" title={cs.speed.title || 'From red to *green* on every test'} subtitle={cs.speed.subtitle || 'Google Lighthouse mobile score and Core Web Vitals, before and after.'} />
+            <SpeedScores speed={cs.speed} />
+          </Container>
+        </section>
+      )}
 
       {/* ---------- Step by step ---------- */}
       {(cs.sections || []).length > 0 && (

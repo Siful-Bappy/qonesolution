@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUNA & CO. · Quiet luxury, made to last</title>
+<meta name="description" content="LUNA & CO. fashion store. Demo website designed and developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23141414'/><text x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='17' fill='white'>L</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ann">Complimentary worldwide shipping over $150 · Free returns within 30 days</div>
+<header class="nav">
+  <a class="logo" href="#">LUNA &amp; CO.</a>
+  <nav><a href="#new">New in</a><a href="#new" data-c="Women">Women</a><a href="#new" data-c="Men">Men</a><a href="#look">The Edit</a><a href="#story">Atelier</a></nav>
+  <div class="ic"><a href="#">Search</a><a href="#">Account</a><button data-open-cart>Bag <span data-cart-count class="cc">0</span></button></div>
+</header>
+
+<section class="hero">
+  <div class="panel p1" data-art="coat-camel"></div>
+  <div class="copy">
+    <p class="kicker">Autumn / Winter 2026</p>
+    <h1>Quiet luxury,<br><em>made to last.</em></h1>
+    <p>Natural fibres, considered cuts and a palette that never shouts. Designed in London, crafted in small ateliers in Portugal.</p>
+    <a class="btn" href="#new">Discover the collection</a>
+  </div>
+  <div class="panel p2" data-art="dress-olive"></div>
+</section>
+
+<section class="marquee"><div><span>Merino wool</span>·<span>Organic cotton</span>·<span>Mulberry silk</span>·<span>Italian leather</span>·<span>Made in Portugal</span>·<span>Merino wool</span>·<span>Organic cotton</span>·<span>Mulberry silk</span>·<span>Italian leather</span>·<span>Made in Portugal</span>·</div></section>
+
+<section class="sec" id="new">
+  <div class="head"><h2>New in</h2><div class="tabs"><button class="on" data-c="all">All</button><button data-c="Women">Women</button><button data-c="Men">Men</button><button data-c="Accessories">Accessories</button></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="look" id="look">
+  <div class="look-art" data-art="coat-black"></div>
+  <div class="look-copy">
+    <p class="kicker">The Edit · No. 07</p>
+    <h2>The city coat, three ways</h2>
+    <p>One investment piece, styled for the office, the weekend and the evening. Tap a look to shop it.</p>
+    <div class="looks"><button class="on" data-look="0">Office</button><button data-look="1">Weekend</button><button data-look="2">Evening</button></div>
+    <div class="look-items" id="lookItems"></div>
+  </div>
+</section>
+
+<section class="sec story" id="story">
+  <div><p class="kicker">Our atelier</p><h2>Fewer, better pieces.</h2></div>
+  <div class="facts"><div><b>12</b>family ateliers in Portugal & Italy</div><div><b>100%</b>natural or recycled fibres</div><div><b>30</b>wears per garment, minimum promise</div></div>
+</section>
+
+<section class="news"><h2>Join the LUNA list</h2><p>Early access to new collections and private sales.</p><form data-demo-form="form"><input type="email" required placeholder="Email address"><button class="btn light">Sign up</button></form></section>
+
+<footer class="foot">
+  <a class="logo" href="#">LUNA &amp; CO.</a>
+  <div class="cols"><div><b>Client care</b><a href="#">Shipping</a><a href="#">Returns</a><a href="#" data-size>Size guide</a></div><div><b>Company</b><a href="#story">Atelier</a><a href="#">Sustainability</a><a href="#">Stores</a></div><div><b>Follow</b><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">TikTok</a></div></div>
+  <p class="small">© LUNA &amp; CO. (demo brand)</p>
+  <div data-q1-credit></div>
+</footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

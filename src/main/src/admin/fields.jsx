@@ -164,7 +164,7 @@ export function FieldInput({ field, value, onChange, compact }) {
         </select>
       );
     case 'number':
-      return <input type="number" className={inputCls} placeholder={ph} value={value ?? ''} min={field.min} max={field.max} onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))} />;
+      return <input type="number" step="any" className={inputCls} placeholder={ph} value={value ?? ''} min={field.min} max={field.max} onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))} />;
     case 'image':
       return <ImageField value={value} onChange={onChange} />;
     case 'icon':
@@ -201,6 +201,7 @@ export function SchemaForm({ schema, value, onChange }) {
     <div className="grid gap-5 sm:grid-cols-2">
       {schema.map((f) => {
         if (f.type === 'heading') return <h3 key={f.label} className="border-t border-line pt-5 text-base font-semibold first:border-t-0 first:pt-0 sm:col-span-2">{f.label}</h3>;
+        if (f.type === 'note') return <p key={f.key || f.label} className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 sm:col-span-2">{f.label}</p>;
         const wide = f.wide ?? ['textarea', 'markdown', 'list', 'items', 'group', 'icon', 'image'].includes(f.type);
         return (
           <div key={f.key} className={wide ? 'sm:col-span-2' : ''}>

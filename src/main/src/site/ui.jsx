@@ -31,10 +31,12 @@ export function Title({ text = '' }) {
 }
 export const plain = (text = '') => String(text).replace(/\*/g, '');
 
-export const isExternal = (href = '') => /^(https?:|mailto:|tel:)/.test(href);
+export const isExternal = (href = '') => /^(https?:|mailto:|tel:)/.test(href) || isStatic(href);
+// Static pages served next to the app (the demo websites), opened as normal pages in a new tab.
+export const isStatic = (href = '') => href.startsWith('/demos/');
 
 export function SmartLink({ href = '/', className, children, ...rest }) {
-  if (isExternal(href)) return <a href={href} className={className} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" {...rest}>{children}</a>;
+  if (isExternal(href)) return <a href={href} className={className} target={href.startsWith('http') || isStatic(href) ? '_blank' : undefined} rel="noreferrer" {...rest}>{children}</a>;
   return <Link to={href} className={className} {...rest}>{children}</Link>;
 }
 
@@ -135,6 +137,7 @@ export function ProjectCard({ project, index = 0 }) {
         <span className="grid size-9 place-items-center rounded-full bg-night text-white transition group-hover:bg-primary"><Icon name="arrowUpRight" className="size-4" /></span>
       </div>
       <h3 className="mt-5 text-2xl font-semibold tracking-tight">{project.title}</h3>
+      {project.country && <div className="mt-1 flex items-center gap-1 text-xs text-muted"><Icon name="globe" className="size-3.5" />{project.client} · {project.country}</div>}
       <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-muted">{project.description}</p>
       {cs && <span className="mt-3 inline-flex w-fit items-center gap-1 text-xs font-semibold text-primary"><Icon name="file" className="size-3.5" />Read the case study</span>}
       <div className="relative mt-6 -mb-6 flex-1">
@@ -157,14 +160,14 @@ export function ProjectTile({ project }) {
         <div className="aspect-[16/10]"><Screen image={project.image} mock={project.mock} alt={project.title} /></div>
       </BrowserFrame>
       <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
-        <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">{project.category}</div>
+        <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider"><span className="text-primary">{project.category}</span>{project.country && <span className="flex min-w-0 items-center gap-1 truncate normal-case tracking-normal text-muted"><Icon name="globe" className="size-3.5 shrink-0" /><span className="truncate">{project.country.split(/\s[·→]\s/)[0]}</span></span>}</div>
         <h3 className="mt-1 text-lg font-semibold">{project.title}</h3>
         <p className="mt-1 line-clamp-2 text-sm text-muted">{project.description}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">{(project.tags || []).slice(0, 3).map((t) => <span key={t} className="rounded-full bg-paper px-2.5 py-1 text-xs text-ink/70 ring-1 ring-line">{t}</span>)}</div>
         <div className="mt-auto flex items-center justify-between border-t border-line pt-4 text-sm font-semibold">
           <Link to={cs ? `/case-study/${cs.id}` : `/contact?service=${encodeURIComponent(service?.title || '')}`} className="flex items-center gap-1 text-primary">{cs ? 'Read case study' : 'Get one like this'} <Icon name="arrow" className="size-4" /></Link>
           {project.url
-            ? <a href={project.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-muted hover:text-ink">Visit <Icon name="arrowUpRight" className="size-3.5" /></a>
+            ? <a href={project.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-muted hover:text-ink">{project.urlLabel || 'Visit site'} <Icon name="arrowUpRight" className="size-3.5" /></a>
             : <Link to={`/portfolio/${project.id}`} className="flex items-center gap-1 text-muted hover:text-ink">Details <Icon name="arrowUpRight" className="size-3.5" /></Link>}
         </div>
       </div>

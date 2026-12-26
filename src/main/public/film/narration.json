@@ -1,0 +1,229 @@
+{
+ "total": 201.55,
+ "chapters": [
+  {
+   "kind": "logo",
+   "start": 0.0,
+   "seconds": 8
+  },
+  {
+   "kind": "story",
+   "start": 8.0,
+   "seconds": 12.21
+  },
+  {
+   "kind": "office",
+   "start": 20.21,
+   "seconds": 17.39
+  },
+  {
+   "kind": "korea",
+   "start": 37.6,
+   "seconds": 14.64
+  },
+  {
+   "kind": "founder",
+   "start": 52.24,
+   "seconds": 15.34
+  },
+  {
+   "kind": "world",
+   "start": 67.58,
+   "seconds": 11
+  },
+  {
+   "kind": "build",
+   "start": 78.58,
+   "seconds": 25.39
+  },
+  {
+   "kind": "work",
+   "start": 103.97,
+   "seconds": 35.0
+  },
+  {
+   "kind": "improve",
+   "start": 138.97,
+   "seconds": 11.99
+  },
+  {
+   "kind": "saas",
+   "start": 150.96,
+   "seconds": 31.14
+  },
+  {
+   "kind": "numbers",
+   "start": 182.1,
+   "seconds": 10.45
+  },
+  {
+   "kind": "outro",
+   "start": 192.55,
+   "seconds": 9
+  }
+ ],
+ "captions": [
+  {
+   "t": 4.8,
+   "d": 1.54,
+   "text": "This is Q-One Solution."
+  },
+  {
+   "t": 8.9,
+   "d": 8.24,
+   "text": "Every growing business reaches a moment, when slow websites, missed messages, and endless spreadsheets start holding it back."
+  },
+  {
+   "t": 17.48,
+   "d": 1.43,
+   "text": "That is where we come in."
+  },
+  {
+   "t": 21.51,
+   "d": 1.76,
+   "text": "It began in Bangladesh."
+  },
+  {
+   "t": 23.61,
+   "d": 12.68,
+   "text": "Today, our headquarters in Dhaka, and our delivery centre in Narayanganj, are home to engineers, designers and AI specialists, building digital products every single day."
+  },
+  {
+   "t": 39.0,
+   "d": 11.94,
+   "text": "And from our office in South Korea, our client team works side by side with partners around the world, guiding every project from the very first call, to the final launch."
+  },
+  {
+   "t": 53.44,
+   "d": 3.12,
+   "text": "Behind it all, is a simple belief from our founder."
+  },
+  {
+   "t": 56.9,
+   "d": 4.03,
+   "text": "Great software starts with truly understanding the business behind it."
+  },
+  {
+   "t": 61.27,
+   "d": 5.01,
+   "text": "So we travel, we sit with our clients, we listen first, and we build second."
+  },
+  {
+   "t": 68.58,
+   "d": 8.56,
+   "text": "Today, our work is used in more than fifteen countries, across Europe, North America, the Middle East, and Asia Pacific."
+  },
+  {
+   "t": 79.48,
+   "d": 3.99,
+   "text": "We design and build websites that turn visitors into customers."
+  },
+  {
+   "t": 84.91,
+   "d": 3.04,
+   "text": "Mobile apps that people genuinely love to use."
+  },
+  {
+   "t": 89.39,
+   "d": 2.6,
+   "text": "We take slow websites, and make them fast."
+  },
+  {
+   "t": 93.43,
+   "d": 3.56,
+   "text": "AI chatbots that answer your customers, day and night."
+  },
+  {
+   "t": 98.43,
+   "d": 4.23,
+   "text": "And smart automations, that take repetitive work off your team."
+  },
+  {
+   "t": 104.87,
+   "d": 6.31,
+   "text": "Online stores, marketplaces, pharmacies, education platforms and booking systems."
+  },
+  {
+   "t": 111.52,
+   "d": 3.71,
+   "text": "Fully working products, built end to end by our team."
+  },
+  {
+   "t": 122.97,
+   "d": 7.26,
+   "text": "Every screen is designed for speed, for mobile, and for one simple goal: turning visitors into customers."
+  },
+  {
+   "t": 139.77,
+   "d": 1.7,
+   "text": "We don't just build new things."
+  },
+  {
+   "t": 141.81,
+   "d": 1.75,
+   "text": "We make good businesses better."
+  },
+  {
+   "t": 143.9,
+   "d": 5.76,
+   "text": "Redesigns that win trust, and pages that load in under a second, instead of eight."
+  },
+  {
+   "t": 151.86,
+   "d": 2.15,
+   "text": "We also build products of our own."
+  },
+  {
+   "t": 155.25,
+   "d": 1.25,
+   "text": "Q E.R.P."
+  },
+  {
+   "t": 156.85,
+   "d": 6.55,
+   "text": "runs an entire company in one system, from stock and sales, to accounts, payroll and people."
+  },
+  {
+   "t": 164.63,
+   "d": 11.04,
+   "text": "And our end to end AI vision system watches a live baccarat table, detects every card in real time, and reads the result in milliseconds."
+  },
+  {
+   "t": 176.92,
+   "d": 3.89,
+   "text": "Today, it is delivered to companies as a complete product."
+  },
+  {
+   "t": 182.9,
+   "d": 0.88,
+   "text": "Eight years."
+  },
+  {
+   "t": 184.12,
+   "d": 2.55,
+   "text": "More than one hundred and twenty projects."
+  },
+  {
+   "t": 187.01,
+   "d": 1.26,
+   "text": "Fifteen countries."
+  },
+  {
+   "t": 188.61,
+   "d": 2.64,
+   "text": "And one promise: results you can measure."
+  },
+  {
+   "t": 194.15,
+   "d": 1.17,
+   "text": "Q-One Solution."
+  },
+  {
+   "t": 195.66,
+   "d": 1.81,
+   "text": "Let's build what's next, together."
+  }
+ ],
+ "audio": "/film/story-audio.m4a",
+ "voice": "am_michael"
+}

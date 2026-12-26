@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# One-time setup: creates the "venv-qonesolution" conda environment with Node.js
+# One-time setup: creates the "venv_qonesolution" conda environment with Node.js
 # and installs the npm packages into ./node_modules. Nothing is installed globally.
 #
 #   bash scripts/setup-conda.sh
 #
 set -euo pipefail
 cd "$(dirname "$0")/.."
-ENV_NAME=venv-qonesolution
+ENV_NAME=venv_qonesolution
 
 if ! command -v conda >/dev/null 2>&1; then
   echo "conda was not found. Install Miniconda or Anaconda first." >&2

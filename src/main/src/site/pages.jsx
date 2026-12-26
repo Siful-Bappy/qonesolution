@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Icon } from '../lib/icons.jsx';
 import { useContent, usePageTitle, visible } from '../lib/content.jsx';
@@ -7,8 +7,14 @@ import {
   contactChannels, PhoneLinks, plain, telLink,
 } from './ui.jsx';
 import { BrowserFrame, Screen } from './mocks.jsx';
+import { CaseThumb, TypeBadge, typeIcon } from './casevisual.jsx';
+import { Showreel } from './showreel.jsx';
+import { ProductDemo } from './productdemo.jsx';
+import { ResultsShowcase } from './results.jsx';
+// The About film is loaded only on the About page.
+const BrandFilm = lazy(() => import('./brandfilm.jsx').then((m) => ({ default: m.BrandFilm })));
 import {
-  Clients, Contact, Cta, Faq, Founder, HOME_SECTIONS, Hero, PlanCard, Process, ProductCard, ServiceCard, Solutions, Tech, Testimonials, Why, Work,
+  Clients, Contact, Cta, Faq, Founder, HOME_SECTIONS, Hero, PlanCard, Process, ProductCard, ServiceCard, Solutions, Tech, Testimonials, Why, Work, LiveDemos,
 } from './sections.jsx';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -87,12 +93,13 @@ export function ServicesPage() {
         <section key={g} className={gi % 2 ? 'bg-paper py-20' : 'bg-card py-20'}>
           <Container>
             <div className="mb-8 flex items-end justify-between gap-4">
-              <div><div className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">{pad(gi + 1)} · {list.filter((s) => s.group === g).length} services</div><h2 className="mt-2 text-3xl font-semibold tracking-tight">{g}</h2></div>
+              <div><div className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">{pad(gi + 1)} · {list.filter((s) => s.group === g).length} {list.filter((s) => s.group === g).length === 1 ? 'service' : 'services'}</div><h2 className="mt-2 text-3xl font-semibold tracking-tight">{g}</h2></div>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.filter((s) => s.group === g).map((s) => <Reveal key={s.id}><ServiceCard s={s} i={list.indexOf(s)} /></Reveal>)}</div>
           </Container>
         </section>
       ))}
+      <Showreel compact eyebrow="See it in action" title="Every service, *in one short film*" subtitle="A one-minute tour of what we build: websites, shops, apps, AI agents, ERP, tracking and cloud." />
       <Solutions />
       <Process />
       <Cta />
@@ -204,13 +211,14 @@ export function ProductDetail() {
   return (
     <>
       <SplitHero crumbs={[['Products', '/products'], [p.name]]} title={`*${p.name}*: ${p.tagline}`} subtitle={p.description}
-        visual={<BrowserFrame url={p.url ? p.url.replace(/^https?:\/\//, '') : `${p.id}.app`}><div className="aspect-[16/10]"><Screen image={p.image} mock={p.mock} alt={p.name} /></div></BrowserFrame>}>
+        visual={<BrowserFrame url={p.url && !p.url.startsWith('/') ? p.url.replace(/^https?:\/\//, '') : p.domain || `${p.id}.app`}><div className="aspect-[16/10]"><Screen image={p.image} mock={p.mock} alt={p.name} /></div></BrowserFrame>}>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Button to={`/contact?service=${encodeURIComponent(p.name)}`} size="lg" icon="arrow">Request a demo</Button>
-          {p.url && <Button to={p.url} variant="white" size="lg" icon="arrowUpRight">Visit website</Button>}
+          {p.url && <Button to={p.url} variant="white" size="lg" icon="arrowUpRight">{p.urlLabel || 'Visit website'}</Button>}
         </div>
         <div className="mt-6 flex items-center gap-3">{p.status && <Pill>{p.status}</Pill>}{p.price && !/request a demo/i.test(p.price) && <span className="text-lg font-semibold">{p.price}</span>}</div>
       </SplitHero>
+      <ProductDemo product={p} />
       {(p.modules || []).length > 0 && (
         <section className="tint-wash py-24">
           <Container>
@@ -266,8 +274,9 @@ export function PortfolioPage() {
   return (
     <>
       <PageHero crumbs={[['Portfolio']]} title="Work that *speaks for itself*" subtitle="AI agents, business software, websites, apps and cloud projects, everything we build in one place. Pick a category or browse it all.">
-        <p className="text-sm text-muted"><b className="text-ink">{all.length}</b> projects · <b className="text-ink">{visible(content.caseStudies).length}</b> detailed case studies</p>
+        <p className="text-sm text-muted"><b className="text-ink">{all.length}</b> featured projects · <b className="text-ink">{new Set(all.map((p) => (p.country || '').split(/[·→,]/)[0].trim()).filter(Boolean)).size}</b> countries · <b className="text-ink">{visible(content.caseStudies).length}</b> detailed case studies</p>
       </PageHero>
+      <LiveDemos className="bg-card" eyebrow="Live demo websites" title="Don’t just look, *click around*" subtitle="Full websites we built for different industries. Open one, add to cart, try the filters and forms. Every demo is credited to Q1 Solution." />
       <section className="bg-paper py-16">
         <Container>
           <div className="no-scrollbar mb-10 flex justify-start gap-2 overflow-x-auto pb-1 sm:justify-center">
@@ -279,6 +288,7 @@ export function PortfolioPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.map((p) => <ProjectTile key={p.id} project={p} />)}</div>
         </Container>
       </section>
+      <ResultsShowcase className="bg-card" />
       <Testimonials />
       <Cta />
     </>
@@ -300,12 +310,12 @@ export function ProjectDetail() {
         <div className="mt-6 flex flex-wrap gap-2">{(p.tags || []).map((t) => <span key={t} className="rounded-full bg-card px-3 py-1 text-sm ring-1 ring-line">{t}</span>)}</div>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button to={`/contact?service=${encodeURIComponent(service?.title || '')}`} icon="arrow">Start a project like this</Button>
-          {p.url && <Button to={p.url} variant="white" icon="arrowUpRight">Visit live project</Button>}
+          {p.url && <Button to={p.url} variant="white" icon="arrowUpRight">{p.urlLabel || 'Visit live project'}</Button>}
         </div>
       </SplitHero>
       <section className="border-y border-line bg-card">
-        <Container className="grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
-          {[['Client', p.client], ['Category', p.category], ['Service', service?.title], ['Result', p.results?.[0] && `${p.results[0].value} ${p.results[0].label.toLowerCase()}`]].map(([k, v]) => <div key={k} className="px-4 py-6 first:pl-0"><div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">{k}</div><div className="mt-1 font-semibold">{v || '—'}</div></div>)}
+        <Container className="grid grid-cols-2 divide-line md:grid-cols-5 md:divide-x">
+          {[['Client', p.client], ['Country', p.country], ['Category', p.category], ['Service', service?.title], ['Result', p.results?.[0] && `${p.results[0].value} ${p.results[0].label.toLowerCase()}`]].map(([k, v]) => <div key={k} className="px-4 py-6 first:pl-0"><div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">{k}</div><div className="mt-1 font-semibold">{v || '—'}</div></div>)}
         </Container>
       </section>
       <section className="bg-card py-20">
@@ -329,26 +339,38 @@ export function ProjectDetail() {
 export function CaseStudiesPage() {
   const { content } = useContent();
   usePageTitle('Case Studies');
-  const list = visible(content.caseStudies);
+  const all = visible(content.caseStudies);
+  const types = [...new Set(all.map((c) => c.type).filter(Boolean))];
+  const [type, setType] = useState('All');
+  const list = type === 'All' ? all : all.filter((c) => c.type === type);
   return (
     <>
-      <PageHero crumbs={[['Case Studies']]} title="Real problems, *measurable results*" subtitle="Detailed stories of what we changed for our clients, with before and after, and the numbers that moved." />
+      <PageHero crumbs={[['Case Studies']]} title="Real problems, *measurable results*" subtitle="Detailed stories of what we changed for our clients: redesigns, speed rebuilds, AI agents and complete platforms, with before and after and the numbers that moved." />
       <section className="bg-paper py-16">
-        <Container className="grid gap-6">
-          {list.map((cs) => (
-            <Reveal key={cs.id}>
-              <Link to={`/case-study/${cs.id}`} className="group grid items-center gap-8 rounded-[32px] rounded-tr-[100px] bg-card p-6 ring-1 ring-line transition hover:shadow-soft sm:p-8 lg:grid-cols-[1fr_1.1fr]">
-                <div>
-                  <span className="rounded-full bg-tint px-3 py-1 text-xs font-semibold text-primary">{plain(cs.client)}</span>
+        <Container>
+          {types.length > 1 && (
+            <div className="no-scrollbar mb-10 flex justify-start gap-2 overflow-x-auto pb-1 sm:justify-center">
+              {['All', ...types].map((t) => (
+                <button key={t} onClick={() => setType(t)} className={`flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition ${t === type ? 'bg-night text-white' : 'bg-card ring-1 ring-line hover:ring-ink/30'}`}>
+                  {t !== 'All' && <Icon name={typeIcon(t)} className="size-4" />}{t}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="grid gap-6">
+            {list.map((cs, i) => (
+              <Link key={cs.id} to={`/case-study/${cs.id}`} className="fade-in group grid items-center gap-8 rounded-[32px] rounded-tr-[100px] bg-card p-6 ring-1 ring-line transition hover:shadow-soft sm:p-8 lg:grid-cols-2">
+                <div className={i % 2 ? 'lg:order-2' : ''}>
+                  <div className="flex flex-wrap items-center gap-2"><TypeBadge type={cs.type} /><span className="rounded-full bg-tint px-3 py-1 text-xs font-semibold text-primary">{plain(cs.client)}</span></div>
                   <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight"><Title text={cs.title} /></h2>
-                  <p className="mt-3 text-muted">{cs.intro}</p>
+                  <p className="mt-3 line-clamp-3 text-muted">{cs.intro}</p>
                   <div className="mt-5 grid grid-cols-3 gap-3">{(cs.results || []).slice(0, 3).map((r) => <div key={r.label} className="rounded-2xl bg-paper p-3 ring-1 ring-line"><div className="text-xl font-semibold text-brand">{r.badge || r.after}</div><div className="text-[11px] text-muted">{r.label}</div></div>)}</div>
                   <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">Read case study <Icon name="arrow" className="size-4 transition group-hover:translate-x-1" /></span>
                 </div>
-                <BrowserFrame url={cs.compare?.url}><div className="aspect-[16/10]"><Screen image={cs.heroImage} mock={cs.heroMock} /></div></BrowserFrame>
+                <div className="min-w-0"><CaseThumb cs={cs} /></div>
               </Link>
-            </Reveal>
-          ))}
+            ))}
+          </div>
         </Container>
       </section>
       <Cta />
@@ -421,6 +443,7 @@ export function AboutPage() {
           {stats.map((s) => <div key={s.id} className="flex items-center gap-3"><span className="text-4xl font-semibold text-brand">{s.value}</span><span className="text-sm leading-tight text-muted">{s.label}</span></div>)}
         </Container>
       </section>
+      <Suspense fallback={<section className="h-[640px] bg-[#050916]" />}><BrandFilm /></Suspense>
       <section className="bg-card py-24">
         <Container>
           <SectionHead center eyebrow="What Drives Us" title="How we think, *how we work*" />
