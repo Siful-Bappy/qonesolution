@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Brand colours come from the dashboard (Settings → Brand colours) as --c-* variables.
+   Tints are mixed from them, so changing two colours re-themes the whole site. */
+@theme {
+  --font-sans: "Geist", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-primary: var(--c-primary, #2340e6);
+  --color-accent: var(--c-accent, #0aa5f0);
+  --color-ink: var(--c-ink, #060b26);      /* main text (turns light in dark mode) */
+  --color-night: var(--c-ink, #060b26);    /* dark panels and buttons (stay dark) */
+  --color-card: #ffffff;                   /* page and card surface */
+  --color-paper: #f6f7fb;
+  --color-tint: color-mix(in oklab, var(--c-primary, #2340e6) 8%, white);
+  --color-tint2: color-mix(in oklab, var(--c-accent, #0aa5f0) 11%, white);
+  --color-tint3: color-mix(in oklab, var(--c-primary, #2340e6) 16%, white);
+  --color-line: #e7e9f2;
+  --color-muted: #5b6178;
+  --animate-marquee: marquee 45s linear infinite;
+}
+
+/* Dark mode: only the public site (.site), never the dashboard. Toggled by the sun/moon button. */
+@custom-variant dark (&:where(.dark .site, .dark .site *));
+
+.dark .site {
+  color-scheme: dark;
+  --color-ink: #eef1ff;
+  --color-night: #18204a;
+  --color-card: #0b1029;
+  --color-paper: #080c21;
+  --color-line: #1f2850;
+  --color-muted: #9aa3c4;
+  --color-tint: color-mix(in oklab, var(--c-primary, #2340e6) 16%, #0b1029);
+  --color-tint2: color-mix(in oklab, var(--c-accent, #0aa5f0) 14%, #0b1029);
+  --color-tint3: color-mix(in oklab, var(--c-primary, #2340e6) 26%, #0b1029);
+  --wash-top: #0d1333;
+  --line-c: rgba(255, 255, 255, .04);
+}
+html.dark body { background: #0b1029; }
+/* Blue text needs to be brighter on dark backgrounds to stay readable. */
+.dark .site .text-primary, .dark .site .hover\:text-primary:hover { color: color-mix(in oklab, var(--color-primary) 50%, #cfe0ff); }
+.dark .site .theme-light .text-primary { color: var(--color-primary); }
+
+/* Illustrated screens and light browser frames keep their light look in dark mode. */
+.theme-light {
+  color-scheme: light;
+  --color-ink: var(--c-ink, #060b26);
+  --color-night: var(--c-ink, #060b26);
+  --color-card: #ffffff;
+  --color-paper: #f6f7fb;
+  --color-line: #e7e9f2;
+  --color-muted: #5b6178;
+  --color-tint: color-mix(in oklab, var(--c-primary, #2340e6) 8%, white);
+  --color-tint2: color-mix(in oklab, var(--c-accent, #0aa5f0) 11%, white);
+  --color-tint3: color-mix(in oklab, var(--c-primary, #2340e6) 16%, white);
+  color: var(--color-ink);
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes typing { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+body { @apply bg-card text-ink font-sans antialiased; }
+::selection { background: color-mix(in oklab, var(--color-primary) 22%, transparent); }
+
+/* Gradient word in headlines, gradient buttons and panels */
+.text-brand {
+  background: linear-gradient(100deg, var(--color-primary) 10%, var(--color-accent) 95%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.bg-brand { background: linear-gradient(115deg, var(--color-primary), var(--color-accent)); }
+.bg-brand-deep { background: linear-gradient(125deg, color-mix(in oklab, var(--color-primary) 85%, black) 0%, var(--color-primary) 45%, var(--color-accent) 110%); }
+.shadow-brand { box-shadow: 0 14px 30px -12px color-mix(in oklab, var(--color-primary) 65%, transparent); }
+.shadow-soft { box-shadow: 0 30px 60px -35px rgba(6, 11, 38, .28); }
+
+/* Soft tinted wash at the top of page heroes */
+.hero-wash {
+  background:
+    radial-gradient(55% 70% at 50% -10%, color-mix(in oklab, var(--color-primary) 14%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 90% 10%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent 70%),
+    linear-gradient(to bottom, var(--wash-top, #fafbff), var(--color-paper));
+}
+.tint-wash {
+  background:
+    radial-gradient(50% 60% at 0% 0%, color-mix(in oklab, var(--color-primary) 9%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 100% 100%, color-mix(in oklab, var(--color-accent) 10%, transparent), transparent 70%),
+    var(--color-paper);
+}
+.lines-bg {
+  background-image: linear-gradient(to right, var(--line-c, rgba(6, 11, 38, .045)) 1px, transparent 1px);
+  background-size: 120px 100%;
+}
+.lines-bg-dark {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 120px 100%;
+}
+.dots-bg { background-image: radial-gradient(color-mix(in oklab, var(--color-primary) 16%, transparent) 1px, transparent 1px); background-size: 18px 18px; }
+
+/* Big pale numbers on cards (01, 02…) */
+.num-ghost {
+  font-weight: 700; line-height: .8; letter-spacing: -.04em;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-primary) 22%, var(--color-card)), color-mix(in oklab, var(--color-primary) 6%, var(--color-card)));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.mask-fade-x { mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+
+/* Gentle fade-in when a block comes into view (no jumping) */
+.reveal { opacity: 0; transition: opacity .6s ease; }
+.reveal.in { opacity: 1; }
+.msg-pop { animation: pop .35s ease both; }
+.fade-in { animation: fadein .35s ease both; }
+.typing span { animation: typing 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.carousel-pad { padding-inline: max(1.25rem, calc((100% - 80rem) / 2 + 1.25rem)); scroll-padding-inline: max(1.25rem, calc((100% - 80rem) / 2 + 1.25rem)); }
+@media (min-width: 640px) { .carousel-pad { padding-inline: max(2rem, calc((100% - 80rem) / 2 + 2rem)); scroll-padding-inline: max(2rem, calc((100% - 80rem) / 2 + 2rem)); } }
+
+.prose-q h2 { @apply text-2xl font-semibold mt-10 mb-3; }
+.prose-q h3 { @apply text-xl font-semibold mt-8 mb-2; }
+.prose-q p { @apply text-muted leading-relaxed mb-4; }
+.prose-q ul { @apply list-disc pl-6 text-muted mb-4 space-y-1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transition: none; }
+  .animate-marquee { animation: none; }
+}

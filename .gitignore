@@ -1,0 +1,18 @@
+# App-specific rules are in src/main/.gitignore.
+
+# Secrets anywhere in the repo
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output anywhere
+node_modules/
+dist/
+
+# Editors and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets: never commit. Copy .env.example to .env instead.
+.env
+.env.*
+!.env.example
+
+# Live data: website content edited in the dashboard, enquiries (personal data),
+# backups, the login secret and uploaded images. A fresh install starts from
+# server/defaultContent.js. Back these up separately (Dashboard -> Settings -> Backup).
+server/data/
+server/uploads/
+
+# Logs and caches
+*.log
+npm-debug.log*
+.npm/
+.cache/
+.vite/
+coverage/
+
+# Editors and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

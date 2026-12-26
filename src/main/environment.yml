@@ -1,0 +1,13 @@
+# Conda environment for the Q1 Solution website.
+# Keeps Node.js inside its own environment, separate from the rest of the system.
+#
+#   conda env create -f environment.yml
+#   conda activate venv-qonesolution
+#   npm ci
+#
+# npm packages are installed into ./node_modules (inside the project), not globally.
+name: venv-qonesolution
+channels:
+  - conda-forge
+dependencies:
+  - nodejs=22

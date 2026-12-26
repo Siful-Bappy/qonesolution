@@ -1,0 +1,11 @@
+# docker compose up -d --build   ->  http://localhost:4000
+services:
+  web:
+    build: .
+    ports:
+      - "4000:4000"
+    env_file: .env
+    volumes:
+      - ./server/data:/app/server/data
+      - ./server/uploads:/app/server/uploads
+    restart: unless-stopped
