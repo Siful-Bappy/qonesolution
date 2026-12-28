@@ -34,3 +34,7 @@ h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1.02;margin:1rem 0 1.2rem;font-w
 @media (max-width:560px){.sgrid,.vids,.tgrid{grid-template-columns:1fr}.stats{gap:1.4rem}.days{gap:.3rem}.days button span{font-size:11px}}
 @media (max-width:560px){.filters{max-width:100%;overflow-x:auto;scrollbar-width:none}.filters button{white-space:nowrap;padding:.45rem .8rem}.slot{grid-template-columns:58px minmax(0,1fr) auto;padding:.9rem}.slot button{padding:.55rem .8rem}}
 @media (max-width:560px){.head .filters{width:100%;flex-wrap:wrap;justify-content:center;border-radius:18px;overflow:visible}}
+img.pose{width:100%;max-width:470px;aspect-ratio:.92;object-fit:cover;border-radius:240px 240px 32px 32px;box-shadow:0 30px 60px -30px rgba(61,58,51,.45)}
+.rart img{display:block;width:100%;height:100%;min-height:360px;object-fit:cover}
+.st .stimg{display:block;width:100%;height:170px;object-fit:cover}
+.vid .th img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s}.vid:hover .th img{transform:scale(1.04)}

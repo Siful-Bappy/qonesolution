@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maple & Stone Realty · Homes for sale and rent in Toronto</title>
+<meta name="description" content="Maple & Stone Realty, homes for sale and rent in Toronto and the GTA. Demo website designed and developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23143d33'/><path d='M7 16l9-8 9 8v9H7z' fill='none' stroke='%23f2c36b' stroke-width='2.4' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32"><path d="M5 16l11-9 11 9v11H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 27v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Maple <i>&</i> Stone</a>
+  <nav><a href="#listings" data-mode="buy">Buy</a><a href="#listings" data-mode="rent">Rent</a><a href="#sell">Sell</a><a href="#areas">Neighbourhoods</a><a href="#mortgage">Mortgage</a></nav>
+  <div class="acts"><button class="ghost" id="savedBtn">♡ Saved <b id="savedN">0</b></button><a class="btn sm" href="#sell">Free valuation</a></div>
+</header>
+
+<section class="hero">
+  <img src="img/hero.jpg" alt="Stone house with balcony and pitched roof">
+  <div class="hero-in">
+    <h1>Find a home you’ll<br>love coming back to.</h1>
+    <p>1,240 homes for sale and rent across Toronto and the GTA, with local agents who answer the same day.</p>
+    <form class="search" id="search">
+      <div class="seg"><button type="button" class="on" data-m="buy">Buy</button><button type="button" data-m="rent">Rent</button></div>
+      <label>Location<select id="fArea"><option value="">All areas</option></select></label>
+      <label>Type<select id="fType"><option value="">Any type</option><option>House</option><option>Condo</option><option>Townhouse</option></select></label>
+      <label>Bedrooms<select id="fBeds"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+      <button class="btn">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="stats"><div><b>$1.12M</b><span>Average sold price, last 90 days</span></div><div><b>14 days</b><span>Average time to sell with us</span></div><div><b>103%</b><span>Of asking price achieved</span></div><div><b>4.9 ★</b><span>From 860 client reviews</span></div></section>
+
+<section class="sec" id="listings">
+  <div class="head"><div><span class="eyebrow" id="lEye">Homes for sale</span><h2 id="lTitle">Featured listings</h2></div>
+    <div class="sort"><span id="count"></span><select id="sort"><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec" id="areas">
+  <div class="head"><div><span class="eyebrow">Neighbourhood guides</span><h2>Where do you want to live?</h2></div></div>
+  <div class="areas" id="areaGrid"></div>
+</section>
+
+<section class="mort" id="mortgage">
+  <div><span class="eyebrow">Mortgage calculator</span><h2>What will it cost each month?</h2><p>A quick estimate based on a 25-year amortisation. Your rate depends on your lender and credit.</p>
+    <label>Home price <b id="vPrice"></b><input type="range" id="mPrice" min="400000" max="3000000" step="10000" value="1100000"></label>
+    <label>Down payment <b id="vDown"></b><input type="range" id="mDown" min="5" max="50" step="1" value="20"></label>
+    <label>Interest rate <b id="vRate"></b><input type="range" id="mRate" min="2" max="8" step="0.05" value="4.79"></label></div>
+  <div class="mres"><span>Estimated monthly payment</span><b id="mPay"></b><ul><li><span>Mortgage amount</span><b id="mAmt"></b></li><li><span>Land transfer tax (est.)</span><b id="mLtt"></b></li><li><span>Down payment</span><b id="mDp"></b></li></ul><button class="btn" data-demo-form>Get pre-approved</button></div>
+</section>
+
+<section class="sell" id="sell">
+  <img loading="lazy" src="img/in-living.jpg" alt="Bright living room">
+  <div><span class="eyebrow">Selling?</span><h2>Get a free home valuation in 24 hours</h2><p>A local agent compares your home with recent sales on your street and sends you a written price range, with no obligation.</p>
+    <form data-demo-form="form" class="vform"><input required placeholder="Property address"><select><option>House</option><option>Condo</option><option>Townhouse</option></select><input required placeholder="Your name"><input required type="email" placeholder="Email"><button class="btn">Get my valuation</button></form></div>
+</section>
+
+<footer class="foot">
+  <div><a class="logo" href="#">Maple <i>&</i> Stone</a><p>88 King Street West, Toronto ON · (416) 000-0000</p></div>
+  <p class="small">© Maple & Stone Realty (demo brand). Listings, prices, agents and statistics are illustrative. Not a real brokerage.</p>
+  <div data-q1-credit></div>
+</footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

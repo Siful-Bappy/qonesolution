@@ -13,6 +13,10 @@ var P = [
   { id: 'band', name: 'Pulse Band 2', category: 'Wearables', price: 299, rating: 4.5, reviews: 2210, art: 'watch', look: D('#22c55e', '#14b8a6'), desc: 'Slim fitness band with sleep and stress tracking.', spec: { Display: '1.5" AMOLED', Health: 'HR, SpO2, sleep', Battery: '14 days', Water: '5 ATM', GPS: 'Connected' }, sold: 30 },
   { id: 'action', name: 'GoAction 4K Cam', category: 'Cameras', price: 1199, rating: 4.6, reviews: 610, art: 'camera', look: D('#38bdf8', '#0ea5e9'), desc: 'Rugged 4K action camera with HyperSmooth-style stabilisation.', spec: { Sensor: '27 MP', Video: '5.3K 60p', Stabilisation: 'Electronic', Screen: 'Dual screens', Weight: '150 g' }, sold: 25 },
 ];
+// Real product photos (img/), used instead of the drawings
+var PHOTOS = {"nova-pro": "img/nova-pro.jpg", "nova": "img/nova.jpg", "pixa": "img/pixa.jpg", "ultra14": "img/ultra14.jpg", "creator16": "img/creator16.jpg", "anc": "img/anc.jpg", "buds": "img/buds.jpg", "watch": "img/watch.jpg", "cam": "img/cam.jpg", "boom": "img/boom.jpg", "band": "img/band.jpg", "action": "img/action.jpg"};
+P.forEach(function (p) { if (PHOTOS[p.id]) p.photo = PHOTOS[p.id]; });
+
 var cats = ['all', 'Phones', 'Laptops', 'Audio', 'Wearables', 'Cameras'], cur = 'all', cmp = [];
 function card(p) {
   return '<article class="card" data-reveal><div class="img" data-quick="' + p.id + '">' + Q1.art(p) + '</div><h3>' + p.name + '</h3><div class="meta"><span class="rate">★ ' + p.rating + '</span> · ' + p.reviews.toLocaleString() + ' reviews</div>' +

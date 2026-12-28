@@ -6,50 +6,34 @@ import { useContent } from '../lib/content.jsx';
 import { Btn, Card, CollectionEditor, ObjectEditor, PageHeader, SaveBar, useDraft } from './editors.jsx';
 import { inputCls, SchemaForm, Toggle } from './fields.jsx';
 import * as S from './schemas.js';
-
-/* ------------------------------------------------------------------ Login */
-function Login({ onIn }) {
-  const [pw, setPw] = useState('');
-  const [err, setErr] = useState('');
-  const [busy, setBusy] = useState(false);
-  async function submit(e) {
-    e.preventDefault();
-    setBusy(true); setErr('');
-    try {
-      const r = await api('/api/auth/login', { method: 'POST', body: { password: pw } });
-      setToken(r.token);
-      onIn();
-    } catch (e2) { setErr(e2.message); }
-    setBusy(false);
-  }
-  return (
-    <div className="relative grid min-h-screen place-items-center overflow-hidden bg-ink p-4">
-      <div className="absolute inset-0 lines-bg-dark" />
-      <div className="absolute left-1/2 top-1/3 size-[40rem] -translate-x-1/2 rounded-full bg-primary/30 blur-[140px]" />
-      <form onSubmit={submit} className="relative w-full max-w-sm rounded-3xl bg-white p-8 shadow-2xl">
-        <span className="grid size-12 place-items-center rounded-2xl bg-brand text-white"><Icon name="lock" /></span>
-        <h1 className="mt-5 text-2xl font-semibold">Dashboard</h1>
-        <p className="mt-1 text-sm text-muted">Sign in to manage the website.</p>
-        <input type="password" autoFocus className={`${inputCls} mt-6`} placeholder="Password" value={pw} onChange={(e) => setPw(e.target.value)} />
-        {err && <p className="mt-2 text-sm text-red-600">{err}</p>}
-        <button disabled={busy} className="mt-4 w-full rounded-xl bg-ink py-3 font-medium text-white transition hover:bg-primary">{busy ? 'Signing in…' : 'Sign in'}</button>
-        <Link to="/" className="mt-4 block text-center text-sm text-muted hover:text-ink">← Back to website</Link>
-      </form>
-    </div>
-  );
-}
+import { Offers } from './offers.jsx';
+import { LeadFinder } from './prospects.jsx';
+import { PortfolioAdmin } from './portfolio.jsx';
+import { Login, MeContext, MyAccount, RoleBadge, TeamAccounts, useCan, useMe } from './accounts.jsx';
 
 /* ------------------------------------------------------------------ Navigation */
+// Which access area (server/permissions.js) each dashboard page needs. Pages not listed are open to everyone signed in.
+const PAGE_AREA = {
+  leads: 'leads', prospects: 'prospects', offers: 'offers', hero: 'home', sections: 'home', showreel: 'home', 'ai-demo': 'home', solutions: 'home', why: 'home', tech: 'home',
+  services: 'catalog', products: 'catalog', 'case-studies': 'work', portfolio: 'work', clients: 'work', testimonials: 'work',
+  pricing: 'pricing', faqs: 'pricing', about: 'company', film: 'company', team: 'company', hire: 'company', careers: 'company', pages: 'company',
+  media: 'media', settings: 'settings', users: 'users',
+};
+
 const NAV = [
-  { group: '', items: [['', 'Overview', 'home'], ['leads', 'Enquiries', 'inbox']] },
+  { group: '', items: [['', 'Overview', 'home']] },
+  { group: 'Sales', items: [['leads', 'Enquiries', 'inbox'], ['prospects', 'Lead finder', 'search'], ['offers', 'Custom offers', 'tag']] },
   { group: 'Home page', items: [['hero', 'Hero', 'sparkles'], ['sections', 'Sections & order', 'grid'], ['showreel', 'Showreel video', 'sparkles'], ['ai-demo', 'AI chat demo', 'bot'], ['solutions', 'Solution finder', 'help'], ['why', 'Why us & process', 'check'], ['tech', 'Tech stack', 'cpu']] },
   { group: 'Content', items: [['case-studies', 'Case studies', 'file'], ['services', 'Services', 'layers'], ['products', 'Products', 'cart'], ['portfolio', 'Portfolio', 'briefcase'], ['clients', 'Client logos', 'star'], ['testimonials', 'Testimonials', 'quote'], ['pricing', 'Pricing', 'tag'], ['faqs', 'FAQ', 'help']] },
   { group: 'Company', items: [['about', 'About & founder', 'info'], ['film', 'About film (video)', 'sparkles'], ['team', 'Team', 'users'], ['hire', 'Hire Us page', 'rocket'], ['careers', 'Careers', 'briefcase'], ['pages', 'Legal pages', 'file']] },
-  { group: 'System', items: [['media', 'Media library', 'image'], ['settings', 'Settings', 'settings']] },
+  { group: 'System', items: [['media', 'Media library', 'image'], ['settings', 'Settings', 'settings'], ['users', 'Team accounts', 'users'], ['account', 'My account', 'lock']] },
 ];
 
 function Sidebar({ newLeads, onLogout, open, setOpen }) {
   const { content } = useContent();
+  const me = useMe();
+  const allowed = useCan();
+  const nav = NAV.map((g) => ({ ...g, items: g.items.filter(([to]) => !PAGE_AREA[to] || allowed(PAGE_AREA[to])) })).filter((g) => g.items.length);
   return (
     <>
       <div className={`fixed inset-0 z-40 bg-ink/40 lg:hidden ${open ? '' : 'hidden'}`} onClick={() => setOpen(false)} />
@@ -59,7 +43,7 @@ function Sidebar({ newLeads, onLogout, open, setOpen }) {
           <div className="min-w-0"><div className="truncate text-sm font-semibold">{content.settings.brandName}</div><div className="text-xs text-muted">Dashboard</div></div>
         </div>
         <nav className="flex-1 space-y-5 overflow-y-auto p-3">
-          {NAV.map((g) => (
+          {nav.map((g) => (
             <div key={g.group}>
               {g.group && <div className="px-3 pb-1.5 font-mono text-[11px] uppercase tracking-wider text-muted">{g.group}</div>}
               {g.items.map(([to, label, icon]) => (
@@ -73,6 +57,11 @@ function Sidebar({ newLeads, onLogout, open, setOpen }) {
           ))}
         </nav>
         <div className="space-y-1 border-t border-line p-3">
+          <NavLink to="/admin/account" onClick={() => setOpen(false)} className="mb-1 flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-paper">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/10 text-sm font-semibold text-primary">{(me.name || '?')[0].toUpperCase()}</span>
+            <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{me.name}</span><span className="block truncate text-xs text-muted">{me.email}</span></span>
+            <RoleBadge role={me.role} />
+          </NavLink>
           <a href="/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink/75 hover:bg-paper"><Icon name="external" className="size-4" />Open website</a>
           <button onClick={onLogout} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink/75 hover:bg-paper"><Icon name="logout" className="size-4" />Sign out</button>
         </div>
@@ -104,19 +93,21 @@ function launchChecklist(c) {
 
 function Overview({ leads }) {
   const { content } = useContent();
+  const me = useMe();
+  const allowed = useCan();
   const vis = (l) => l.filter((x) => x.visible !== false).length;
   const stats = [
-    ['New enquiries', leads.filter((l) => l.status === 'new').length, 'inbox', '/admin/leads'],
-    ['Services', vis(content.services), 'layers', '/admin/services'],
-    ['Products', vis(content.products), 'cart', '/admin/products'],
-    ['Projects', vis(content.projects), 'briefcase', '/admin/portfolio'],
-  ];
+    ['New enquiries', leads.filter((l) => l.status === 'new').length, 'inbox', '/admin/leads', 'leads'],
+    ['Services', vis(content.services), 'layers', '/admin/services', 'catalog'],
+    ['Products', vis(content.products), 'cart', '/admin/products', 'catalog'],
+    ['Projects', vis(content.projects), 'briefcase', '/admin/portfolio', 'work'],
+  ].filter((x) => allowed(x[4]));
   const checks = launchChecklist(content);
   const done = checks.filter(([, ok]) => ok).length;
   const week = leads.filter((l) => Date.now() - new Date(l.createdAt) < 7 * 864e5).length;
   return (
     <div>
-      <PageHeader title="Welcome back 👋" subtitle="Everything on the website can be changed from here. Changes go live as soon as you save.">
+      <PageHeader title={`Welcome back, ${me.name.split(' ')[0]} 👋`} subtitle="The parts of the website your account can change are in the menu. Changes go live as soon as you save.">
         <a href="/" target="_blank" rel="noreferrer"><Btn icon="external">Open website</Btn></a>
       </PageHeader>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -127,8 +118,8 @@ function Overview({ leads }) {
           </Link>
         ))}
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <Card>
+      <div className={`mt-6 grid gap-6 ${allowed('leads') ? 'lg:grid-cols-[1.3fr_1fr]' : ''}`}>
+        {allowed('leads') && <Card>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-semibold">Latest enquiries</h2>
             <span className="text-sm text-muted">{week} this week</span>
@@ -143,7 +134,7 @@ function Overview({ leads }) {
               </Link>
             ))}
           </div>
-        </Card>
+        </Card>}
         <Card>
           <h2 className="font-semibold">Before you launch</h2>
           <p className="mt-1 text-sm text-muted">{done} of {checks.length} done. These still show demo content.</p>
@@ -315,9 +306,9 @@ function PricingAdmin() {
   const { content } = useContent();
   return (
     <div className="space-y-12">
-      <CollectionEditor contentKey="plans" title="Pricing packages" subtitle="Each package belongs to a tab. “Most popular” packages also appear on the home page." preview="/pricing"
-        schema={S.planSchema(content.pricingGroups)} display={(x) => ({ title: x.name, subtitle: `${x.price} ${x.period || ''}`, icon: 'tag', badge: content.pricingGroups.find((g) => g.id === x.group)?.title })}
-        blank={{ name: 'New package', group: content.pricingGroups[0]?.id || '', price: 'On request', period: '', description: '', features: [], popular: false }} />
+      <CollectionEditor contentKey="plans" title="Pricing packages" subtitle="Each package belongs to a tab and has a Bangladesh (৳) and an International ($) price. Visitors switch between them on the pricing page." preview="/pricing"
+        schema={S.planSchema(content.pricingGroups)} display={(x) => ({ title: x.name, subtitle: `${x.price} · ${x.priceIntl || x.price} ${x.period || ''}`, icon: 'tag', badge: content.pricingGroups.find((g) => g.id === x.group)?.title })}
+        blank={{ name: 'New package', group: content.pricingGroups[0]?.id || '', tech: '', price: 'On request', priceIntl: 'On request', regions: 'both', period: '', description: '', features: [], popular: false }} />
       <CollectionEditor contentKey="pricingGroups" title="Pricing tabs" schema={S.pricingGroupSchema} hasVisible={false} display={(x) => ({ title: x.title, subtitle: x.subtitle })} blank={{ title: 'New tab', subtitle: '', icon: 'tag' }} />
     </div>
   );
@@ -401,21 +392,30 @@ function Media() {
 }
 
 function SettingsAdmin() {
+  const allowed = useCan();
   return (
     <div className="space-y-6">
       <ObjectEditor contentKey="settings" title="Settings" subtitle="Brand, colours, contact details, social links and Google (SEO) text." schema={S.settingsSchema} />
-      <Card className="flex flex-wrap items-center justify-between gap-4">
+      {allowed('leads') && <Card className="flex flex-wrap items-center justify-between gap-4">
         <div><div className="font-semibold">Backup</div><p className="text-sm text-muted">Download all website content and enquiries as one file. The server also keeps a daily copy for 30 days.</p></div>
         <Btn icon="download" onClick={() => download('/api/admin/backup', `qonesolution-backup-${new Date().toISOString().slice(0, 10)}.json`)}>Download backup</Btn>
-      </Card>
+      </Card>}
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ App */
+/** Shows a page only to accounts with its area; others get a short note instead. */
+function Guard({ page, children }) {
+  const allowed = useCan();
+  if (!PAGE_AREA[page] || allowed(PAGE_AREA[page])) return children;
+  return <Card className="text-center"><Icon name="lock" className="mx-auto size-6 text-muted" /><p className="mt-3 font-medium">Your account does not have access to this page.</p><p className="mt-1 text-sm text-muted">Ask the owner or your manager if you need it.</p></Card>;
+}
+
 export default function AdminApp() {
   const { content } = useContent();
   const [authed, setAuthed] = useState(Boolean(getToken()));
+  const [me, setMe] = useState(null);
   const [leads, setLeads] = useState([]);
   const [menu, setMenu] = useState(false);
   const loc = useLocation();
@@ -425,23 +425,31 @@ export default function AdminApp() {
     window.addEventListener('qone:logout', out);
     return () => window.removeEventListener('qone:logout', out);
   }, []);
+  // Who is signed in (also re-checks the token: a switched-off account is sent back to the sign-in page).
   useEffect(() => {
-    if (!authed) return;
+    if (!authed) { setMe(null); return; }
+    api('/api/auth/me', { auth: true }).then((r) => setMe(r.user)).catch(() => {});
+  }, [authed]);
+  const canLeads = Boolean(me?.permissions?.includes('leads'));
+  useEffect(() => {
+    if (!canLeads) { setLeads([]); return; }
     const load = () => api('/api/admin/leads', { auth: true }).then(setLeads).catch(() => {});
     load();
     const t = setInterval(load, 60000);
     return () => clearInterval(t);
-  }, [authed]);
+  }, [canLeads]);
   useEffect(() => { document.title = 'Dashboard'; }, [loc.pathname]);
 
   const services = content?.services || [];
   const groups = useMemo(() => [...new Set(services.map((s) => s.group).filter(Boolean))], [services]);
 
-  if (!authed) return <Login onIn={() => setAuthed(true)} />;
-  if (!content) return null;
+  if (!authed) return <Login onIn={(u) => { setMe(u); setAuthed(true); }} />;
+  if (!content || !me) return null;
   const logout = () => { setToken(''); setAuthed(false); };
+  const G = (page, el) => <Guard page={page}>{el}</Guard>;
 
   return (
+    <MeContext.Provider value={{ me, setMe }}>
     <div className="min-h-screen bg-paper">
       <Sidebar newLeads={leads.filter((l) => l.status === 'new').length} onLogout={logout} open={menu} setOpen={setMenu} />
       <div className="lg:pl-64">
@@ -452,38 +460,42 @@ export default function AdminApp() {
         <main className="mx-auto max-w-5xl p-4 sm:p-8">
           <Routes>
             <Route index element={<Overview leads={leads} />} />
-            <Route path="leads" element={<Leads leads={leads} setLeads={setLeads} />} />
-            <Route path="hero" element={<ObjectEditor contentKey="hero" title="Hero" subtitle="The first thing visitors see on the home page. The headline is first part + coloured word(s) + last part." schema={S.heroSchema} preview="/" />} />
-            <Route path="sections" element={<SectionsEditor />} />
-            <Route path="film" element={<ObjectEditor contentKey="film" title="About film" subtitle="The documentary-style film on the About page: logo, who we are, the office, the world map, your work, before/after, services, numbers and contacts. Change texts, screenshots, countries and chapter order, or paste a real video link." schema={S.filmSchema} preview="/about" />} />
-            <Route path="showreel" element={<ObjectEditor contentKey="showreel" title="Showreel" subtitle="The animated “video” on the home, services, about and Hire Us pages. Each scene has a fixed animation; change its texts, order or hide it. Paste a real video link to show a video instead." schema={S.showreelSchema} preview="/" />} />
-            <Route path="ai-demo" element={<ObjectEditor contentKey="aiDemo" title="AI chat demo" subtitle="The animated WhatsApp conversation in the AI section of the home page." schema={S.aiDemoSchema} preview="/" />} />
-            <Route path="solutions" element={<CollectionEditor contentKey="solutions" title="Solution finder" subtitle="Goals the visitor can pick, and what you recommend for each." schema={S.solutionSchema(services)} hasVisible={false} display={(x) => ({ title: x.goal, subtitle: x.title, icon: 'help' })} blank={{ goal: 'New goal', title: '', points: [], service: '' }} preview="/" />} />
-            <Route path="why" element={<WhyProcess />} />
-            <Route path="tech" element={<CollectionEditor contentKey="tech" title="Tech stack" schema={S.techSchema} hasVisible={false} display={(x) => ({ title: x.group, subtitle: (x.items || []).join(', '), icon: x.icon || 'cpu' })} blank={{ group: 'New group', subtitle: '', icon: 'cpu', items: [] }} />} />
-            <Route path="services" element={<CollectionEditor contentKey="services" title="Services" subtitle="Each service gets its own page at /services/<address>, a card on the home page and an entry in the menu." schema={S.serviceSchema(groups)} preview="/services"
-              display={(x) => ({ title: x.title, subtitle: x.short, icon: x.icon, badge: x.group })} blank={{ title: 'New service', group: groups[0] || 'Services', icon: 'sparkles', short: '', headline: '', description: '', bullets: [], features: [], tech: [], faqs: [] }} />} />
-            <Route path="products" element={<CollectionEditor contentKey="products" title="Products" subtitle="Your own software products. Each has a page at /products/<address> and appears in the Products menu." schema={S.productSchema} preview="/products"
-              display={(x) => ({ title: x.name, subtitle: x.tagline, icon: x.icon, image: x.image, badge: x.status })} blank={{ name: 'New product', tagline: '', description: '', icon: 'sparkles', mock: 'site', modules: [], audience: [], notice: '', status: 'Coming soon', price: 'Request a demo', url: '', image: '', features: [] }} />} />
-            <Route path="portfolio" element={<CollectionEditor contentKey="projects" title="Portfolio" subtitle="Projects for the home page carousel, the portfolio page and each service page." schema={S.projectSchema(services, content.caseStudies || [])} preview="/portfolio"
-              display={(x) => ({ title: x.title, subtitle: x.client, image: x.image, icon: 'briefcase', badge: x.featured ? `★ ${x.category}` : x.category })} blank={{ title: 'New project', client: '', category: '', service: '', mock: 'site', caseStudy: '', domain: '', description: '', image: '', url: '', tags: [], results: [], challenge: '', solution: '', featured: false }} />} />
-            <Route path="clients" element={<CollectionEditor contentKey="clients" title="Client logos" subtitle="The scrolling logo strip." schema={S.clientSchema} preview="/" display={(x) => ({ title: x.name, image: x.logo, icon: 'star' })} blank={{ name: 'New client', logo: '' }} />} />
-            <Route path="testimonials" element={<CollectionEditor contentKey="testimonials" title="Testimonials" schema={S.testimonialSchema} preview="/" display={(x) => ({ title: x.name, subtitle: x.quote, image: x.photo, icon: 'quote', badge: x.company })} blank={{ name: '', role: '', company: '', quote: '', rating: 5, photo: '' }} />} />
-            <Route path="pricing" element={<PricingAdmin />} />
-            <Route path="faqs" element={<CollectionEditor contentKey="faqs" title="FAQ" subtitle="Questions on the home and pricing pages." schema={S.faqSchema} preview="/" display={(x) => ({ title: x.q, subtitle: x.a, icon: 'help' })} blank={{ q: 'New question', a: '' }} />} />
-            <Route path="about" element={<AboutAdmin />} />
-            <Route path="team" element={<TeamAdmin />} />
-            <Route path="hire" element={<ObjectEditor contentKey="hire" title="Hire Us page" subtitle="The page behind the “Hire Us” button. Requests from its form arrive in Enquiries." schema={S.hireSchema} preview="/hire-us" />} />
-            <Route path="case-studies" element={<CollectionEditor contentKey="caseStudies" title="Case studies" subtitle="Full stories at /case-study/<address>. Upload real before/after screenshots when you have them; until then the illustrated screens are shown." schema={S.caseStudySchema} preview="/case-studies"
-              display={(x) => ({ title: x.client, subtitle: x.title?.replace(/\*/g, ''), image: x.heroImage, icon: 'file', badge: x.featured ? '★ Home page' : '' })} blank={blankCaseStudy} />} />
-            <Route path="careers" element={<CollectionEditor contentKey="careers" title="Careers" subtitle="Open positions on /careers." schema={S.careerSchema} preview="/careers" display={(x) => ({ title: x.title, subtitle: `${x.type} · ${x.location}`, icon: 'briefcase' })} blank={{ title: 'New position', type: 'Full-time', location: '', description: '' }} />} />
-            <Route path="pages" element={<CollectionEditor contentKey="pages" title="Legal pages" subtitle="Linked in the footer, at /legal/<address>." schema={S.pageSchema} hasVisible={false} display={(x) => ({ title: x.title, subtitle: `/legal/${x.id}`, icon: 'file' })} blank={{ title: 'New page', body: '' }} />} />
-            <Route path="media" element={<Media />} />
-            <Route path="settings" element={<SettingsAdmin />} />
+            <Route path="leads" element={G('leads', <Leads leads={leads} setLeads={setLeads} />)} />
+            <Route path="prospects" element={G('prospects', <LeadFinder />)} />
+            <Route path="offers" element={G('offers', <Offers />)} />
+            <Route path="hero" element={G('hero', <ObjectEditor contentKey="hero" title="Hero" subtitle="The first thing visitors see on the home page. The headline is first part + coloured word(s) + last part." schema={S.heroSchema} preview="/" />)} />
+            <Route path="sections" element={G('sections', <SectionsEditor />)} />
+            <Route path="film" element={G('film', <ObjectEditor contentKey="film" title="About film" subtitle="The documentary-style film on the About page: logo, who we are, the office, the world map, your work, before/after, services, numbers and contacts. Change texts, screenshots, countries and chapter order, or paste a real video link." schema={S.filmSchema} preview="/about" />)} />
+            <Route path="showreel" element={G('showreel', <ObjectEditor contentKey="showreel" title="Showreel" subtitle="The animated “video” on the home, services, about and Hire Us pages. Each scene has a fixed animation; change its texts, order or hide it. Paste a real video link to show a video instead." schema={S.showreelSchema} preview="/" />)} />
+            <Route path="ai-demo" element={G('ai-demo', <ObjectEditor contentKey="aiDemo" title="AI chat demo" subtitle="The animated WhatsApp conversation in the AI section of the home page." schema={S.aiDemoSchema} preview="/" />)} />
+            <Route path="solutions" element={G('solutions', <CollectionEditor contentKey="solutions" title="Solution finder" subtitle="Goals the visitor can pick, and what you recommend for each." schema={S.solutionSchema(services)} hasVisible={false} display={(x) => ({ title: x.goal, subtitle: x.title, icon: 'help' })} blank={{ goal: 'New goal', title: '', points: [], service: '' }} preview="/" />)} />
+            <Route path="why" element={G('why', <WhyProcess />)} />
+            <Route path="tech" element={G('tech', <CollectionEditor contentKey="tech" title="Tech stack" schema={S.techSchema} hasVisible={false} display={(x) => ({ title: x.group, subtitle: (x.items || []).join(', '), icon: x.icon || 'cpu' })} blank={{ group: 'New group', subtitle: '', icon: 'cpu', items: [] }} />)} />
+            <Route path="services" element={G('services', <CollectionEditor contentKey="services" title="Services" subtitle="Each service gets its own page at /services/<address>, a card on the home page and an entry in the menu." schema={S.serviceSchema(groups)} preview="/services"
+              display={(x) => ({ title: x.title, subtitle: x.short, icon: x.icon, badge: x.group })} blank={{ title: 'New service', group: groups[0] || 'Services', icon: 'sparkles', short: '', headline: '', description: '', bullets: [], features: [], tech: [], faqs: [] }} />)} />
+            <Route path="products" element={G('products', <CollectionEditor contentKey="products" title="Products" subtitle="Your own software products. Each has a page at /products/<address> and appears in the Products menu." schema={S.productSchema} preview="/products"
+              display={(x) => ({ title: x.name, subtitle: x.tagline, icon: x.icon, image: x.image, badge: x.status })} blank={{ name: 'New product', tagline: '', description: '', icon: 'sparkles', mock: 'site', modules: [], audience: [], notice: '', status: 'Coming soon', price: 'Request a demo', url: '', image: '', features: [] }} />)} />
+            <Route path="portfolio" element={G('portfolio', <PortfolioAdmin />)} />
+            <Route path="clients" element={G('clients', <CollectionEditor contentKey="clients" title="Client logos" subtitle="The scrolling logo strip." schema={S.clientSchema} preview="/" display={(x) => ({ title: x.name, image: x.logo, icon: 'star' })} blank={{ name: 'New client', logo: '' }} />)} />
+            <Route path="testimonials" element={G('testimonials', <CollectionEditor contentKey="testimonials" title="Testimonials" schema={S.testimonialSchema} preview="/" display={(x) => ({ title: x.name, subtitle: x.quote, image: x.photo, icon: 'quote', badge: x.company })} blank={{ name: '', role: '', company: '', quote: '', rating: 5, photo: '' }} />)} />
+            <Route path="pricing" element={G('pricing', <PricingAdmin />)} />
+            <Route path="faqs" element={G('faqs', <CollectionEditor contentKey="faqs" title="FAQ" subtitle="Questions on the home and pricing pages." schema={S.faqSchema} preview="/" display={(x) => ({ title: x.q, subtitle: x.a, icon: 'help' })} blank={{ q: 'New question', a: '' }} />)} />
+            <Route path="about" element={G('about', <AboutAdmin />)} />
+            <Route path="team" element={G('team', <TeamAdmin />)} />
+            <Route path="hire" element={G('hire', <ObjectEditor contentKey="hire" title="Hire Us page" subtitle="The page behind the “Hire Us” button. Requests from its form arrive in Enquiries." schema={S.hireSchema} preview="/hire-us" />)} />
+            <Route path="case-studies" element={G('case-studies', <CollectionEditor contentKey="caseStudies" title="Case studies" subtitle="Full stories at /case-study/<address>. Upload real before/after screenshots when you have them; until then the illustrated screens are shown." schema={S.caseStudySchema} preview="/case-studies"
+              display={(x) => ({ title: x.client, subtitle: x.title?.replace(/\*/g, ''), image: x.heroImage, icon: 'file', badge: x.featured ? '★ Home page' : '' })} blank={blankCaseStudy} />)} />
+            <Route path="careers" element={G('careers', <CollectionEditor contentKey="careers" title="Careers" subtitle="Open positions on /careers." schema={S.careerSchema} preview="/careers" display={(x) => ({ title: x.title, subtitle: `${x.type} · ${x.location}`, icon: 'briefcase' })} blank={{ title: 'New position', type: 'Full-time', location: '', description: '' }} />)} />
+            <Route path="pages" element={G('pages', <CollectionEditor contentKey="pages" title="Legal pages" subtitle="Linked in the footer, at /legal/<address>." schema={S.pageSchema} hasVisible={false} display={(x) => ({ title: x.title, subtitle: `/legal/${x.id}`, icon: 'file' })} blank={{ title: 'New page', body: '' }} />)} />
+            <Route path="media" element={G('media', <Media />)} />
+            <Route path="settings" element={G('settings', <SettingsAdmin />)} />
+            <Route path="users" element={G('users', <TeamAccounts />)} />
+            <Route path="account" element={<MyAccount />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Routes>
         </main>
       </div>
     </div>
+    </MeContext.Provider>
   );
 }

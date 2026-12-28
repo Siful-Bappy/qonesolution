@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LeadFlow CRM · Pipeline</title><link rel="stylesheet" href="app.css">
+<style>
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;min-height:0}
+.col{background:#f1f4f9;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h4{font-size:12.5px;display:flex;align-items:center;gap:6px;padding:2px 4px}
+.col h4 small{margin-left:auto;color:#64748b;font-weight:600}
+.dot{width:8px;height:8px;border-radius:99px}
+.deal{background:#fff;border:1px solid #e6eaf2;border-radius:11px;padding:10px;display:grid;gap:6px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.deal b{font-size:13px}.deal .row{justify-content:space-between}
+.tagx{font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px}
+.side2{display:grid;grid-template-rows:auto 1fr;gap:16px;min-height:0}
+.act li{list-style:none;display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f1f4f9;font-size:12.5px}
+.act li:last-child{border:0}
+</style></head>
+<body>
+<div class="app">
+  <aside class="side light">
+    <div class="brand"><i style="background:linear-gradient(135deg,#7c3aed,#2563eb)">L</i>LeadFlow</div>
+    <div class="nav" data-ic="home">Overview</div>
+    <div class="nav on" data-ic="chart">Pipeline</div>
+    <div class="nav" data-ic="users">Contacts <span class="n">1.2k</span></div>
+    <div class="nav" data-ic="mail">Inbox <span class="n">8</span></div>
+    <div class="nav" data-ic="cal">Meetings</div>
+    <div class="nav" data-ic="file">Quotes</div>
+    <div class="sep">Automation</div>
+    <div class="nav" data-ic="bolt">Sequences</div>
+    <div class="nav" data-ic="chat">WhatsApp</div>
+    <div class="nav" data-ic="sheet">Reports</div>
+    <div style="margin-top:auto;border:1px solid #e6eaf2;border-radius:12px;padding:12px;font-size:12px">
+      <b style="font-size:13px">AI assistant</b><div class="muted" style="margin:4px 0 8px">3 deals need a follow-up today</div>
+      <span class="btn" style="height:30px;font-size:12px;background:#7c3aed">Draft emails</span>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top"><h1>Sales pipeline</h1><span class="chip">Q1 2027</span><span class="chip">All owners</span>
+      <div class="search" data-ic="search">Search deals, companies…</div>
+      <span class="btn" data-ic="plus">New deal</span><div class="av" style="background:#7c3aed">SM</div></div>
+    <div class="content" style="grid-template-rows:auto 1fr">
+      <div class="k4">
+        <div class="card kpi"><span>Open pipeline</span><b>$1,284,500</b><span class="up">▲ 18% vs last quarter</span></div>
+        <div class="card kpi"><span>Won this month</span><b>$212,400</b><span class="up">▲ 9 deals closed</span></div>
+        <div class="card kpi"><span>Win rate</span><b>32.4%</b><span class="up">▲ 3.1 pts</span></div>
+        <div class="card kpi"><span>Avg. sales cycle</span><b>21 days</b><span class="down">▼ 2 days slower</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:16px;min-height:0">
+        <div class="board" id="board"></div>
+        <div class="side2">
+          <div class="card"><h3>Revenue forecast <small>next 6 months</small></h3><div id="fc" style="margin-top:12px"></div></div>
+          <div class="card" style="min-height:0;overflow:hidden"><h3>Activity</h3><ul class="act" id="act" style="margin-top:6px"></ul></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+<script>
+var C=[['New lead','#94a3b8',[['Nordic Home AB','Website + store',18500,'SE','NH','#0ea5e9'],['Brightway Clinics','Patient app',42000,'UK','BC','#16a34a'],['Atlas Freight','Tracking portal',27000,'AE','AF','#f59e0b']]],
+['Qualified','#2563eb',[['Maple Dental','Booking system',12800,'CA','MD','#6366f1'],['Sunrise Foods','B2B ordering',36400,'BD','SF','#ef4444'],['Kora Skincare','Shopify migration',9600,'KR','KS','#ec4899']]],
+['Proposal','#7c3aed',[['Helix Logistics','Fleet dashboard',58000,'DE','HL','#0f766e'],['Pearl Academy','LMS + app',44500,'MY','PA','#a855f7']]],
+['Negotiation','#f59e0b',[['Vista Hotels','Booking engine',73500,'PT','VH','#0891b2'],['GreenMart','POS + ERP',29900,'BD','GM','#22c55e']]],
+['Won','#16a34a',[['Coastal Realty','Property portal',31200,'CA','CR','#334155'],['FitLab','AI fitness app',48000,'US','FL','#dc2626']]]];
+document.getElementById('board').innerHTML=C.map(function(c){var t=c[2].reduce(function(a,d){return a+d[2]},0);return '<div class="col"><h4><span class="dot" style="background:'+c[1]+'"></span>'+c[0]+'<small>$'+(t/1000).toFixed(1)+'k</small></h4>'+c[2].map(function(d,i){return '<div class="deal"><div class="row"><b>'+d[0]+'</b><span class="tagx s">'+d[3]+'</span></div><span class="tiny muted">'+d[1]+'</span><div class="row"><span class="bold">$'+d[2].toLocaleString()+'</span><span class="av" style="width:24px;height:24px;font-size:10px;background:'+d[5]+'">'+d[4]+'</span></div>'+(i===0&&c[0]!=='Won'?'<div class="bar"><i style="width:'+(30+i*20+C.indexOf(c)*15)+'%;background:'+c[1]+'"></i></div>':'')+'</div>'}).join('')+'</div>'}).join('');
+document.getElementById('fc').innerHTML=area([120,148,139,172,190,214],268,120,'#7c3aed',{dash:[110,130,140,150,160,175],min:80})+'<div class="row tiny muted" style="justify-content:space-between;margin-top:6px"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>';
+document.getElementById('act').innerHTML=[['b','Email opened','Vista Hotels · proposal v2','2m'],['g','Deal won','FitLab · $48,000','1h'],['v','Meeting booked','Helix Logistics · Tue 10:00','2h'],['y','Follow-up due','Sunrise Foods · call back','3h'],['s','Note added','Pearl Academy · wants Bangla UI','5h']].map(function(a){return '<li><span class="pill '+a[0]+'" style="height:22px">●</span><div style="flex:1"><b>'+a[1]+'</b><div class="tiny muted">'+a[2]+'</div></div><span class="tiny muted">'+a[3]+'</span></li>'}).join('');
+</script>
+</body></html>

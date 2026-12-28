@@ -49,7 +49,8 @@ export const settingsSchema = [
   { key: 'stats', label: 'Numbers (shown under the hero and on About)', type: 'items', addLabel: 'Add number', fields: [{ key: 'value', label: 'Value, e.g. 120+' }, { key: 'label', label: 'Label' }] },
   { key: 'footerText', label: 'Footer text', type: 'textarea' },
   { key: 'currency', label: 'Currency symbol' },
-  { key: 'priceNote', label: 'Pricing note', wide: true },
+  { key: 'priceNote', label: 'Pricing note (Bangladesh)', wide: true },
+  { key: 'priceNoteIntl', label: 'Pricing note (International)', wide: true },
   { key: 'announcement', label: 'Top announcement bar', type: 'group', fields: [
     { key: 'show', label: 'Show', type: 'toggle', toggleLabel: 'Show the bar' }, { key: 'link', label: 'Link' },
     { key: 'text', label: 'Text', wide: true },
@@ -126,22 +127,27 @@ export const projectSchema = (services, caseStudies = []) => [
   { key: 'category', label: 'Category (portfolio filter)', placeholder: 'AI Agent, ERP, Web App…' },
   { key: 'service', label: 'Service (shows on that service page)', type: 'select', options: services.map((s) => [s.id, s.title]) },
   { key: 'featured', label: 'Featured', type: 'toggle', toggleLabel: 'Show first on the home page' },
-  { key: 'image', label: 'Cover image', type: 'image', hint: '16:10 screenshot. The illustrated screen below is shown when empty.' },
+  { type: 'heading', label: 'Website & preview' },
+  { key: 'kind', label: 'Project type', type: 'select', options: [['client', 'Client project (real website)'], ['demo', 'Our demo website (/demos/…)'], ['concept', 'Concept / sample']], hint: 'For your own records and filters.' },
+  { key: 'url', label: 'Website address or demo link', placeholder: 'https://client.com or /demos/aurelle-beauty/', hint: 'Opens when visitors click the project.', wide: true },
+  { key: 'urlLabel', label: 'Link button text', placeholder: 'Visit site / Live demo' },
+  { key: 'domain', label: 'Address shown in the browser frame', placeholder: 'client.com' },
+  { key: 'preview', label: 'Picture in the frame', type: 'select', options: [['', 'Automatic: cover image, or the illustration'], ['image', 'Cover image (upload below)'], ['shot', 'Automatic screenshot of the website'], ['live', 'The live website itself (scaled down)'], ['mock', 'Illustrated screen']], allowEmpty: false, hint: 'Screenshot uses the free WordPress mShots service and can take a minute the first time. “Live website” only works for sites that allow being shown in a frame.' },
+  { key: 'showcase', label: 'List in “Live websites” section', type: 'select', options: [['', 'Automatic (demo links only)'], ['yes', 'Yes, show it there'], ['no', 'No']], allowEmpty: false },
+  { key: 'image', label: 'Cover image', type: 'image', hint: '16:10 screenshot (e.g. 1440×900).' },
   mock('mock', 'Illustrated screen'),
   { key: 'caseStudy', label: 'Case study', type: 'select', options: caseStudies.map((c) => [c.id, c.client || c.id]), hint: 'Links the card to a full case study.' },
-  { key: 'domain', label: 'Address shown in the browser frame', placeholder: 'shopdesk.app' },
   { key: 'description', label: 'Short description', type: 'textarea', rows: 2 },
   { key: 'tags', label: 'Tags / technologies', type: 'list' },
   { key: 'results', label: 'Results', type: 'items', addLabel: 'Add result', fields: [{ key: 'value', label: 'Value, e.g. 3.2×' }, { key: 'label', label: 'Label' }] },
   { key: 'challenge', label: 'The challenge', type: 'textarea' },
   { key: 'solution', label: 'What we built', type: 'textarea' },
-  { key: 'url', label: 'Live link (optional)', hint: 'A live website or a demo site.' },
-  { key: 'urlLabel', label: 'Live link button text', placeholder: 'Visit site / Live demo' },
   { key: 'sample', label: 'Sample entry', type: 'toggle', toggleLabel: 'Sample text: replace with a real project before launch' },
 ];
 
 export const clientSchema = [
   { key: 'name', label: 'Company name' },
+  { key: 'industry', label: 'Industry / country (small line under the name)', hint: 'e.g. Fashion retail · UK' },
   { key: 'logo', label: 'Logo', type: 'image', hint: 'Without a logo, the name is shown as text.' },
 ];
 
@@ -155,7 +161,10 @@ export const testimonialSchema = [
 export const planSchema = (groups) => [
   { key: 'name', label: 'Package name' },
   { key: 'group', label: 'Tab', type: 'select', options: groups.map((g) => [g.id, g.title]), allowEmpty: false },
-  { key: 'price', label: 'Price', placeholder: '৳35,000 or On request' },
+  { key: 'tech', label: 'Technology line', placeholder: 'React / Next.js', hint: 'Small line under the name. Optional.' },
+  { key: 'price', label: 'Price in Bangladesh (৳)', placeholder: '৳30,000, From ৳1,20,000 or On request' },
+  { key: 'priceIntl', label: 'International price ($)', placeholder: '$800, From $3,000 or On request', hint: 'Shown when a visitor picks International. Empty = same as Bangladesh price.' },
+  { key: 'regions', label: 'Show to', type: 'select', options: [['both', 'Everyone'], ['bd', 'Bangladesh only'], ['intl', 'International only']], allowEmpty: false },
   { key: 'period', label: 'After the price', placeholder: 'one-time, / month, setup' },
   { key: 'popular', label: 'Highlight', type: 'toggle', toggleLabel: 'Most popular' },
   { key: 'description', label: 'One-line description', wide: true },
@@ -166,6 +175,7 @@ export const pricingGroupSchema = [
   { key: 'title', label: 'Tab name' },
   { key: 'id', label: 'Code', hint: 'Short code used by packages. Change carefully.' },
   { key: 'subtitle', label: 'Text under the tabs', type: 'textarea', rows: 2 },
+  { key: 'subtitleIntl', label: 'Text for international visitors', type: 'textarea', rows: 2, hint: 'Optional. Empty = same text.' },
   { key: 'icon', label: 'Icon', type: 'icon' },
 ];
 
@@ -201,7 +211,26 @@ export const aboutSchema = [
   { key: 'mission', label: 'Mission', type: 'textarea', rows: 2 },
   { key: 'vision', label: 'Vision', type: 'textarea', rows: 2 },
   { key: 'values', label: 'Values', type: 'items', addLabel: 'Add value', fields: [{ key: 'title', label: 'Title' }, { key: 'text', label: 'Text', wide: true }] },
-  { key: 'founder', label: 'Founder message', type: 'group', fields: [
+  { key: 'reach', label: 'Where we work (big map section: Bangladesh and the world)', type: 'group', fields: [
+    { key: 'enabled', label: 'Show this section', type: 'toggle' },
+    { key: 'eyebrow', label: 'Small label' },
+    { key: 'title', label: 'Title (*stars* colour words)', wide: true },
+    { key: 'text', label: 'Text under the title', type: 'textarea', rows: 2, wide: true },
+    { key: 'bdText', label: 'Bangladesh office card text', type: 'textarea', rows: 2, wide: true },
+    { key: 'krText', label: 'South Korea office card text', type: 'textarea', rows: 2, wide: true },
+    { key: 'worldTitle', label: 'Countries row title (*stars* colour words)', wide: true },
+    { key: 'countries', label: 'Client countries (English names; empty = the film’s country list)', type: 'list', wide: true },
+  ] },
+  { key: 'makeoverTitle', label: 'Before & after: title', wide: true, hint: HL },
+  { key: 'makeoverText', label: 'Before & after: text', type: 'textarea', rows: 2, wide: true },
+  { key: 'makeovers', label: 'Before & after websites (drag slider on the About page)', type: 'items', addLabel: 'Add before & after', fields: [
+    { key: 'title', label: 'Name, e.g. Aurelle skincare' }, { key: 'industry', label: 'Industry, e.g. E-commerce · Beauty' },
+    { key: 'before', label: 'Before screenshot (16:10)', type: 'image' }, { key: 'after', label: 'After screenshot (16:10)', type: 'image' },
+    { key: 'url', label: 'Address in the browser bar' }, { key: 'link', label: 'Link to the new website (optional)' },
+    { key: 'text', label: 'Short story', type: 'textarea', rows: 2, wide: true },
+    { key: 'points', label: 'What changed (one per line)', type: 'list', wide: true },
+  ] },
+  { key: 'founder', label: 'Founder message (home page; hidden until a real name or photo is filled in)', type: 'group', fields: [
     { key: 'name', label: 'Name' }, { key: 'role', label: 'Role' },
     { key: 'quote', label: 'Message', type: 'textarea', wide: true }, { key: 'photo', label: 'Photo', type: 'image', wide: true },
   ] },
@@ -390,6 +419,7 @@ export const filmSchema = [
   { key: 'countries', label: 'Client countries on the world map (English names, e.g. United Kingdom)', type: 'list' },
   { key: 'stats', label: 'Numbers (leave empty to use the showreel numbers)', type: 'items', addLabel: 'Add number', fields: [{ key: 'value', label: 'Value, e.g. 120+' }, { key: 'label', label: 'Label' }] },
   { type: 'heading', label: 'Real video (optional)' },
-  { key: 'videoUrl', label: 'Video link', wide: true, hint: 'An .mp4 link or a YouTube/Vimeo embed link. When filled, it replaces the animated film.' },
+  { key: 'videoUrl', label: 'Your own video (upload an MP4, or paste a YouTube/Vimeo embed link)', type: 'video', wide: true, hint: 'When filled, it replaces the animated film on the About page. It starts playing silently when visitors scroll to it; they can turn the sound on.' },
+  { key: 'autoplay', label: 'Start playing (muted) when visitors scroll to it', type: 'toggle' },
   { key: 'poster', label: 'Video cover image', type: 'image' },
 ];

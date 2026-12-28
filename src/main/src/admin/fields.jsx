@@ -68,6 +68,39 @@ export function ImageField({ value, onChange }) {
   );
 }
 
+/** Video: upload an MP4/WebM file, or paste a link (MP4, YouTube or Vimeo). */
+export function VideoField({ value, onChange }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const fileRef = useRef(null);
+  async function upload(files) {
+    if (!files?.length) return;
+    setBusy(true); setErr('');
+    try {
+      const fd = new FormData();
+      fd.append('file', files[0]);
+      const r = await api('/api/admin/upload-video', { method: 'POST', body: fd, auth: true });
+      onChange(r.url);
+    } catch (e) { setErr(e.message); }
+    setBusy(false);
+  }
+  const isFile = value && !/youtube|youtu\.be|vimeo/.test(value);
+  return (
+    <div>
+      <div className="flex flex-wrap items-center gap-2">
+        <input className="min-w-0 flex-1 rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-primary" placeholder="https://www.youtube.com/embed/… or upload a file" value={value || ''} onChange={(e) => onChange(e.target.value)} />
+        <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-2 text-sm hover:border-ink/30" disabled={busy}>
+          <Icon name="upload" className="size-4" />{busy ? 'Uploading… (keep this page open)' : 'Upload video'}
+        </button>
+        {value && <button type="button" onClick={() => onChange('')} className="rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50">Remove</button>}
+        <input ref={fileRef} type="file" accept="video/mp4,video/webm,video/quicktime" className="hidden" onChange={(e) => { upload(e.target.files); e.target.value = ''; }} />
+      </div>
+      {err && <p className="mt-1 text-xs text-red-600">{err}</p>}
+      {isFile && <video src={value} className="mt-3 aspect-video w-full max-w-md rounded-xl bg-black" controls muted playsInline preload="metadata" />}
+    </div>
+  );
+}
+
 function MediaPicker({ onPick, onClose }) {
   const [files, setFiles] = useState(null);
   useEffect(() => { api('/api/admin/media', { auth: true }).then(setFiles).catch(() => setFiles([])); }, []);
@@ -78,7 +111,7 @@ function MediaPicker({ onPick, onClose }) {
         <div className="grid max-h-[65vh] grid-cols-3 gap-3 overflow-y-auto p-4 sm:grid-cols-5">
           {files === null && <p className="text-sm text-muted">Loading…</p>}
           {files?.length === 0 && <p className="col-span-full text-sm text-muted">No images yet. Use “Upload”.</p>}
-          {files?.map((f) => (
+          {files?.filter((f) => !/\.(mp4|webm|mov)$/i.test(f.name)).map((f) => (
             <button key={f.name} onClick={() => onPick(f.url)} className="group aspect-square overflow-hidden rounded-xl border border-line bg-paper hover:ring-2 hover:ring-primary">
               <img src={f.url} alt={f.name} className="h-full w-full object-contain" loading="lazy" />
             </button>
@@ -102,7 +135,7 @@ function IconPicker({ value, onChange }) {
 }
 
 // Inside compact item rows these get a small label (the others use the label as placeholder).
-const LABELLED = new Set(['items', 'image', 'group', 'icon', 'list']);
+const LABELLED = new Set(['items', 'image', 'video', 'group', 'icon', 'list']);
 
 /** A list of sub-items (e.g. features, FAQs, stats) edited inline. */
 function ItemsField({ value = [], onChange, fields, addLabel = 'Add' }) {
@@ -167,6 +200,8 @@ export function FieldInput({ field, value, onChange, compact }) {
       return <input type="number" step="any" className={inputCls} placeholder={ph} value={value ?? ''} min={field.min} max={field.max} onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))} />;
     case 'image':
       return <ImageField value={value} onChange={onChange} />;
+    case 'video':
+      return <VideoField value={value} onChange={onChange} />;
     case 'icon':
       return <IconPicker value={value} onChange={onChange} />;
     case 'color':

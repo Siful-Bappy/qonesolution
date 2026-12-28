@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costa Azul Resort & Spa · Algarve, Portugal</title>
+<meta name="description" content="Costa Azul Resort & Spa, a cliff-top beach resort in the Algarve, Portugal. Demo website designed and developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%230e4f5c'/><path d='M6 19c3-3 6-3 10 0s7 3 10 0M6 24c3-3 6-3 10 0s7 3 10 0' fill='none' stroke='%23f4e7cf' stroke-width='2'/><circle cx='16' cy='11' r='4' fill='%23f2b65b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#">COSTA AZUL<small>Resort & Spa · Algarve</small></a>
+  <nav><a href="#rooms">Rooms & suites</a><a href="#experiences">Experiences</a><a href="#offers">Offers</a><a href="#gallery">Gallery</a><a href="#location">Location</a></nav>
+  <div class="acts"><select id="lang" aria-label="Language"><option>EN</option><option>PT</option><option>DE</option><option>FR</option></select><button class="stay" data-open-cart>Your stay</button><a class="btn sm" href="#book">Book now</a></div>
+</header>
+
+<section class="hero">
+  <img src="img/hero.jpg" alt="Aerial view of turquoise sea, cliffs and a golden beach">
+  <div class="hero-in">
+    <span class="eyebrow">Cliff-top beach resort · Algarve, Portugal</span>
+    <h1>Where the Atlantic<br>slows you down.</h1>
+    <p>64 rooms and suites above a private cove, an infinity pool, a thermal spa and a restaurant that cooks the morning’s catch.</p>
+  </div>
+  <form class="bookbar" id="book">
+    <label>Check in<input type="date" id="cin" required></label>
+    <label>Check out<input type="date" id="cout" required></label>
+    <label>Guests<select id="gst"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option></select></label>
+    <label>Promo code<input id="promo" placeholder="Optional"></label>
+    <button class="btn">Check availability</button>
+  </form>
+</section>
+
+<section class="sec intro">
+  <div><span class="eyebrow">Welcome</span><h2>A slower kind of holiday</h2><p>Wake to the sound of the sea, swim before breakfast, and spend the afternoon on a sun lounger with nowhere to be. Our team will arrange the rest: boat trips to the sea caves, golf, wine tastings and surf lessons.</p>
+    <div class="awards"><span><b>9.4</b>Guest rating</span><span><b>64</b>Rooms & suites</span><span><b>300 m</b>To the beach</span></div></div>
+  <img loading="lazy" src="img/pool.jpg" alt="Infinity pool with trees and sea view">
+</section>
+
+<section class="sec" id="rooms">
+  <div class="head"><div><span class="eyebrow">Stay</span><h2>Rooms & suites</h2></div><p id="nightsNote">Prices per night, breakfast included.</p></div>
+  <div class="rooms" id="roomGrid"></div>
+</section>
+
+<section class="exp" id="experiences">
+  <div class="head center"><span class="eyebrow">Experiences</span><h2>Days you will talk about</h2></div>
+  <div class="eg">
+    <article><img loading="lazy" src="img/spa.jpg" alt="Spa treatment room"><div><h3>Mar Thermal Spa</h3><p>Seawater pool, hammam and six treatment rooms. Try the 90-minute Atlantic ritual.</p><button class="link" data-add="x1">Add spa ritual · €145</button></div></article>
+    <article><img loading="lazy" src="img/dine.jpg" alt="Breakfast plate with waffles and fruit"><div><h3>Maré restaurant</h3><p>Breakfast on the terrace until 11:30, and grilled fish from the harbour at night.</p><button class="link" data-add="x2">Add dinner for two · €120</button></div></article>
+    <article><img loading="lazy" src="img/beach.jpg" alt="Golden cliffs and a sandy cove"><div><h3>Sea caves by boat</h3><p>A two-hour trip along the cliffs to the Benagil caves, with a swim stop.</p><button class="link" data-add="x3">Add boat trip · €45 pp</button></div></article>
+  </div>
+</section>
+
+<section class="sec offers" id="offers">
+  <div class="head"><div><span class="eyebrow">Offers</span><h2>Special offers</h2></div></div>
+  <div class="og">
+    <div class="o"><b>Stay 7, pay 6</b><p>Book a week between May and June and the seventh night is on us.</p><span>Code <code>SEVEN</code></span></div>
+    <div class="o"><b>Early bird summer</b><p>Save 15% when you book 90 days ahead for July–August.</p><span>Code <code>EARLY15</code></span></div>
+    <div class="o"><b>Spa escape</b><p>2 nights, daily breakfast, one spa ritual each and late check-out.</p><span>From €690 for two</span></div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="head"><div><span class="eyebrow">Gallery</span><h2>Life at Costa Azul</h2></div></div>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="sec reviews">
+  <div class="rq">
+    <blockquote>“The view from our suite was unreal. Staff remembered our names from day one.”<cite>Hannah · United Kingdom</cite></blockquote>
+    <blockquote>“Best breakfast of any hotel we have stayed in, and the spa was so calm.”<cite>Lukas · Germany</cite></blockquote>
+    <blockquote>“Perfect for families. The kids loved the boat trip to the caves.”<cite>Camille · France</cite></blockquote>
+  </div>
+</section>
+
+<section class="loc" id="location">
+  <div><span class="eyebrow">Location</span><h2>Praia do Azul, Lagoa, Algarve</h2><p>40 minutes from Faro airport. We can arrange a private transfer for €75 each way.</p>
+    <ul><li><b>Faro airport</b>45 km</li><li><b>Old town & marina</b>8 km</li><li><b>Championship golf</b>12 km</li></ul>
+    <a class="btn" href="#book">Book your stay</a></div>
+  <div class="map"><svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#bfe1e6"/><path d="M0 0h400v150q-60 30-120 10t-110 30-90 10-80-20z" fill="#efe6d2"/><path d="M60 40l90 60 120-40 100 30" stroke="#fff" stroke-width="8" fill="none"/><circle cx="238" cy="178" r="11" fill="#0e4f5c"/><circle cx="238" cy="178" r="24" fill="#0e4f5c" opacity=".2"/></svg></div>
+</section>
+
+<footer class="foot"><a class="logo" href="#">COSTA AZUL<small>Resort & Spa · Algarve</small></a><p>© Costa Azul Resort & Spa (demo brand). Rooms, prices, offers and reviews are illustrative.</p><div data-q1-credit></div></footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

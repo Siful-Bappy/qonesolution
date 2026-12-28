@@ -11,14 +11,19 @@ conda activate venv_qonesolution
 npm run dev                        # http://localhost:5173  (dashboard: /admin)
 ```
 
-Set a strong `ADMIN_PASSWORD` in `src/main/.env` before going live.
+First sign-in to the dashboard: email `admin` and the `ADMIN_PASSWORD` from `src/main/.env`. Then change both under **My account**,
+and give each team member their own account under **Team accounts** (see [src/main/README.md](src/main/README.md#team-accounts-and-access)).
+
+Sales tools in the dashboard: two-region pricing (৳ / $), private custom offers for one client (`/offer/<code>`),
+and a lead finder with website checks, lead scores and email / WhatsApp outreach
+(see [src/main/README.md](src/main/README.md#pricing-custom-offers-and-lead-finder)).
 
 ## What is in this repository
 
 | Folder | What it is |
 |---|---|
 | [`src/main`](src/main) | The website and the admin dashboard (React + Node.js) |
-| [`demos`](demos) | Seven static demo websites, served by the site at `/demos/<site>/` |
+| [`demos`](demos) | Fifteen static demo websites, served by the site at `/demos/<site>/` |
 | `media/business-card` | Scripts that make the print-ready business cards (PDF + images) |
 | `media/prospectus` | Script that makes the 12-page company prospectus (PDF) |
 

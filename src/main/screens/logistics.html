@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CargoTrack · Live shipments</title><link rel="stylesheet" href="app.css">
+<style>
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;min-height:0}
+.map{position:relative;border-radius:12px;overflow:hidden;height:100%;min-height:330px;background:#0f1b2d}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:10px;padding:5px 9px;font-size:11.5px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.3);white-space:nowrap}
+.pin i{display:inline-block;width:8px;height:8px;border-radius:9px;margin-right:6px}
+.tl li{list-style:none;display:flex;gap:10px;padding:0 0 14px;position:relative;font-size:12.5px}
+.tl li::before{content:"";position:absolute;left:6px;top:16px;bottom:0;width:2px;background:#e2e8f0}
+.tl li:last-child::before{display:none}
+.tl b{display:block}.tl .d{width:14px;height:14px;border-radius:99px;border:3px solid #2563eb;background:#fff;flex:none;margin-top:2px}
+</style></head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><i style="background:linear-gradient(135deg,#f59e0b,#ef4444)">C</i>CargoTrack</div>
+    <div class="nav" data-ic="home">Overview</div>
+    <div class="nav on" data-ic="map">Live map</div>
+    <div class="nav" data-ic="box">Shipments <span class="n">312</span></div>
+    <div class="nav" data-ic="truck">Fleet</div>
+    <div class="nav" data-ic="users">Drivers</div>
+    <div class="nav" data-ic="file">Customs docs</div>
+    <div class="sep">Finance</div>
+    <div class="nav" data-ic="coin">Invoices</div>
+    <div class="nav" data-ic="chart">Reports</div>
+    <div class="nav" data-ic="cog">Settings</div>
+  </aside>
+  <main class="main">
+    <div class="top"><h1>Live shipments</h1><span class="chip">Today</span><span class="chip">All hubs</span>
+      <div class="search" data-ic="search">Track AWB, container or order…</div>
+      <span class="btn" data-ic="plus">New booking</span><div class="av" style="background:#f59e0b">KH</div></div>
+    <div class="content" style="grid-template-rows:auto 1fr auto">
+      <div class="k4">
+        <div class="card kpi"><span>In transit</span><b>1,284</b><span class="up">▲ 6.2% vs yesterday</span></div>
+        <div class="card kpi"><span>On-time delivery</span><b>96.8%</b><span class="up">▲ 1.4 pts</span></div>
+        <div class="card kpi"><span>Trucks on road</span><b>146 / 160</b><span class="muted tiny">14 at depot</span></div>
+        <div class="card kpi"><span>Exceptions</span><b>9</b><span class="down">3 delayed at customs</span></div>
+      </div>
+      <div class="mid">
+        <div class="card" style="padding:8px;display:flex"><div class="map" style="flex:1">
+          <svg viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice">
+            <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1c2b44" stroke-width="1"/></pattern></defs>
+            <rect width="900" height="400" fill="url(#g)"/>
+            <path d="M60 300C200 260 260 120 420 140S640 300 840 90" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <path d="M100 90C260 150 380 330 560 300S760 250 860 330" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <path d="M420 140C470 60 560 40 700 60" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <circle cx="420" cy="140" r="9" fill="#2563eb"/><circle cx="420" cy="140" r="22" fill="#2563eb" opacity=".25"/>
+            <circle cx="560" cy="300" r="9" fill="#f59e0b"/><circle cx="560" cy="300" r="22" fill="#f59e0b" opacity=".25"/>
+            <circle cx="700" cy="60" r="8" fill="#22c55e"/>
+          </svg>
+          <span class="pin" style="left:6%;top:76%"><i style="background:#94a3b8"></i>Chattogram Port</span>
+          <span class="pin" style="left:46%;top:30%"><i style="background:#2563eb"></i>DHK-TRK-1042 · 62 km/h</span>
+          <span class="pin" style="left:62%;top:70%"><i style="background:#f59e0b"></i>CTG-TRK-0318 · loading</span>
+          <span class="pin" style="left:78%;top:12%"><i style="background:#22c55e"></i>Gazipur Hub</span>
+          <span class="pin" style="left:92%;top:22%"><i style="background:#94a3b8"></i>Dhaka ICD</span>
+        </div></div>
+        <div class="card"><h3>AWB 7841-2209-115 <small>Express · 3 pallets</small></h3>
+          <div class="row" style="margin:12px 0 14px;gap:16px"><div><div class="tiny muted">From</div><b>Chattogram Port</b></div><div style="flex:1;height:2px;background:#e2e8f0;position:relative"><span style="position:absolute;left:62%;top:-9px" data-ic="truck" data-s="18"></span></div><div><div class="tiny muted">To</div><b>Gazipur Hub</b></div></div>
+          <ul class="tl">
+            <li><span class="d" style="border-color:#16a34a"></span><div><b>Picked up at port</b><span class="muted tiny">08:12 · seal 44-B9 checked</span></div></li>
+            <li><span class="d" style="border-color:#16a34a"></span><div><b>Customs cleared</b><span class="muted tiny">09:40 · docs auto-filed</span></div></li>
+            <li><span class="d"></span><div><b>On the highway, N1</b><span class="muted tiny">Now · ETA 14:25 (on time)</span></div></li>
+            <li><span class="d" style="border-color:#cbd5e1"></span><div><b>Delivery &amp; e-POD</b><span class="muted tiny">Signature + photo in app</span></div></li>
+          </ul>
+          <div class="row"><span class="pill g">Temperature OK 4°C</span><span class="pill b">Driver: Karim H.</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding:10px 16px"><table><thead><tr><th>Shipment</th><th>Customer</th><th>Route</th><th>Mode</th><th>ETA</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+<script>
+document.getElementById('tb').innerHTML=[['SHP-55120','Sunrise Foods','Chattogram → Dhaka','Road','Today 14:25','g','On time'],['SHP-55119','Kora Skincare','Incheon → Dhaka','Air','Tomorrow 09:10','b','In customs'],['SHP-55118','GreenMart','Dhaka → Sylhet','Road','Today 18:40','y','Delayed 25m'],['SHP-55117','Nordic Home AB','Chattogram → Gothenburg','Sea','12 Feb','s','At sea']].map(function(r){return '<tr><td class="bold">'+r[0]+'</td><td>'+r[1]+'</td><td class="muted">'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td><span class="pill '+r[5]+'">'+r[6]+'</span></td></tr>'}).join('');
+</script>
+</body></html>

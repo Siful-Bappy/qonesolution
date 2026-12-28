@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Q1 Automations · Order to invoice</title><link rel="stylesheet" href="app.css">
+<style>
+.app{grid-template-columns:232px 1fr 340px}
+.canvas{position:relative;background:#f7f9fc;background-image:radial-gradient(#d9e0ec 1.1px,transparent 1.1px);background-size:22px 22px;overflow:hidden}
+.node{position:absolute;width:244px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 8px 24px -14px rgba(15,23,42,.35);padding:12px 14px}
+.node .row b{font-size:13.5px}
+.node p{font-size:12px;color:#64748b;margin-top:6px;line-height:1.4}
+.node .ok{position:absolute;right:-9px;top:-9px;width:22px;height:22px;border-radius:99px;background:#10b981;color:#fff;display:grid;place-items:center;border:3px solid #f7f9fc}
+.node.sel{border:2px solid #2563eb;box-shadow:0 0 0 5px rgba(37,99,235,.12),0 8px 24px -14px rgba(15,23,42,.35)}
+.lg{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
+.tag{position:absolute;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:#fff;border:1px solid #e2e8f0;color:#475569}
+svg.wires{position:absolute;inset:0;width:100%;height:100%}
+.panel{background:#fff;border-left:1px solid #e6eaf2;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f1f4f9;font-size:13px}
+.step i{font-style:normal;width:20px;height:20px;border-radius:99px;background:#ecfdf5;color:#059669;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none;margin-top:1px}
+.runs div{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:7px 0;border-bottom:1px solid #f1f4f9}
+.top .tog{width:38px;height:22px;border-radius:99px;background:#10b981;position:relative}.top .tog:after{content:'';position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:99px;background:#fff}
+</style></head>
+<body>
+<div class="app">
+  <aside class="side light">
+    <div class="brand"><i>Q1</i>Automations</div>
+    <div class="nav" data-ic="bolt">All workflows <span class="n" style="background:#e2e8f0;color:#334155">18</span></div>
+    <div class="nav on" data-ic="file">Order → Invoice</div>
+    <div class="nav" data-ic="mail">Lead follow-up</div>
+    <div class="nav" data-ic="sheet">Daily sales report</div>
+    <div class="nav" data-ic="box">Low stock → Purchase</div>
+    <div class="nav" data-ic="users">New hire onboarding</div>
+    <div class="nav" data-ic="chat">Review requests</div>
+    <div class="sep">This month</div>
+    <div style="padding:6px 10px;font-size:13px"><b style="font-size:24px;letter-spacing:-.02em">2,481</b><div class="muted tiny">runs · 99.6% successful</div></div>
+    <div style="padding:6px 10px;font-size:13px"><b style="font-size:24px;letter-spacing:-.02em;color:#059669">164 h</b><div class="muted tiny">of manual work saved</div></div>
+    <div class="nav" style="margin-top:auto" data-ic="cog">Connections · 9</div>
+  </aside>
+  <main class="main">
+    <div class="top"><h1>Order → Invoice → WhatsApp</h1><span class="pill g">Live</span><span class="tog"></span>
+      <span class="chip" style="margin-left:auto" data-ic="clock">Runs on every new order</span><span class="chip" data-ic="play">Test run</span><span class="btn">Publish</span></div>
+    <div class="canvas" style="flex:1">
+      <svg class="wires" id="w"></svg>
+      <div id="nodes"></div>
+    </div>
+  </main>
+  <aside class="panel">
+    <div><div class="tiny muted">Last run · 2:16:04 pm</div><div class="row" style="margin-top:4px"><b style="font-size:17px">Run #2,481</b><span class="pill g" style="margin-left:auto">Success · 1.8 s</span></div></div>
+    <div class="card" style="padding:12px 14px;background:#f8fafc"><div class="tiny muted">Trigger</div><b style="font-size:13px">New order #SD-4821 · ৳3,450 · Cash on delivery</b></div>
+    <div id="steps"></div>
+    <div><h3 style="font-size:14px">Recent runs</h3><div class="runs" id="runs"></div></div>
+  </aside>
+</div>
+<script src="app.js"></script>
+<script>
+var N=[
+ {id:'t',x:28,y:70,c:'#0f172a',i:'cart',t:'New order',s:'Website & WhatsApp shop',p:'Starts when a customer places an order'},
+ {id:'s',x:312,y:70,c:'#2563eb',i:'box',t:'Check stock',s:'Q ERP',p:'Reserve items in the nearest branch'},
+ {id:'if',x:596,y:70,c:'#f59e0b',i:'filter',t:'Is stock below 10?',s:'Condition',p:'Yes → purchase request · No → continue'},
+ {id:'pr',x:596,y:300,c:'#7c3aed',i:'truck',t:'Purchase request',s:'Q ERP',p:'Draft PO to the usual supplier'},
+ {id:'inv',x:312,y:300,c:'#0ea5e9',i:'file',t:'Create invoice',s:'Q ERP · PDF',p:'VAT invoice with QR code'},
+ {id:'wa',x:28,y:300,c:'#16a34a',i:'chat',t:'Send to customer',s:'WhatsApp Business',p:'Invoice + delivery date in Bangla'},
+ {id:'cr',x:28,y:530,c:'#db2777',i:'truck',t:'Book courier',s:'Courier API',p:'Pickup slot and tracking link'},
+ {id:'sh',x:312,y:530,c:'#059669',i:'sheet',t:'Add row',s:'Google Sheets',p:'Daily sales sheet for accounts'},
+ {id:'tm',x:596,y:530,c:'#4f46e5',i:'bell',t:'Notify the team',s:'Team chat',p:'“New order ৳3,450 · Mirpur 10”'}
+];
+var E=[['t','s'],['s','if'],['if','pr','Yes'],['s','inv'],['inv','wa'],['wa','cr'],['cr','sh'],['sh','tm']];
+var nodes=document.getElementById('nodes');
+nodes.innerHTML=N.map(function(n){return '<div class="node'+(n.id==='inv'?' sel':'')+'" style="left:'+n.x+'px;top:'+n.y+'px"><span class="ok">'+ic('check',12)+'</span><div class="row"><span class="lg" style="background:'+n.c+'">'+ic(n.i,17)+'</span><div><b>'+n.t+'</b><div class="tiny muted">'+n.s+'</div></div></div><p>'+n.p+'</p></div>'}).join('');
+var by={};N.forEach(function(n){by[n.id]=n});
+var W=244,H=106,svg='';
+E.forEach(function(e){var a=by[e[0]],b=by[e[1]],x1,y1,x2,y2,d;
+ if(Math.abs(a.y-b.y)<5){x1=a.x+(b.x>a.x?W:0);x2=b.x+(b.x>a.x?0:W);y1=y2=a.y+H/2;d='M'+x1+' '+y1+' L'+x2+' '+y2}
+ else{x1=a.x+W/2;y1=a.y+H;x2=b.x+W/2;y2=b.y;var my=(y1+y2)/2;d='M'+x1+' '+y1+' C'+x1+' '+my+' '+x2+' '+my+' '+x2+' '+y2}
+ svg+='<path d="'+d+'" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="'+(e[2]?'6 5':'0')+'"/><circle cx="'+x2+'" cy="'+y2+'" r="4" fill="#94a3b8"/>';
+ if(e[2])svg+='<text x="'+(x1+10)+'" y="'+((y1+y2)/2)+'" font-size="12" font-weight="600" fill="#b45309" font-family="Inter">'+e[2]+'</text>';});
+document.getElementById('w').innerHTML=svg;
+document.getElementById('steps').innerHTML=[['New order received','0.0 s'],['Stock reserved · Gulshan 2','0.3 s'],['Stock 14 → no purchase needed','0.3 s'],['Invoice INV-24-08812 created','0.6 s'],['Sent on WhatsApp · delivered','1.1 s'],['Courier pickup booked · 6–8 pm','1.4 s'],['Row added to “Sales Dec 2025”','1.6 s'],['Team notified','1.8 s']].map(function(s){return '<div class="step"><i>✓</i><div style="flex:1">'+s[0]+'</div><span class="tiny muted">'+s[1]+'</span></div>'}).join('');
+document.getElementById('runs').innerHTML=[['#2,480','Order #SD-4820','1.6 s','g','Success'],['#2,479','Order #SD-4819','2.1 s','g','Success'],['#2,478','Order #SD-4818','1.9 s','y','Purchase req.'],['#2,477','Order #SD-4817','1.7 s','g','Success']].map(function(r){return '<div><b>'+r[0]+'</b><span class="muted">'+r[1]+'</span><span class="tiny muted" style="margin-left:auto">'+r[2]+'</span><span class="pill '+r[3]+'">'+r[4]+'</span></div>'}).join('');
+</script>
+</body></html>

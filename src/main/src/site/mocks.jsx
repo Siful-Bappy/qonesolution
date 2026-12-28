@@ -300,6 +300,51 @@ export function Screen({ image, mock, alt = '', className = '' }) {
   return <Scaled className={className} fixedW={M.designW}><M /></Scaled>;
 }
 
+/* ---------- portfolio previews ---------- */
+// Free public screenshot service (WordPress mShots). The project's address is sent to it when the image loads.
+export const shotUrl = (url) => `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=1280&h=800`;
+export const isAbsUrl = (u) => /^https?:\/\//i.test(u || '');
+
+/** The picture for a portfolio project, chosen by its "preview" setting in the dashboard:
+ *  image = cover image, shot = automatic screenshot of the live link, live = the website itself, mock = illustration.
+ *  Empty = cover image if there is one, otherwise the illustration. */
+export function ProjectScreen({ project: p, alt, className = '' }) {
+  const mode = p.preview || '';
+  const [failed, setFailed] = useState(false);
+  if (mode === 'live' && p.url) return <LiveFrame src={p.url} title={alt || p.title} className={className} />;
+  if (mode === 'shot' && p.url && !failed) {
+    if (!isAbsUrl(p.url)) return <LiveFrame src={p.url} title={alt || p.title} className={className} />;
+    return <img src={shotUrl(p.url)} alt={alt || p.title || ''} loading="lazy" onError={() => setFailed(true)} className={`h-full w-full bg-white object-cover object-top ${className}`} />;
+  }
+  if (mode === 'mock') return <Screen mock={p.mock} alt={alt || p.title} className={className} />;
+  return <Screen image={p.image} mock={p.mock} alt={alt || p.title} className={className} />;
+}
+
+/** A website shown inside the frame at desktop width (1280px) and scaled to fit. Clicks go to the card, not the site. */
+export function LiveFrame({ src, title = '', className = '' }) {
+  const ref = useRef(null);
+  const [w, setW] = useState(0);
+  const [h, setH] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => { setW(el.clientWidth); setH(el.clientHeight); };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const scale = w ? w / 1280 : 1;
+  return (
+    <div ref={ref} className={`relative h-full w-full overflow-hidden bg-white ${className}`}>
+      {w > 0 && (
+        <iframe src={src} title={title} loading="lazy" tabIndex={-1} aria-hidden="true" sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer"
+          className="pointer-events-none absolute left-0 top-0 origin-top-left border-0" style={{ width: 1280, height: h / scale, transform: `scale(${scale})` }} />
+      )}
+    </div>
+  );
+}
+
 /** Renders a mock at a capped design width and scales it to fill its box, so big frames are not left half empty. */
 const DESIGN_W = 720;
 export function Scaled({ children, className = '', fixedW }) {

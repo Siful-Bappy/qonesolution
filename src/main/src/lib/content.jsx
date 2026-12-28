@@ -4,11 +4,16 @@ import { api } from './api.js';
 const Ctx = createContext(null);
 
 export function ContentProvider({ children }) {
-  const [content, setContent] = useState(null);
+  // In production the server puts the content into the page itself (window.__Q1_CONTENT__), so the
+  // site can draw at once instead of waiting for a second request.
+  const [content, setContent] = useState(() => (typeof window !== 'undefined' && window.__Q1_CONTENT__) || null);
   const [error, setError] = useState('');
 
   const reload = useCallback(() => api('/api/content').then(setContent).catch((e) => setError(e.message)), []);
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => {
+    if (window.__Q1_CONTENT__) { delete window.__Q1_CONTENT__; return; }
+    reload();
+  }, [reload]);
 
   // Brand colours from the dashboard become CSS variables used by the whole theme.
   useEffect(() => {

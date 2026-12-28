@@ -35,7 +35,8 @@ export function dailyBackup() {
   const dir = path.join(BACKUP_DIR, day);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
-    for (const f of [CONTENT_FILE, LEADS_FILE]) {
+    const extra = ['users.json', 'offers.json', 'prospects.json', 'prospect-searches.json', 'outreach.json', 'suppression.json'].map((f) => path.join(DATA_DIR, f));
+    for (const f of [CONTENT_FILE, LEADS_FILE, ...extra]) {
       if (fs.existsSync(f)) fs.copyFileSync(f, path.join(dir, path.basename(f)));
     }
   }

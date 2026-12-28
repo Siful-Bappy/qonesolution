@@ -111,7 +111,7 @@ export function ObjectEditor({ contentKey, schema, title, subtitle, preview }) {
  * Edit a list of items (services, projects, FAQs…): reorder, show/hide, duplicate, delete, and edit one item at a time.
  * `display(item)` gives { title, subtitle, image, icon } for the row.
  */
-export function CollectionEditor({ contentKey, schema, title, subtitle, display, blank, preview, hasVisible = true, filter }) {
+export function CollectionEditor({ contentKey, schema, title, subtitle, display, blank, preview, hasVisible = true, filter, actions, intro }) {
   const d = useDraft(contentKey);
   const [editing, setEditing] = useState(null);
   const [q, setQ] = useState('');
@@ -148,14 +148,18 @@ export function CollectionEditor({ contentKey, schema, title, subtitle, display,
   };
 
   const editIndex = list.findIndex((x) => x.id === editing);
+  // Lets a page add a ready-made item (e.g. a project read from a website address).
+  const addItem = (item) => { const it = { visible: true, ...item, id: newId(item.title || 'item') }; d.setDraft([it, ...list]); setEditing(it.id); };
 
   return (
     <div>
       <PageHeader title={title} subtitle={subtitle}>
         {preview && <a href={preview} target="_blank" rel="noreferrer"><Btn icon="external">View on site</Btn></a>}
         <Btn variant="ghost" onClick={d.resetDefault}>Reset to demo</Btn>
+        {actions && actions({ addItem, list })}
         <Btn variant="primary" icon="plus" onClick={add}>Add new</Btn>
       </PageHeader>
+      {intro && intro({ addItem, list })}
 
       {list.length > 6 && (
         <input className="mb-4 w-full max-w-sm rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm outline-none focus:border-primary" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />

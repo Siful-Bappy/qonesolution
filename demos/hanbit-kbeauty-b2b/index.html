@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanbit Trade · Korean cosmetics wholesale (B2B)</title>
+<meta name="description" content="Hanbit Trade, B2B wholesale of Korean cosmetics. Demo website developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2312363f'/><circle cx='16' cy='18' r='6' fill='%23f2a48e'/><path d='M6 22h20' stroke='white' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="util"><div class="wrap util-in">
+  <span>Ships from our Incheon warehouse · DDP to 40+ countries · Trade buyers only</span>
+  <span class="ur"><label>Currency <select id="cur"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></label><a href="mailto:trade@example.com">trade@example.com</a></span>
+</div></div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M10 25a10 10 0 0 1 20 0" fill="#f2a48e"/><path d="M7 25h26M11 29h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g stroke="#f2a48e" stroke-width="1.8" stroke-linecap="round"><path d="M20 8v3M11 12l2 2M29 12l-2 2"/></g></svg><span>HANBIT<small>TRADE · SEOUL</small></span></a>
+    <nav class="menu"><a href="#brands">Brands</a><a href="#catalog">Wholesale catalogue</a><a href="#ship">Shipping</a><a href="#oem">Private label</a><a href="#how">How it works</a></nav>
+    <div class="acts">
+      <button class="quote" data-open-cart><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Quote<b data-cart-count>0</b></button>
+      <a class="btn" href="#apply">Apply for trade account</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-l">
+    <small class="kick">Brand-authorised K-beauty distributor</small>
+    <h1>Korean beauty, <em>wholesale</em> from Seoul.</h1>
+    <p>Source 6,000+ authentic SKUs from 120+ Korean brands with low MOQs, tiered pricing and door-to-door shipping. For retailers, pharmacies, salons and online sellers.</p>
+    <div class="hero-cta"><a class="btn lg" href="#catalog">Browse wholesale prices</a><a class="btn lg o" href="#apply">Send an RFQ</a></div>
+    <div class="hstats"><div><b>120+</b><span>Korean brands</span></div><div><b>24 units</b><span>MOQ per SKU</span></div><div><b>48 h</b><span>dispatch from Incheon</span></div><div><b>40+</b><span>countries served</span></div></div>
+  </div>
+  <div class="hero-r">
+    <div class="shelf" id="shelf"></div>
+    <div class="tiercard"><div class="tc-h"><span>Dalbit Lab · Rice Toner 150 ml</span><b>Tier pricing</b></div><table><tr><td>24–119 units</td><td data-usd="4.80">$4.80</td></tr><tr><td>120–599 units</td><td data-usd="4.20">$4.20</td></tr><tr class="hl"><td>600+ units</td><td data-usd="3.70">$3.70</td></tr></table><small>RRP in Korea ₩18,000</small></div>
+  </div>
+</div></section>
+
+<section class="assure"><div class="wrap assure-in">
+  <div><b>100% authentic</b><span>Direct from brands, with authorisation letters</span></div>
+  <div><b>MFDS documents</b><span>Certificates of analysis &amp; free sale</span></div>
+  <div><b>18+ months expiry</b><span>Guaranteed on every shipment</span></div>
+  <div><b>EXW · FOB · DDP</b><span>Air, sea or express courier</span></div>
+</div></section>
+
+<section class="sec" id="brands"><div class="wrap">
+  <div class="sh"><div><small class="kick">Brands</small><h2>Brands we distribute</h2></div><p class="shp">All brand names on this demo are fictional.</p></div>
+  <div class="brands" id="brandGrid"></div>
+</div></section>
+
+<section class="sec tint" id="catalog"><div class="wrap">
+  <div class="sh"><div><small class="kick">Wholesale catalogue</small><h2>Prices per unit, by quantity</h2></div><label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" placeholder="Search brand or product"></label></div>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+  <p class="mix">You can mix SKUs within a brand to reach a carton. Tier discounts are applied to the total units per SKU in your formal quote.</p>
+</div></section>
+
+<section class="sec" id="ship"><div class="wrap ship">
+  <div class="ship-l">
+    <small class="kick">Shipping estimator</small>
+    <h2>What will it cost to land your order?</h2>
+    <p>A quick estimate for budgeting. Your formal quote includes exact freight, insurance and paperwork.</p>
+    <div class="sf">
+      <label>Destination<select id="sDest"></select></label>
+      <label>Cartons <span class="step"><button type="button" data-sc="-1">−</button><input id="sCtn" type="number" min="1" max="500" value="10"><button type="button" data-sc="1">+</button></span></label>
+      <label>Shipping method<div class="seg" id="sMode"><button type="button" class="on" data-m="express">Express</button><button type="button" data-m="air">Air cargo</button><button type="button" data-m="sea">Sea (LCL)</button></div></label>
+      <label>Incoterm<div class="seg" id="sTerm"><button type="button" data-t="EXW">EXW</button><button type="button" data-t="FOB">FOB</button><button type="button" class="on" data-t="DDP">DDP</button></div></label>
+    </div>
+  </div>
+  <div class="ship-r" id="shipOut"></div>
+</div></section>
+
+<section class="sec" id="oem"><div class="wrap oem">
+  <div class="oem-art" id="oemArt"></div>
+  <div>
+    <small class="kick">Private label · OEM / ODM</small>
+    <h2>Launch your own K-beauty line, made in Korea.</h2>
+    <p>Work with our partner labs in Gyeonggi-do. Choose a proven formula, add your brand, and we handle testing, packaging and export.</p>
+    <ul class="oem-l"><li><b>From 3,000 units</b><span>per SKU</span></li><li><b>8–12 weeks</b><span>sample to shipment</span></li><li><b>400+ formulas</b><span>serums, creams, sun care</span></li><li><b>CPNP / FDA</b><span>documents for export</span></li></ul>
+    <button class="btn" data-demo-form>Request OEM catalogue</button>
+  </div>
+</div></section>
+
+<section class="sec tint" id="how"><div class="wrap">
+  <div class="sh"><div><small class="kick">How it works</small><h2>From first order to repeat stock in four steps</h2></div></div>
+  <ol class="how"><li><b>01</b><h4>Open a trade account</h4><p>Send your business licence. We verify it within one working day.</p></li><li><b>02</b><h4>Build your quote</h4><p>Add SKUs at MOQ, mix by brand, and send. You get a proforma invoice in 24 hours.</p></li><li><b>03</b><h4>Pay &amp; we pack</h4><p>T/T 30% deposit, 70% before dispatch, or L/C. Packed in 48 hours.</p></li><li><b>04</b><h4>Track to your door</h4><p>Live tracking, all export papers and a dedicated account manager.</p></li></ol>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap apply">
+  <div class="ap-l">
+    <small class="kick">Get started</small>
+    <h2>Trade account or a one-off RFQ</h2>
+    <p>Trade accounts see live stock and net prices, and get a dedicated account manager. Not ready yet? Send a request for quotation with the products you need.</p>
+    <div class="am"><span>AM</span><div><b>Your account manager</b><small>Replies in English, Korean and Bangla · 9am–7pm KST</small></div></div>
+  </div>
+  <div class="ap-r">
+    <div class="tabs" id="apTabs"><button class="on" data-ap="acct">Trade account</button><button data-ap="rfq">Send RFQ</button></div>
+    <form class="af" id="fAcct" data-demo-form="form">
+      <div class="two"><label>Company name<input required placeholder="Registered business name"></label><label>Country<select id="aCountry"></select></label></div>
+      <div class="two"><label>Business type<select><option>Retail store / chain</option><option>Online seller</option><option>Pharmacy</option><option>Salon / spa</option><option>Distributor</option></select></label><label>Expected monthly volume<select><option>Under $5,000</option><option>$5,000–$20,000</option><option>$20,000–$100,000</option><option>Over $100,000</option></select></label></div>
+      <div class="two"><label>Work email<input type="email" required placeholder="you@company.com"></label><label>Website or shop link<input placeholder="https://"></label></div>
+      <label class="up"><input type="file" accept="image/*,.pdf"> Business licence (PDF or photo)</label>
+      <button class="btn">Apply for trade account</button>
+    </form>
+    <form class="af" id="fRfq" data-demo-form="form" hidden>
+      <div class="two"><label>Company name<input required></label><label>Work email<input type="email" required></label></div>
+      <label>Products and quantities<textarea id="rfqText" rows="5" placeholder="e.g. Dalbit Lab Rice Toner 150 ml × 600&#10;Haneul Skin Sun Gel SPF50 × 240"></textarea></label>
+      <div class="two"><label>Destination<select id="rCountry"></select></label><label>Target delivery<select><option>Within 2 weeks</option><option>Within a month</option><option>Flexible</option></select></label></div>
+      <button class="btn">Send RFQ</button>
+    </form>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap faqwrap">
+  <div><small class="kick">FAQ</small><h2>Buyer questions</h2></div>
+  <div class="faq" id="faq"></div>
+</div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap cols">
+    <div><a class="logo light" href="#"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#12363f"/><path d="M10 25a10 10 0 0 1 20 0" fill="#f2a48e"/><path d="M7 25h26M11 29h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g stroke="#f2a48e" stroke-width="1.8" stroke-linecap="round"><path d="M20 8v3M11 12l2 2M29 12l-2 2"/></g></svg><span>HANBIT<small>TRADE · SEOUL</small></span></a>
+      <p>B2B wholesale and export of Korean cosmetics for retailers worldwide.</p><p class="addr">Office: Gangnam-gu, Seoul · Warehouse: Jung-gu, Incheon (demo addresses)</p></div>
+    <div><b>Catalogue</b><a href="#catalog">Skincare</a><a href="#catalog">Sun care</a><a href="#catalog">Masks</a><a href="#catalog">Makeup</a></div>
+    <div><b>Trade</b><a href="#apply">Trade account</a><a href="#apply">Request a quote</a><a href="#ship">Shipping</a><a href="#oem">Private label</a></div>
+    <div><b>Company</b><a href="#">About</a><a href="#">Certificates</a><a href="#">Terms of sale</a><a href="#">Privacy</a></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Hanbit Trade (demo brand). All rights reserved.</span><span>Brands, prices and figures are fictional, for demonstration only.</span></div>
+  <div data-q1-credit></div>
+</footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -31,3 +31,7 @@ h1{font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:1.02;letter-spacing:-.03em;m
 .book form{display:grid;gap:.6rem;background:#fff;border-radius:20px;padding:1.2rem}.book input,.book select{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;color:var(--ink)}
 .foot{text-align:center;padding:2rem 1rem 1rem;border-top:1px solid var(--line);background:#fff}.foot p{color:var(--muted)}.small{font-size:12px}
 @media (max-width:1000px){.nav nav{display:none}.hero,.check,.book{grid-template-columns:1fr}.finder{grid-template-columns:1fr 1fr}.finder .btn{grid-column:span 2}.courses,.stories{grid-template-columns:1fr}.dgrid{grid-template-columns:repeat(2,1fr)}.hero-cards{min-height:300px}}
+.globe img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 30px 70px -30px rgba(29,78,216,.5)}
+.d .dimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s}.d:hover .dimg{transform:scale(1.05)}
+.d::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--c2) 55%,#000 45%) 100%);opacity:.92}
+.d>*:not(.dimg){position:relative;z-index:1}.d .fl{position:absolute}

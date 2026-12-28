@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nordhem · Scandinavian furniture, made to last</title>
+<meta name="description" content="Nordhem, Scandinavian furniture and homeware from Stockholm. Demo website designed and developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f2a24'/><path d='M9 23V9l14 14V9' fill='none' stroke='%23e9e2d6' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="strip">Free delivery in Sweden, Norway & Denmark over €500 · 100-day returns · 10-year frame warranty</div>
+<header class="nav">
+  <a class="logo" href="#">NORDHEM</a>
+  <nav><a href="#shop" data-room="Living room">Living</a><a href="#shop" data-room="Dining">Dining</a><a href="#shop" data-room="Bedroom">Bedroom</a><a href="#shop" data-room="Decor">Decor</a><a href="#rooms">Rooms</a><a href="#studio">Design studio</a></nav>
+  <div class="acts"><select id="cur" aria-label="Currency"><option value="EUR">EUR €</option><option value="SEK">SEK kr</option><option value="GBP">GBP £</option></select><button class="bag" data-open-cart aria-label="Cart">Bag <b id="bagN">0</b></button></div>
+</header>
+
+<section class="hero">
+  <img src="img/hero.jpg" alt="Bright Scandinavian living room with a black sofa">
+  <div class="hero-in">
+    <span class="eyebrow">New · Autumn collection 2026</span>
+    <h1>Quiet design for<br><em>everyday living.</em></h1>
+    <p>Solid oak, wool and linen, made by small workshops in Småland. Designed to be used every day, and passed on.</p>
+    <div class="row"><a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#rooms">Get inspired</a></div>
+  </div>
+  <div class="hero-card"><b>4.8 ★ Trustpilot</b><span>From 6,200+ verified reviews</span></div>
+</section>
+
+<section class="usp">
+  <div><b>Solid wood, FSC®</b><span>Traceable oak and ash from Swedish forests</span></div>
+  <div><b>Made to order</b><span>Choose fabric, wood and size</span></div>
+  <div><b>White-glove delivery</b><span>We assemble and take the packaging</span></div>
+  <div><b>Pay in 3</b><span>0% interest, no fees</span></div>
+</section>
+
+<section class="sec" id="shop">
+  <div class="head"><div><span class="eyebrow">Best sellers</span><h2>Pieces people keep for decades</h2></div>
+    <div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="room" id="rooms">
+  <div class="room-img"><img loading="lazy" src="img/room-living.jpg" alt="Grey sofa with cushions and fresh flowers"><div id="dots"></div></div>
+  <div class="room-txt"><span class="eyebrow">Shop the room</span><h2>The calm living room</h2><p>Tap a dot to see the piece. Everything in this room ships together in one delivery.</p><ul id="roomList"></ul><button class="btn" id="addRoom">Add the room to bag</button></div>
+</section>
+
+<section class="sec">
+  <div class="head"><div><span class="eyebrow">Inspiration</span><h2>Rooms we love this season</h2></div></div>
+  <div class="insp">
+    <a href="#shop" data-room="Bedroom"><img loading="lazy" src="img/room-bed.jpg" alt="Light bedroom"><span>Bedroom<br><small>Linen, oak & soft light</small></span></a>
+    <a href="#shop" data-room="Dining"><img loading="lazy" src="img/room-kitchen.jpg" alt="White kitchen"><span>Kitchen & dining<br><small>Built for long dinners</small></span></a>
+    <a href="#shop" data-room="Living room"><img loading="lazy" src="img/room-calm.jpg" alt="Living room with tall windows"><span>Reading corner<br><small>Lounge chairs & throws</small></span></a>
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <div><span class="eyebrow">Free design studio</span><h2>Plan your room with a Nordhem designer</h2><p>Send us your floor plan and two photos. Within 3 days you get a 3D layout, a mood board and a shopping list, free of charge.</p>
+    <form data-demo-form="form" class="sform"><input required placeholder="Your name"><input required type="email" placeholder="Email"><select><option>Living room</option><option>Bedroom</option><option>Dining room</option><option>Whole home</option></select><button class="btn">Book a free session</button></form></div>
+  <img loading="lazy" src="img/story.jpg" alt="Balcony with plants and a round coffee table">
+</section>
+
+<section class="sec reviews">
+  <div class="head"><div><span class="eyebrow">Reviews</span><h2>What customers say</h2></div></div>
+  <div class="rv" id="rv"></div>
+</section>
+
+<section class="news"><h2>10% off your first order</h2><p>Join for new collections, studio tips and early access to our sample sale.</p><form data-demo-form="form"><input type="email" required placeholder="Email address"><button class="btn">Join</button></form></section>
+
+<footer class="foot">
+  <div><a class="logo" href="#">NORDHEM</a><p>Showroom: Hornsgatan 54, Stockholm · Mon–Sat 10–18</p></div>
+  <div><b>Shop</b><a href="#shop">Living</a><a href="#shop">Dining</a><a href="#shop">Bedroom</a></div>
+  <div><b>Help</b><a href="#" data-demo-form>Delivery</a><a href="#" data-demo-form>Returns</a><a href="#" data-demo-form>Care guide</a></div>
+  <p class="small">© Nordhem (demo brand). Products, prices and reviews are illustrative.</p>
+  <div data-q1-credit></div>
+</footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

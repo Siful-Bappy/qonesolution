@@ -9,9 +9,13 @@ var P = [
   { id: 'palette', name: 'Warm Nudes Palette', variant: '6 shades', category: 'Makeup', price: 36, rating: 4.6, reviews: 512, art: 'palette', concerns: [], look: { bg1: '#f5e6dc', bg2: '#e8cfc0' }, desc: 'Six buttery mattes and shimmers for every day and every evening.' },
   { id: 'tint', name: 'Skin Tint SPF 30', variant: '12 shades', category: 'Makeup', price: 32, rating: 4.7, reviews: 1320, art: 'tube', concerns: ['Glow'], look: { c1: '#e2b896', c2: '#c9926b', cap: '#2a211c', label: 'TINT', bg1: '#f5e3d4', bg2: '#e6c8b0' }, desc: 'Sheer, dewy coverage that evens tone and protects.' },
   { id: 'eau', name: 'Eau de Parfum · Fig & Amber', variant: '50 ml', category: 'Fragrance', price: 68, rating: 4.9, reviews: 410, art: 'perfume', concerns: [], badge: 'Limited', look: { c1: '#e8c8a0', c2: '#c99a63', cap: '#2a211c', label: 'FIG & AMBER', sub: 'EAU DE PARFUM', bg1: '#f6eadb', bg2: '#e7d1b6' }, desc: 'Warm green fig over amber and soft musk.' },
-  { id: 'eau2', name: 'Eau de Parfum · White Tea', variant: '50 ml', category: 'Fragrance', price: 68, rating: 4.8, reviews: 288, art: 'perfume', concerns: [], look: { c1: '#eef0ea', c2: '#d5dacb', cap: '#c9a46a', label: 'WHITE TEA', sub: 'EAU DE PARFUM', bg1: '#f1f3ee', bg2: '#dfe3d6' }, desc: 'Clean white tea, bergamot and cedar.' },
+  { id: 'eau2', name: 'Eau de Parfum · Rose Petal', variant: '50 ml', category: 'Fragrance', price: 68, rating: 4.8, reviews: 288, art: 'perfume', concerns: [], look: { c1: '#eef0ea', c2: '#d5dacb', cap: '#c9a46a', label: 'WHITE TEA', sub: 'EAU DE PARFUM', bg1: '#f1f3ee', bg2: '#dfe3d6' }, desc: 'Clean white tea, bergamot and cedar.' },
   { id: 'oil', name: 'Overnight Recovery Oil', variant: '30 ml', category: 'Skincare', price: 34, rating: 4.7, reviews: 640, art: 'serum', concerns: ['Dryness', 'Aging'], look: { c1: '#f0c463', c2: '#d99a2b', cap: '#2a211c', label: 'AURELLE', sub: 'RECOVERY OIL', bg1: '#fbefd6', bg2: '#f2dbab' }, desc: 'Squalane and rosehip for skin that wakes up soft and glowing.' },
 ];
+// Real product photos (img/), used instead of the drawings
+var PHOTOS = {"serum-glow": "img/serum-glow.jpg", "cream-barrier": "img/cream-barrier.jpg", "serum-niacin": "img/serum-niacin.jpg", "cleanser": "img/cleanser.jpg", "spf": "img/spf.jpg", "retinal": "img/retinal.jpg", "lip-rose": "img/lip-rose.jpg", "palette": "img/palette.jpg", "tint": "img/tint.jpg", "eau": "img/eau-fig.jpg", "eau2": "img/eau-rose.jpg", "oil": "img/oil.jpg"};
+P.forEach(function (p) { if (PHOTOS[p.id]) p.photo = PHOTOS[p.id]; });
+
 
 function card(p) {
   return '<article class="card" data-reveal><div class="img" data-quick="' + p.id + '">' + Q1.art(p) + (p.badge ? '<span class="badge">' + p.badge + '</span>' : '') +

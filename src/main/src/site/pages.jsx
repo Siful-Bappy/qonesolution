@@ -6,15 +6,18 @@ import {
   Button, Container, IconBox, Pill, ProjectTile, Prose, Reveal, SectionHead, SmartLink, Title,
   contactChannels, PhoneLinks, plain, telLink,
 } from './ui.jsx';
-import { BrowserFrame, Screen } from './mocks.jsx';
+import { BrowserFrame, ProjectScreen, Screen } from './mocks.jsx';
 import { CaseThumb, TypeBadge, typeIcon } from './casevisual.jsx';
 import { Showreel } from './showreel.jsx';
 import { ProductDemo } from './productdemo.jsx';
 import { ResultsShowcase } from './results.jsx';
+import { planInRegion, useRegion } from '../lib/region.js';
 // The About film is loaded only on the About page.
-const BrandFilm = lazy(() => import('./brandfilm.jsx').then((m) => ({ default: m.BrandFilm })));
+const AboutFilm = lazy(() => import('./brandfilm.jsx').then((m) => ({ default: m.AboutFilm })));
+const Reach = lazy(() => import('./aboutparts.jsx').then((m) => ({ default: m.Reach })));
+const Makeovers = lazy(() => import('./aboutparts.jsx').then((m) => ({ default: m.Makeovers })));
 import {
-  Clients, Contact, Cta, Faq, Founder, HOME_SECTIONS, Hero, PlanCard, Process, ProductCard, ServiceCard, Solutions, Tech, Testimonials, Why, Work, LiveDemos,
+  Clients, Contact, Cta, Faq, HOME_SECTIONS, aboutPictures, Hero, PlanCard, Process, RegionSwitch, ProductCard, ServiceCard, Solutions, Tech, Testimonials, Why, Work, LiveDemos,
 } from './sections.jsx';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -306,7 +309,7 @@ export function ProjectDetail() {
   return (
     <>
       <SplitHero crumbs={[['Portfolio', '/portfolio'], [p.title]]} title={p.title} subtitle={p.description}
-        visual={<BrowserFrame url={p.domain || `${p.id}.app`}><div className="aspect-[16/10]"><Screen image={p.image} mock={p.mock} alt={p.title} /></div></BrowserFrame>}>
+        visual={<BrowserFrame url={p.domain || `${p.id}.app`}><div className="aspect-[16/10]"><ProjectScreen project={p} /></div></BrowserFrame>}>
         <div className="mt-6 flex flex-wrap gap-2">{(p.tags || []).map((t) => <span key={t} className="rounded-full bg-card px-3 py-1 text-sm ring-1 ring-line">{t}</span>)}</div>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button to={`/contact?service=${encodeURIComponent(service?.title || '')}`} icon="arrow">Start a project like this</Button>
@@ -315,7 +318,7 @@ export function ProjectDetail() {
       </SplitHero>
       <section className="border-y border-line bg-card">
         <Container className="grid grid-cols-2 divide-line md:grid-cols-5 md:divide-x">
-          {[['Client', p.client], ['Country', p.country], ['Category', p.category], ['Service', service?.title], ['Result', p.results?.[0] && `${p.results[0].value} ${p.results[0].label.toLowerCase()}`]].map(([k, v]) => <div key={k} className="px-4 py-6 first:pl-0"><div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">{k}</div><div className="mt-1 font-semibold">{v || '—'}</div></div>)}
+          {[['Client', p.client], ['Country', p.country], ['Category', p.category], ['Service', service?.title], p.results?.[0] ? ['Result', `${p.results[0].value} ${p.results[0].label.toLowerCase()}`] : ['Website', p.domain || (p.url && !p.url.startsWith('/') ? p.url.replace(/^https?:\/\//, '') : 'Live demo')]].map(([k, v]) => <div key={k} className="px-4 py-6 first:pl-0"><div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">{k}</div><div className="mt-1 font-semibold">{v || '—'}</div></div>)}
         </Container>
       </section>
       <section className="bg-card py-20">
@@ -384,24 +387,29 @@ export function PricingPage() {
   usePageTitle('Pricing');
   const [params, setParams] = useSearchParams();
   const groups = content.pricingGroups || [];
-  const plans = visible(content.plans);
+  const [region, setRegion] = useRegion();
+  const plans = visible(content.plans).filter((p) => planInRegion(p, region));
   const tab = params.get('tab') || groups[0]?.id;
   const gi = Math.max(0, groups.findIndex((x) => x.id === tab));
   const g = groups[gi];
   return (
     <>
-      <PageHero crumbs={[['Pricing']]} title="Clear packages, *no surprises*" subtitle="See what every package includes and request a price for exactly what you need. AI and care plans run on simple monthly fees.">
-        <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-muted ring-1 ring-line"><Icon name="tag" className="size-4 text-primary" />{content.settings.priceNote}</span>
+      <PageHero crumbs={[['Pricing']]} title="Clear packages, *no surprises*" subtitle="Websites, mobile apps, AI agents and care plans with fixed starting prices. Pick a package or ask for a quote made for you.">
+        <div className="flex flex-wrap items-center gap-3">
+          <RegionSwitch region={region} setRegion={setRegion} />
+          <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-muted ring-1 ring-line"><Icon name="tag" className="size-4 text-primary" />{region === 'intl' ? content.settings.priceNoteIntl || content.settings.priceNote : content.settings.priceNote}</span>
+        </div>
       </PageHero>
       <section className="bg-paper py-20">
         <Container>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-            <div><div className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">{pad(gi + 1)} · {g?.title}</div><h2 className="mt-2 text-3xl font-semibold tracking-tight">Pick your package</h2>{g?.subtitle && <p className="mt-2 text-muted">{g.subtitle}</p>}</div>
+            <div><div className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">{pad(gi + 1)} · {g?.title}</div><h2 className="mt-2 text-3xl font-semibold tracking-tight">Pick your package</h2>{g?.subtitle && <p className="mt-2 max-w-2xl text-muted">{(region === 'intl' && g.subtitleIntl) || g.subtitle}</p>}</div>
             <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full bg-card p-1 ring-1 ring-line">
               {groups.map((x) => <button key={x.id} onClick={() => setParams({ tab: x.id }, { replace: true, preventScrollReset: true })} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${x.id === g?.id ? 'bg-brand text-white shadow-brand' : 'text-muted hover:text-ink'}`}>{x.title}</button>)}
             </div>
           </div>
-          <div key={g?.id} className="fade-in grid gap-5 md:grid-cols-2 lg:grid-cols-3">{plans.filter((p) => p.group === g?.id).map((p) => <PlanCard key={p.id} plan={p} />)}</div>
+          <div key={`${g?.id}-${region}`} className={`fade-in grid gap-5 md:grid-cols-2 ${plans.filter((p) => p.group === g?.id).length === 4 ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}`}>{plans.filter((p) => p.group === g?.id).map((p) => <PlanCard key={p.id} plan={p} region={region} />)}</div>
+          <p className="mt-6 text-sm text-muted">Need something different? Every package can be changed. <Link to="/contact" className="font-semibold text-primary hover:underline">Ask for a custom quote</Link> and we will send you a personal offer.</p>
           <div className="mt-8 rounded-[28px] bg-card p-7 ring-1 ring-line">
             <h3 className="font-semibold">Included with every project</h3>
             <ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
@@ -421,30 +429,57 @@ export function AboutPage() {
   const { content } = useContent();
   usePageTitle('About');
   const a = content.about;
-  const imgs = (a.images || []).map((x) => (typeof x === 'string' ? x : x?.url)).filter(Boolean);
+  const f = content.film || {};
+  const imgs = aboutPictures(content);
   const stats = content.settings.stats || [];
+  const story = (a.story || '').split(/\n{2,}/).filter(Boolean);
+  const pic = (src, mock, cls) => <div className={`overflow-hidden bg-night ${cls}`}>{src ? <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-left-top" /> : <Screen mock={mock} />}</div>;
   return (
     <>
-      <SplitHero crumbs={[['About Us']]} title={a.heroTitle || 'The team behind AI & software that *grows businesses*'} subtitle={a.intro}
-        visual={
-          <div className="grid h-[420px] grid-cols-[1.1fr_1fr] gap-3">
-            <div className="overflow-hidden rounded-[28px] rounded-tl-[90px] bg-night">{imgs[0] ? <img src={imgs[0]} alt="" className="h-full w-full object-cover" /> : <Screen mock="inbox-ai" />}</div>
-            <div className="grid gap-3">
-              <div className="overflow-hidden rounded-[28px] rounded-tr-[70px] bg-night">{imgs[1] ? <img src={imgs[1]} alt="" className="h-full w-full object-cover" /> : <Screen mock="erp" />}</div>
-              <div className="overflow-hidden rounded-[28px] rounded-br-[70px] bg-night">{imgs[2] ? <img src={imgs[2]} alt="" className="h-full w-full object-cover" /> : <Screen mock="cloud" />}</div>
-            </div>
+      {/* 1. Hero: the film first, so visitors meet us straight away */}
+      <section className="hero-wash relative overflow-hidden pt-[72px]">
+        <div className="lines-bg pointer-events-none absolute inset-0 opacity-60" />
+        <Container className="relative pb-16 pt-4 text-center lg:pb-20 lg:pt-6">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-1 text-sm font-medium text-primary"><span className="size-1.5 animate-pulse rounded-full bg-primary" />About Q1 Solution · our story in two minutes</div>
+          <h1 className="mx-auto max-w-4xl text-[2.2rem] font-semibold leading-[1.06] tracking-tight text-balance sm:text-5xl lg:text-[3.4rem]"><Title text={a.heroTitle || 'The team behind AI & software that *grows businesses*'} /></h1>
+          {a.intro && <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[17px]">{a.intro}</p>}
+          <div className="relative mx-auto mt-8 max-w-[1040px]">
+            <div className="pointer-events-none absolute -inset-x-10 -inset-y-8 rounded-[48px] bg-[radial-gradient(60%_60%_at_50%_50%,rgba(31,107,255,.28),transparent_70%)] blur-2xl" />
+            <Suspense fallback={<div className="aspect-video w-full rounded-[28px] bg-[#050916]" />}>
+              <AboutFilm className="relative" />
+            </Suspense>
           </div>
-        }>
-        <p className="mt-4 max-w-xl leading-relaxed text-muted">{(a.story || '').split(/\n{2,}/)[1] || ''}</p>
-        <div className="mt-8 flex flex-wrap gap-3"><Button to="/contact" icon="arrow">Work with us</Button><Button to="/team" variant="white">Meet the team</Button></div>
-      </SplitHero>
-      <section className="border-y border-line bg-card">
-        <Container className="grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
-          {stats.map((s) => <div key={s.id} className="flex items-center gap-3"><span className="text-4xl font-semibold text-brand">{s.value}</span><span className="text-sm leading-tight text-muted">{s.label}</span></div>)}
+          {f.subtitle && <p className="mx-auto mt-5 max-w-2xl text-sm text-muted">{f.subtitle}</p>}
+          {stats.length > 0 && (
+            <div className="mx-auto mt-10 grid max-w-[1040px] grid-cols-2 gap-3 md:grid-cols-4">
+              {stats.map((s) => <div key={s.id} className="rounded-2xl bg-card px-5 py-5 text-left ring-1 ring-line"><div className="text-3xl font-semibold tracking-tight text-brand sm:text-4xl">{s.value}</div><div className="mt-1 text-sm leading-snug text-muted">{s.label}</div></div>)}
+            </div>
+          )}
+          <div className="mt-8 flex flex-wrap justify-center gap-3"><Button to="/contact" icon="arrow">Work with us</Button><Button to="/portfolio" variant="white">See our work</Button></div>
         </Container>
       </section>
-      <Suspense fallback={<section className="h-[640px] bg-[#050916]" />}><BrandFilm /></Suspense>
+
+      {/* 2. Our story */}
       <section className="bg-card py-24">
+        <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          <Reveal>
+            <div className="font-mono text-xs font-semibold uppercase tracking-[.2em] text-primary">Who we are</div>
+            <h2 className="mt-3 text-4xl font-semibold leading-tight tracking-tight text-balance sm:text-5xl"><Title text={a.title || 'We help businesses put AI and software to work'} /></h2>
+            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-muted">{story.map((p, i) => <p key={i}>{p}</p>)}</div>
+            <div className="mt-8 flex flex-wrap gap-3"><Button to="/team" variant="white" icon="arrow">Meet the team</Button><Button to="/careers" variant="tint">Careers</Button></div>
+          </Reveal>
+          <Reveal className="grid h-[460px] grid-cols-[1.1fr_1fr] gap-3">
+            {pic(imgs[0], 'inbox-ai', 'rounded-[28px] rounded-tl-[90px]')}
+            <div className="grid gap-3">
+              {pic(imgs[1], 'erp', 'rounded-[28px] rounded-tr-[70px]')}
+              {pic(imgs[2], 'cloud', 'rounded-[28px] rounded-br-[70px]')}
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* 3. Mission, vision and values */}
+      <section className="bg-paper py-24">
         <Container>
           <SectionHead center eyebrow="What Drives Us" title="How we think, *how we work*" />
           <div className="grid gap-5 md:grid-cols-2">
@@ -452,12 +487,14 @@ export function AboutPage() {
             <Reveal className="relative overflow-hidden rounded-[32px] rounded-tr-[100px] bg-night p-8 text-white"><div className="absolute -right-16 -top-16 size-56 rounded-full bg-primary/30 blur-3xl" /><div className="relative"><span className="grid size-11 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15"><Icon name="eye" className="size-5" /></span><h3 className="mt-6 text-2xl font-semibold">Our vision</h3><p className="mt-3 text-lg text-white/80">{a.vision}</p></div></Reveal>
           </div>
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {(a.values || []).map((v, i) => <Reveal key={v.id} className="rounded-[28px] bg-paper p-7 ring-1 ring-line"><IconBox name={['users', 'layout', 'code', 'tag', 'target', 'heart'][i % 6]} /><h3 className="mt-6 text-lg font-semibold">{v.title}</h3><p className="mt-2 text-muted">{v.text}</p></Reveal>)}
+            {(a.values || []).map((v, i) => <Reveal key={v.id} className="rounded-[28px] bg-card p-7 ring-1 ring-line"><IconBox name={['users', 'layout', 'code', 'tag', 'target', 'heart'][i % 6]} /><h3 className="mt-6 text-lg font-semibold">{v.title}</h3><p className="mt-2 text-muted">{v.text}</p></Reveal>)}
           </div>
         </Container>
       </section>
-      <section className="bg-paper py-24"><Container><TeamGroups preview /></Container></section>
-      <Founder />
+
+      {/* 4. Where we work  5. Before & after */}
+      <Suspense fallback={<section className="h-[900px] bg-paper" />}><Reach /></Suspense>
+      <Suspense fallback={null}><Makeovers /></Suspense>
       <Why />
       <Clients />
       <Cta />
@@ -468,10 +505,14 @@ export function AboutPage() {
 /* ================================================================== Team */
 /** Head-and-shoulders placeholder for team members without a photo or real name yet. */
 function Silhouette({ className = '' }) {
+  // Soft studio-portrait placeholder (head, neck and suit shoulders), shown until a real photo is uploaded.
   return (
-    <svg viewBox="0 0 120 132" className={`absolute inset-x-0 bottom-0 mx-auto h-[82%] ${className}`} aria-hidden="true">
-      <circle cx="60" cy="44" r="25" fill="currentColor" />
-      <path d="M12 132c0-30 21-50 48-50s48 20 48 50z" fill="currentColor" />
+    <svg viewBox="0 0 120 132" className={`absolute inset-x-0 bottom-0 mx-auto h-[86%] ${className}`} aria-hidden="true">
+      <defs><linearGradient id="sil-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="currentColor" stopOpacity=".95" /><stop offset="1" stopColor="currentColor" stopOpacity=".7" /></linearGradient></defs>
+      <ellipse cx="60" cy="42" rx="20.5" ry="24" fill="url(#sil-g)" />
+      <path d="M50 60h20v14c0 4-4.5 7-10 7s-10-3-10-7z" fill="url(#sil-g)" />
+      <path d="M6 132c1-26 15-41 34-46l20 17 20-17c19 5 33 20 34 46z" fill="url(#sil-g)" />
+      <path d="M45 87l15 16 15-16" fill="none" stroke="#fff" strokeOpacity=".35" strokeWidth="2" />
     </svg>
   );
 }
@@ -485,8 +526,8 @@ function TeamCard({ m }) {
       <div className="relative flex h-full flex-col overflow-hidden rounded-[28px] bg-brand-deep text-white shadow-brand">
         <span className="absolute left-4 top-4 z-10 rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider">Founder</span>
         <div className="relative aspect-[4/4.4]">
-          <div className="absolute inset-x-6 bottom-0 top-10 rounded-t-full bg-white/15" />
-          {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" className={`relative h-full w-full ${/\.svg$/i.test(m.photo) ? 'object-contain object-bottom pt-4' : 'object-cover object-top'}`} /> : ghost ? <Silhouette className="text-white/35" /> : <div className="relative grid h-full place-items-center text-6xl font-semibold text-white/80">{initials}</div>}
+          {(m.photo || !ghost) && <div className="absolute inset-x-6 bottom-0 top-10 rounded-t-full bg-white/15" />}
+          {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" className={`relative h-full w-full ${/\.svg$/i.test(m.photo) ? 'object-contain object-bottom pt-4' : 'object-cover object-top'}`} /> : ghost ? <Silhouette className="text-white/30" /> : <div className="relative grid h-full place-items-center text-6xl font-semibold text-white/80">{initials}</div>}
         </div>
         <div className="flex items-center justify-between gap-2 p-4"><div className="min-w-0"><div className="truncate font-semibold">{m.name}</div><div className="line-clamp-2 text-sm leading-snug text-white/70">{m.role}</div></div>{m.linkedin && <a href={m.linkedin} target="_blank" rel="noreferrer" className="grid size-8 shrink-0 place-items-center rounded-full bg-white/20" aria-label="LinkedIn"><Icon name="linkedin" className="size-3.5" /></a>}</div>
       </div>
@@ -494,9 +535,9 @@ function TeamCard({ m }) {
   }
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-[28px] bg-card ring-1 ring-line transition hover:shadow-soft">
-      <div className="relative aspect-[4/4.4] bg-gradient-to-b from-tint to-card">
-        <div className="absolute inset-x-6 bottom-0 top-10 rounded-t-full bg-tint3/80" />
-        {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" className={`relative h-full w-full ${/\.svg$/i.test(m.photo) ? 'object-contain object-bottom pt-4' : 'object-cover object-top'}`} /> : ghost ? <Silhouette className="text-primary/25" /> : <div className="relative grid h-full place-items-center"><span className="grid size-24 place-items-center rounded-full bg-brand text-3xl font-semibold text-white shadow-brand">{initials}</span></div>}
+      <div className={`relative aspect-[4/4.4] ${!m.photo && ghost ? 'bg-[radial-gradient(70%_60%_at_50%_30%,#f4f6fa,#dfe5ee)] dark:bg-[radial-gradient(70%_60%_at_50%_30%,#273047,#151b2b)]' : 'bg-gradient-to-b from-tint to-card'}`}>
+        {(m.photo || !ghost) && <div className="absolute inset-x-6 bottom-0 top-10 rounded-t-full bg-tint3/80" />}
+        {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" className={`relative h-full w-full ${/\.svg$/i.test(m.photo) ? 'object-contain object-bottom pt-4' : 'object-cover object-top'}`} /> : ghost ? <Silhouette className="text-[#a9b6c9] dark:text-[#3a4663]" /> : <div className="relative grid h-full place-items-center"><span className="grid size-24 place-items-center rounded-full bg-brand text-3xl font-semibold text-white shadow-brand">{initials}</span></div>}
       </div>
       <div className="flex items-center justify-between gap-2 p-4"><div className="min-w-0"><div className="truncate font-semibold">{m.name}</div><div className="line-clamp-2 text-sm leading-snug text-muted">{m.role}</div></div>{m.linkedin && <a href={m.linkedin} target="_blank" rel="noreferrer" className="grid size-8 shrink-0 place-items-center rounded-full bg-tint text-primary" aria-label="LinkedIn"><Icon name="linkedin" className="size-3.5" /></a>}</div>
     </div>

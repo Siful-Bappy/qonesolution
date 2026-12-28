@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shajghor · Fashion &amp; lifestyle marketplace</title>
+<meta name="description" content="Shajghor fashion and lifestyle marketplace. Demo website developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23e5195e'/><path d='M10 12h12l-1.2 12H11.2z' fill='white'/><path d='M13 12a3 3 0 0 1 6 0' fill='none' stroke='white' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="util"><div class="wrap util-in">
+  <span>Hotline <b>09611-000000</b> · 9am–11pm, every day</span>
+  <span class="ur"><a href="#app">Download app</a><a href="#shops">Sell on Shajghor</a><a href="#" data-demo-form>Track order</a><a href="#help">Help</a></span>
+</div></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M11 14h14l-1.4 13H12.4z" fill="#fff"/><path d="M14.5 14a3.5 3.5 0 0 1 7 0" fill="none" stroke="#fff" stroke-width="2.2"/></svg><span>shajghor</span></a>
+    <button class="allcats" id="allcats"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Categories</button>
+    <label class="search"><input id="q" placeholder="Search for sarees, sneakers, perfumes, shops…"><button id="qb" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></label>
+    <div class="acts">
+      <button class="act" data-demo-form><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Sign in</span></button>
+      <button class="act" data-demo-form><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span>Wishlist</span><b id="wishCount" style="visibility:hidden">0</b></button>
+      <button class="act" data-open-cart><svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 12H7.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span>Bag</span><b data-cart-count>0</b></button>
+    </div>
+  </div>
+  <nav class="nav"><div class="wrap nav-in" id="nav"></div></nav>
+</header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div class="carousel"><div class="track" id="track"></div><button class="car-arrow l" data-car="-1" aria-label="Previous">‹</button><button class="car-arrow r" data-car="1" aria-label="Next">›</button><div class="cdots" id="cdots"></div></div>
+  <div class="side">
+    <a class="sb sb1" href="#trending"><div><small>Beauty week</small><b>K-beauty &amp; local skincare</b><span>Up to 35% off →</span></div><i id="sb1"></i></a>
+    <a class="sb sb2" href="#trending"><div><small>New season</small><b>Winter jackets from ৳1,490</b><span>Shop now →</span></div><i id="sb2"></i></a>
+  </div>
+</div></section>
+
+<section class="trustbar"><div class="wrap trust">
+  <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Verified sellers</b>Every shop is checked</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.8" fill="currentColor"/><circle cx="17" cy="18" r="1.8" fill="currentColor"/></svg><span><b>Delivery in 1–3 days</b>Free over ৳1,500</span></div>
+  <div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg><span><b>Pay your way</b>bKash, Nagad, card, COD</span></div>
+  <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>7-day easy return</b>No questions asked</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><h2>Shop by category</h2><a class="more" href="#best">See all</a></div>
+  <div class="circles" id="circles"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="flash">
+    <div class="flash-h"><div><h2><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>Flash sale</h2><span class="ends">Ends in <b id="cd"><i>00</i>:<i>00</i>:<i>00</i></b></span></div><a class="more" href="#best">View all</a></div>
+    <div class="prow" id="flashRow"></div>
+  </div>
+</div></section>
+
+<section class="sec" id="trending"><div class="wrap">
+  <div class="sh"><h2>Trending deals</h2></div>
+  <div class="deals" id="deals"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><h2>Featured brands</h2><a class="more" href="#">All brands</a></div>
+  <div class="brands" id="brands"></div>
+</div></section>
+
+<section class="sec" id="best"><div class="wrap">
+  <div class="sh"><h2>Best selling</h2><div class="tabs" id="tabs"></div></div>
+  <div class="pgrid" id="bestGrid"></div>
+</div></section>
+
+<section class="sec tint" id="shops"><div class="wrap">
+  <div class="sh"><div><h2>Verified shops</h2><p class="sub">Independent brands and boutiques, checked by our team.</p></div><a class="more" href="#">All shops</a></div>
+  <div class="shops" id="shopGrid"></div>
+  <div class="sell"><div><b>Have a brand or a boutique?</b><span>Open your shop on Shajghor in a day. Zero listing fee for the first 3 months.</span></div><button class="btn" data-demo-form>Start selling</button></div>
+</div></section>
+
+<section class="sec" id="app"><div class="wrap">
+  <div class="apppromo">
+    <div class="ap-copy">
+      <small>Shajghor app</small>
+      <h2>Extra 10% off on your first app order</h2>
+      <p>Live order tracking, app-only flash deals and one-tap bKash checkout.</p>
+      <div class="stores"><a href="#" data-demo-form><svg viewBox="0 0 24 24"><path d="M4 3l11 9-11 9z" fill="currentColor"/></svg><span><small>Get it on</small>Google Play</span></a><a href="#" data-demo-form><svg viewBox="0 0 24 24"><path d="M16 3c0 2-1.6 3.5-3.4 3.5C12.4 4.6 14 3 16 3zM18.5 17c-.8 1.8-1.8 3.6-3.3 3.6-1.4 0-1.8-.9-3.4-.9s-2.1.9-3.4.9C6.8 20.6 4 16.6 4 12.8 4 9.8 6 8 8 8c1.4 0 2.4.9 3.4.9S13.3 8 15 8c1 0 2.7.5 3.6 2-2.6 1.5-2.2 5.6-.1 7z" fill="currentColor"/></svg><span><small>Download on the</small>App Store</span></a></div>
+    </div>
+    <div class="ap-phone"><div class="phone"><div class="ph-top"><b>shajghor</b><span>🔍</span></div><div class="ph-banner">Flash sale · 12:00</div><div class="ph-grid" id="phGrid"></div><div class="ph-tab"><i class="on"></i><i></i><i></i><i></i></div></div><div class="qr" aria-hidden="true"><svg viewBox="0 0 21 21" id="qr"></svg><span>Scan to download</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><h2>Just for you</h2></div>
+  <div class="pgrid" id="jfy"></div>
+  <div class="loadmore"><button class="btn o" id="loadMore">Load more</button></div>
+</div></section>
+
+<section class="sec" id="help"><div class="wrap">
+  <div class="sh"><h2>Questions? We have answers</h2></div>
+  <div class="faq" id="faq"></div>
+</div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap cols">
+    <div><a class="logo light" href="#"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M11 14h14l-1.4 13H12.4z" fill="#e5195e"/><path d="M14.5 14a3.5 3.5 0 0 1 7 0" fill="none" stroke="#e5195e" stroke-width="2.2"/></svg><span>shajghor</span></a>
+      <p>Fashion, beauty and lifestyle from verified shops across Bangladesh, delivered to your door.</p>
+      <form class="nl" data-demo-form="form"><input type="email" required placeholder="Email for deals"><button class="btn">Subscribe</button></form></div>
+    <div><b>Shop</b><a href="#">Women</a><a href="#">Men</a><a href="#">Beauty</a><a href="#">Bags &amp; shoes</a><a href="#">Watches</a></div>
+    <div><b>Help</b><a href="#">Track order</a><a href="#">Returns &amp; refunds</a><a href="#">Shipping</a><a href="#">Contact us</a></div>
+    <div><b>Shajghor</b><a href="#">About</a><a href="#shops">Sell on Shajghor</a><a href="#">Careers</a><a href="#">Privacy policy</a><a href="#">Terms</a></div>
+  </div>
+  <div class="wrap payrow"><span>We accept</span><div class="pay"><i>bKash</i><i>Nagad</i><i>Rocket</i><i>VISA</i><i>Mastercard</i><i>AMEX</i><i>Cash on delivery</i></div></div>
+  <div class="wrap legal"><span>© 2026 Shajghor (demo brand). All rights reserved.</span><span>Brands, shops and products shown are fictional.</span></div>
+  <div data-q1-credit></div>
+</footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

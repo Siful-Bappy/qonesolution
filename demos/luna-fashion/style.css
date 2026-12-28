@@ -34,3 +34,8 @@ h1{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.02;margin:.8rem 0 1.4rem}h1 
 .size-table{width:100%;border-collapse:collapse;font-size:14px}.size-table td,.size-table th{border-bottom:1px solid var(--line);padding:.6rem;text-align:center}
 @media (max-width:980px){.nav nav{display:none}.hero{grid-template-columns:1fr;min-height:0}.panel{height:60vh}.p2{display:none}.grid{grid-template-columns:repeat(2,1fr)}.look,.story{grid-template-columns:1fr}.look-art{min-height:420px}.sizes{transform:none}.ic a{display:none}}
 .cc{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;margin-left:.2rem}
+
+/* real photos */
+.card .q1-ph{transition:transform .8s}.card:hover .q1-ph{transform:scale(1.05)}
+.panel .q1-ph,.look-art .q1-ph{aspect-ratio:auto}
+.hero .p1 .q1-ph{object-position:55% 40%}

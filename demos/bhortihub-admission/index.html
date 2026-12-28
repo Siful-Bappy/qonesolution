@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BhortiHub · Universities, admission tests &amp; mock tests</title>
+<meta name="description" content="BhortiHub university admission portal for Bangladesh. Demo website developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23283cd1'/><path d='M6 13l10-5 10 5-10 5z' fill='white'/><path d='M10 15v5c3 2 9 2 12 0v-5' fill='none' stroke='white' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M7 15l11-5.5L29 15l-11 5.5z" fill="#fff"/><path d="M11.5 17.5v5.5c3.5 2.4 9.5 2.4 13 0v-5.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M29 15v6" stroke="#ff7a2f" stroke-width="2.2" stroke-linecap="round"/></svg><span>Bhorti<b>Hub</b></span></a>
+    <nav class="menu"><a href="#unis">Universities</a><a href="#exams">Admission tests</a><a href="#programs">Programs</a><a href="#mock">Mock tests</a><a href="#insights">Insights</a></nav>
+    <div class="acts"><button class="btn ghost" data-demo-form>Log in</button><a class="btn" href="#guide">Free counselling</a></div>
+  </div>
+</header>
+
+<main>
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-l">
+    <span class="eyebrow">HSC 2026 · admission season is live</span>
+    <h1>Find your university.<br><em>Crack the admission test.</em></h1>
+    <p class="lead">Every public and private university, every admission test date and thousands of practice questions, in one place. <span class="bn" lang="bn">ভর্তি প্রস্তুতি এখন এক জায়গায়।</span></p>
+    <form class="hsearch" id="hsearch">
+      <div class="seg" id="seg"><button type="button" class="on" data-seg="unis">Universities</button><button type="button" data-seg="programs">Programs</button><button type="button" data-seg="exams">Admission tests</button></div>
+      <div class="hs-row"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="hq" placeholder="Try “CSE in Chattogram” or “Medical admission”"><button class="btn">Search</button></div>
+    </form>
+    <div class="chips" id="streamChips"></div>
+    <div class="hstats"><div><b>180+</b><span>universities</span></div><div><b>1,200+</b><span>programs</span></div><div><b>40</b><span>admission tests tracked</span></div><div><b>25,000+</b><span>practice MCQs</span></div></div>
+  </div>
+  <div class="hero-r" aria-hidden="true">
+    <div class="hc hc-uni"><div class="crest" style="--c:#283cd1">NU</div><div><b>Nilgiri University of Technology</b><span>Dhaka · Public · Est. 1968</span></div><div class="hc-tags"><i>CSE</i><i>EEE</i><i>Civil</i><i>+14</i></div><div class="hc-foot"><span>★ 4.7</span><span>Seats 1,240</span></div></div>
+    <div class="hc hc-exam"><small>Engineering cluster test</small><b id="heroCd">-- days</b><span>Application closes 15 Jan</span><div class="bar"><i style="width:68%"></i></div></div>
+    <div class="hc hc-score"><small>Your mock test</small><div class="ring"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="#e8ebf7" stroke-width="5"/><circle cx="21" cy="21" r="17" fill="none" stroke="#16a34a" stroke-width="5" stroke-dasharray="84 107" stroke-linecap="round" transform="rotate(-90 21 21)"/></svg><b>78%</b></div><span>Top 12% this week</span></div>
+  </div>
+</div></section>
+
+<section class="tiles-sec"><div class="wrap tiles" id="tiles"></div></section>
+
+<section class="sec" id="guide"><div class="wrap guide">
+  <div class="guide-l">
+    <span class="eyebrow light">Free 1-to-1 counselling</span>
+    <h2>Confused between CSE at a public or a private university?</h2>
+    <p>Talk to a counsellor who has helped 3,000+ students choose. We look at your GPA, budget and goals, then build your application plan.</p>
+    <ul><li>Shortlist of 8–10 universities that fit you</li><li>Admission test calendar with reminders</li><li>Scholarship and waiver guidance</li></ul>
+    <div class="counsellors"><span style="--c:#ff7a2f">FR</span><span style="--c:#16a34a">TA</span><span style="--c:#7c3aed">MH</span><em>3 counsellors online now</em></div>
+  </div>
+  <form class="gform" data-demo-form="form">
+    <h3>Get a free call back</h3>
+    <label>Your name<input required placeholder="Full name"></label>
+    <label>Mobile number<input required inputmode="tel" placeholder="01XXX-XXXXXX"></label>
+    <div class="two"><label>Stream<select id="gStream"></select></label><label>HSC GPA<select><option>5.00</option><option>4.50–4.99</option><option>4.00–4.49</option><option>Below 4.00</option><option>Result pending</option></select></label></div>
+    <label class="check"><input type="checkbox" checked> Send me admission test reminders by SMS</label>
+    <button class="btn">Request call back</button>
+    <small>We call within 30 minutes, 10am–8pm.</small>
+  </form>
+</div></section>
+
+<section class="sec" id="streams"><div class="wrap">
+  <div class="sh"><div><h2>Explore by stream</h2><p>See where each stream can take you, and what it takes to get in.</p></div></div>
+  <div class="stabs" id="stabs"></div>
+  <div class="spanel" id="spanel"></div>
+</div></section>
+
+<section class="sec tint" id="unis"><div class="wrap">
+  <div class="sh"><div><h2>Top universities</h2><p>Tick up to 3 to compare side by side.</p></div><div class="filters" id="ufilter"><button class="on" data-uf="all">All</button><button data-uf="Public">Public</button><button data-uf="Private">Private</button><button data-uf="Medical">Medical</button></div></div>
+  <div class="unis" id="uniGrid"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><h2>Study by city</h2><p>Universities and living costs across the country.</p></div></div>
+  <div class="cities" id="cities"></div>
+</div></section>
+
+<section class="sec" id="programs"><div class="wrap">
+  <div class="sh"><div><h2>Popular programs</h2><p>Duration, typical tuition and where graduates work.</p></div></div>
+  <div class="progs" id="progs"></div>
+</div></section>
+
+<section class="sec tint" id="exams"><div class="wrap">
+  <div class="sh"><div><h2>Admission test status</h2><p>Updated daily. Dates are for this demo and are not official.</p></div><div class="filters" id="efilter"><button class="on" data-ef="all">All</button><button data-ef="open">Applications open</button><button data-ef="soon">Upcoming</button><button data-ef="result">Results</button></div></div>
+  <div class="tbl-wrap"><table class="etable"><thead><tr><th>Admission test</th><th>Applications</th><th>Test date</th><th>Status</th><th></th></tr></thead><tbody id="ebody"></tbody></table></div>
+</div></section>
+
+<section class="sec" id="mock"><div class="wrap mock">
+  <div class="mock-l">
+    <span class="eyebrow">Mock tests</span>
+    <h2>Practice like the real test, with a timer and negative marking.</h2>
+    <p>25,000+ MCQs from Physics, Chemistry, Math, Biology, English and General Knowledge. Instant results with explanations and your rank.</p>
+    <div class="mstats"><div><b>320</b><span>full mock tests</span></div><div><b>1.8 lakh</b><span>tests taken (demo)</span></div><div><b>4.8★</b><span>student rating</span></div></div>
+    <button class="btn" data-demo-form>Start a free mock test</button>
+  </div>
+  <div class="quiz" id="quiz"></div>
+</div></section>
+
+<section class="sec" id="insights"><div class="wrap">
+  <div class="sh"><div><h2>Insights &amp; guides</h2><p>Straight answers from counsellors and toppers.</p></div><a class="more" href="#">All articles →</a></div>
+  <div class="posts" id="posts"></div>
+</div></section>
+
+<section class="sec"><div class="wrap appband">
+  <div><h2>Never miss a test date</h2><p>Get the BhortiHub app for reminders, daily MCQs and live result alerts.</p></div>
+  <div class="stores"><a href="#" data-demo-form>Google Play</a><a href="#" data-demo-form>App Store</a></div>
+</div></section>
+</main>
+
+<div class="ctray" id="ctray"><div class="wrap ctray-in"><div id="ctItems"></div><div class="ct-act"><button class="btn ghost" id="ctClear">Clear</button><button class="btn" id="ctGo">Compare</button></div></div></div>
+
+<nav class="tabbar" aria-label="App navigation">
+  <a href="#" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Home</a>
+  <a href="#unis"><svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5z M7 12.5V17c3 2 7 2 10 0v-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Universities</a>
+  <a href="#exams"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.9"/></svg>Tests</a>
+  <a href="#mock"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM6 6h12v15H6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>Mock</a>
+  <a href="#guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>Counsel</a>
+</nav>
+
+<footer class="foot">
+  <div class="wrap cols">
+    <div><a class="logo light" href="#"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#283cd1"/><path d="M7 15l11-5.5L29 15l-11 5.5z" fill="#fff"/><path d="M11.5 17.5v5.5c3.5 2.4 9.5 2.4 13 0v-5.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M29 15v6" stroke="#ff7a2f" stroke-width="2.2" stroke-linecap="round"/></svg><span>Bhorti<b>Hub</b></span></a>
+      <p>Helping HSC students in Bangladesh choose the right university and prepare for admission tests.</p><p class="hot">Helpline 09611-000000 · 10am–8pm</p></div>
+    <div><b>Explore</b><a href="#unis">Universities</a><a href="#programs">Programs</a><a href="#exams">Admission tests</a><a href="#">Scholarships</a></div>
+    <div><b>Prepare</b><a href="#mock">Mock tests</a><a href="#">Question bank</a><a href="#">Live classes</a><a href="#insights">Guides</a></div>
+    <div><b>BhortiHub</b><a href="#">About</a><a href="#guide">Counselling</a><a href="#">For universities</a><a href="#">Privacy</a></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 BhortiHub (demo brand). All rights reserved.</span><span>Universities, tests, dates and figures on this demo are fictional.</span></div>
+  <div data-q1-credit></div>
+</footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

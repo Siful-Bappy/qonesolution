@@ -742,7 +742,7 @@ function BuildVisual({ kind, u }) {
       <div className="absolute inset-0">
         <Browser url="yourbrand.com" className="absolute left-0 top-0 w-[640px]">
           <div className="relative aspect-[16/10]">
-            <FrozenScreen mock="landing-agency" />
+            <FrozenScreen mock="landing-agency" image="/portfolio/nordhem-furniture.jpg" />
             <div className="absolute inset-0 bg-[#f6f7fb] p-6" style={{ opacity: 1 - real }}>
               {[[0, 0, 40, 6], [0, 12, 60, 14], [0, 30, 50, 6], [0, 40, 22, 9], [62, 12, 36, 48], [0, 66, 30, 22], [35, 66, 30, 22], [70, 66, 28, 22]].map(([x, y, w, h], i) => (
                 <div key={i} className="absolute rounded-md border-2 border-dashed border-blue-300 bg-blue-50" style={{ left: `${x + 4}%`, top: `${y + 6}%`, width: `${w}%`, height: `${h}%`, opacity: k(u, 0.1 + i * 0.08, 0.4 + i * 0.08) }} />
@@ -765,10 +765,10 @@ function BuildVisual({ kind, u }) {
     return (
       <div className="absolute inset-0" style={{ perspective: 1400 }}>
         <div className="absolute left-[170px] top-[70px] w-[520px] overflow-hidden rounded-[24px] shadow-[0_50px_90px_-30px_rgba(0,0,0,.9)] ring-1 ring-white/15" style={{ opacity: b, transform: `translateY(${(1 - b) * 50}px) rotateY(${lerp(25, 8, b)}deg)` }}>
-          <div className="aspect-[16/10]"><FrozenScreen mock="app-health" /></div>
+          <div className="aspect-[16/10]"><FrozenScreen mock="app-health" image="/screens/logistics.jpg" /></div>
         </div>
         <div className="absolute left-0 top-[0px] w-[520px] overflow-hidden rounded-[24px] shadow-[0_50px_90px_-30px_rgba(0,0,0,.9)] ring-1 ring-white/15" style={{ opacity: a, transform: `translateY(${(1 - a) * 50 + Math.sin(u * 1.3) * 5}px) rotateY(${lerp(-25, -6, a)}deg)` }}>
-          <div className="aspect-[16/10]"><FrozenScreen mock="app-food" /></div>
+          <div className="aspect-[16/10]"><FrozenScreen mock="app-food" image="/screens/mobile.jpg" /></div>
         </div>
         <div className="absolute left-[30px] top-[360px] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-2xl" style={{ opacity: k(u, 1.4, 1.9), transform: `translateX(${(1 - k(u, 1.4, 1.9)) * -30}px)` }}>
           <span className="grid size-9 place-items-center rounded-xl bg-emerald-500 text-[13px] font-bold text-white">✓</span><div><div className="text-[14px] font-semibold text-[#0a1430]">Order on the way</div><div className="text-[12px] text-slate-500">Rider arrives in 12 min</div></div>
@@ -837,11 +837,16 @@ function BuildVisual({ kind, u }) {
       </div>
     );
   }
-  // automation
+  // automation: the real workflow screen, with the flow running across it
   const nodes = [['New order', 0], ['Check stock', 1], ['Create invoice', 2], ['Notify team', 3], ['Update CRM', 4]];
   const flow = (u - 0.4) / 0.6;
+  const sc = k(u, 0, 0.8);
   return (
     <div className="absolute inset-0">
+      <Browser url="flows.qonesolution.com" className="absolute left-[60px] top-[-30px] w-[600px]" style={{ opacity: sc, transform: `translateY(${(1 - sc) * 30}px)` }}>
+        <div className="aspect-[16/10]"><FrozenScreen mock="workflow" image="/screens/automation.jpg" /></div>
+      </Browser>
+      <div className="absolute -left-[10px] top-[95px] h-[250px] w-[720px] rounded-[28px] bg-[#050916]/80 ring-1 ring-white/10 backdrop-blur-sm" style={{ opacity: k(u, 0.3, 0.8) }} />
       <svg width="700" height="440" className="absolute left-0 top-0 overflow-visible">
         {nodes.slice(1).map((_, i) => {
           const x1 = 70 + i * 140; const x2 = x1 + 140; const y = i % 2 ? 230 : 150; const y2 = i % 2 ? 150 : 230;
@@ -864,7 +869,7 @@ function BuildVisual({ kind, u }) {
           </div>
         );
       })}
-      <div className="absolute left-0 top-[330px] flex items-baseline gap-3" style={{ opacity: k(u, 2.6, 3.2) }}>
+      <div className="absolute left-[40px] top-[360px] flex items-baseline gap-3 rounded-2xl bg-[#050916]/85 px-5 py-2 ring-1 ring-white/10" style={{ opacity: k(u, 2.6, 3.2) }}>
         <span className="font-mono text-[44px] font-semibold text-white"><Count value="1,284" t={u} at={2.6} dur={1.4} /></span><span className="text-[16px] text-white/60">tasks done automatically today</span>
       </div>
     </div>
@@ -995,7 +1000,7 @@ function SceneSaas({ t, ch, data, n, D }) {
       chips: ['Inventory', 'Sales & POS', 'Accounts', 'HR & Payroll', 'Reports'],
       visual: (u) => (
         <div className="absolute inset-0">
-          <Browser url="erp.qonesolution.com" className="absolute left-0 top-0 w-[640px]"><div className="aspect-[16/10]"><FrozenScreen mock="erp" /></div></Browser>
+          <Browser url="erp.qonesolution.com" className="absolute left-0 top-0 w-[640px]"><div className="aspect-[16/10]"><FrozenScreen mock="erp" image="/screens/erp.jpg" /></div></Browser>
           {[['Sales today', '৳4.8L', '+12%', 380, 300], ['Low stock', '3 items', 'reorder sent', 40, 330], ['Payroll', 'Ready', '27 staff', 480, 40]].map(([a, b, c, x, y], i) => {
             const v = k(u, 0.8 + i * 0.4, 1.3 + i * 0.4);
             return <div key={a} className="absolute rounded-2xl bg-white px-4 py-3 shadow-2xl" style={{ left: x, top: y, opacity: v, transform: `translateY(${(1 - v) * 20}px)` }}><div className="text-[12px] text-slate-500">{a}</div><div className="text-[22px] font-semibold text-[#0a1430]">{b}</div><div className="text-[12px] font-semibold text-emerald-600">{c}</div></div>;
@@ -1055,7 +1060,7 @@ function SceneSaas({ t, ch, data, n, D }) {
 
 /* ---------------------------------------------------------------- 4. around the world */
 // Rough outlines of the continents (longitude, latitude). Only used to place the dots of the map.
-const LAND = [
+export const LAND = [
   [[-168, 66], [-140, 70], [-95, 72], [-80, 63], [-62, 58], [-55, 50], [-66, 44], [-76, 35], [-81, 25], [-90, 29], [-97, 26], [-97, 19], [-87, 15], [-83, 9], [-78, 8], [-90, 14], [-105, 20], [-112, 30], [-118, 34], [-124, 40], [-125, 48], [-133, 56], [-150, 60], [-165, 60]],
   [[-52, 60], [-40, 62], [-22, 70], [-20, 80], [-60, 82], [-70, 77], [-55, 70]],
   [[-78, 8], [-60, 10], [-50, 0], [-35, -6], [-40, -22], [-48, -28], [-58, -38], [-65, -55], [-72, -50], [-73, -38], [-71, -18], [-81, -5], [-79, 2]],
@@ -1069,7 +1074,7 @@ const LAND = [
   [[114, -22], [122, -18], [130, -12], [137, -12], [142, -11], [146, -19], [153, -26], [151, -34], [146, -39], [138, -35], [131, -31], [115, -34]],
   [[172, -34], [178, -38], [174, -41], [167, -46], [172, -43]],
 ];
-const PLACES = {
+export const PLACES = {
   bangladesh: [23.8, 90.4], dhaka: [23.8, 90.4], narayanganj: [23.62, 90.5], 'south korea': [37.5, 127], korea: [37.5, 127], seoul: [37.5, 127],
   'united kingdom': [51.5, -0.1], uk: [51.5, -0.1], 'united states': [40.7, -74], usa: [40.7, -74], canada: [43.7, -79.4], 'united arab emirates': [25.2, 55.3], uae: [25.2, 55.3],
   'saudi arabia': [24.7, 46.7], qatar: [25.3, 51.5], malaysia: [3.1, 101.7], singapore: [1.35, 103.8], australia: [-33.9, 151.2], sweden: [59.3, 18.1], germany: [52.5, 13.4],
@@ -1081,7 +1086,7 @@ const PLACES = {
 };
 const MAP = { x: 60, y: 120, w: 1160 };
 MAP.h = (MAP.w * 140) / 360;
-const proj = (lat, lon) => [MAP.x + ((lon + 180) / 360) * MAP.w, MAP.y + ((80 - lat) / 140) * MAP.h];
+export const proj = (lat, lon) => [MAP.x + ((lon + 180) / 360) * MAP.w, MAP.y + ((80 - lat) / 140) * MAP.h];
 const inPoly = (x, y, poly) => {
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -1091,7 +1096,7 @@ const inPoly = (x, y, poly) => {
   return inside;
 };
 let DOTS;
-const mapDots = () => {
+export const mapDots = () => {
   if (DOTS) return DOTS;
   DOTS = [];
   for (let lat = 78; lat > -58; lat -= 2.4) for (let lon = -178; lon < 180; lon += 2.4) if (LAND.some((p) => inPoly(lon, lat, p))) DOTS.push(proj(lat, lon));
@@ -1207,9 +1212,10 @@ const ShotImage = memo(function ShotImage({ shot }) {
   return <div className="aspect-[16/10] w-full"><Screen mock={shot.mock || 'site-new'} /></div>;
 });
 
-function SceneWork({ t, ch, data, n }) {
+function SceneWork({ t, ch, data, n, D }) {
   const shots = data.shots?.length ? data.shots : [];
-  const s = Math.max(0, (t - 1) / SHOT_S);
+  const SS = D && shots.length ? Math.max(3, (D - 1.6) / shots.length) : SHOT_S;
+  const s = Math.max(0, (t - 1) / SS);
   const base = Math.floor(s);
   const frac = s - base;
   const c = base + k(frac, 0.82, 1, eInOut);
@@ -1228,8 +1234,8 @@ function SceneWork({ t, ch, data, n }) {
         {shots.map((shot, j) => {
           const p = j - c;
           if (Math.abs(p) > 2.2) return null;
-          const local = t - 1 - j * SHOT_S;
-          const scrollP = clamp(local / (SHOT_S * 1.15));
+          const local = t - 1 - j * SS;
+          const scrollP = clamp(local / (SS * 1.15));
           const ratio = shot.ratio || 2.4;
           const scroll = Math.max(0, fw * ratio - vh) * 0.55 * eInOut(scrollP);
           return (
@@ -1458,6 +1464,7 @@ export function useFilmData() {
     const cases = visible(content.caseStudies || []);
     const speedCase = cases.find((c) => c.speed?.beforeTime);
     const cmpCase = cases.find((c) => c.compare?.beforeMock || c.compare?.beforeImage);
+    const mk = visible(content.about?.makeovers || []).find((m) => m.before && m.after);
     const offices = (s.offices || []).map((o) => (o.address || o.name || '').split(',')[0].trim()).filter(Boolean);
     const phone = (s.phones || [])[0];
     const aboutName = content.about?.founder?.name;
@@ -1474,7 +1481,7 @@ export function useFilmData() {
       products: { erp: (content.products || []).find((p) => /erp/i.test(p.id))?.name, vision: (content.products || []).find((p) => /baccarat/i.test(p.id))?.name },
       stats: f.stats?.length ? f.stats : content.showreel?.stats || [],
       services: visible(content.services || []).map((x) => ({ id: x.id, title: x.title, icon: x.icon })),
-      compare: cmpCase ? { ...cmpCase.compare, client: (cmpCase.client || '').split('(')[0].trim() } : null,
+      compare: mk ? { beforeImage: mk.before, afterImage: mk.after, url: mk.url, beforeLabel: 'Before', afterLabel: 'After', client: mk.title } : cmpCase ? { ...cmpCase.compare, client: (cmpCase.client || '').split('(')[0].trim() } : null,
       speed: speedCase ? { ...speedCase.speed, client: (speedCase.client || '').split('(')[0].trim() } : null,
       shots: (f.shots || []).filter((x) => x.video || x.image || x.mock),
     };
@@ -1486,7 +1493,35 @@ const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(
 const POSTER_T = 4.9;
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
 
-export function FilmPlayer({ className = '', exportMode = false }) {
+/** The company's own video (uploaded MP4 or a YouTube/Vimeo link), started silently when it scrolls into view. */
+function OwnVideo({ src, poster, auto, className = '' }) {
+  const v = useRef(null);
+  const [muted, setMuted] = useState(true);
+  const embed = /youtube|youtu\.be|vimeo/.test(src);
+  useEffect(() => {
+    const el = v.current;
+    if (!el || embed || !auto) return undefined;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && e.intersectionRatio >= 0.45) el.play().catch(() => {}); else el.pause(); }, { threshold: [0, 0.45] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [embed, auto]);
+  if (embed) {
+    const url = auto ? `${src}${src.includes('?') ? '&' : '?'}autoplay=1&mute=1&playsinline=1` : src;
+    return <div className={`overflow-hidden rounded-[28px] bg-black shadow-2xl ring-1 ring-white/10 ${className}`}><iframe src={url} title="Our story" className="aspect-video w-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /></div>;
+  }
+  return (
+    <div className={`relative overflow-hidden rounded-[28px] bg-black shadow-2xl ring-1 ring-white/10 ${className}`}>
+      <video ref={v} src={src} className="aspect-video w-full" controls playsInline muted={muted} loop={auto} preload="metadata" poster={poster || undefined} onVolumeChange={(e) => setMuted(e.currentTarget.muted)} />
+      {muted && auto && (
+        <button type="button" onClick={() => { const el = v.current; if (el) { el.muted = false; el.play().catch(() => {}); } setMuted(false); }} className="absolute right-4 top-4 flex items-center gap-2 rounded-full bg-white py-2 pl-3 pr-4 text-sm font-semibold text-[#0a1430] shadow-2xl">
+          <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="m22 9-6 6M16 9l6 6" /></svg>Turn sound on
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function FilmPlayer({ className = '', exportMode = false, light = false }) {
   const data = useFilmData();
   const [narration, setNarration] = useState(null);
   const [ready, setReady] = useState(false);
@@ -1522,15 +1557,39 @@ export function FilmPlayer({ className = '', exportMode = false }) {
     if (a && audioOk.current) { try { a.currentTime = from; } catch { /* not loaded yet */ } a.play().catch(() => { audioOk.current = false; }); }
   }, []);
 
-  // Pause when the film scrolls out of view.
+  // Autoplay: start silently (with captions) when the film scrolls into view, pause when it leaves,
+  // and carry on when it comes back, unless the visitor paused it.
+  const auto = !exportMode && data.autoplay !== false;
+  const userPaused = useRef(false);
+  const scrollPaused = useRef(false);
+  const startedRef = useRef(false);
+  startedRef.current = started;
+  const endedRef = useRef(false);
+  endedRef.current = ended;
   useEffect(() => {
-    if (exportMode) return undefined;
+    if (exportMode || !ready) return undefined;
     const el = ref.current;
     if (!el) return undefined;
-    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting && playingRef.current) pause(); }, { threshold: 0.2 });
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || e.intersectionRatio < 0.45) {
+        if (playingRef.current) { pause(); scrollPaused.current = true; }
+        return;
+      }
+      if (!auto || userPaused.current || endedRef.current || playingRef.current) return;
+      if (!startedRef.current) {
+        if (audio.current) audio.current.muted = true;
+        setMuted(true); setCc(true); play(0);
+      } else if (scrollPaused.current) { scrollPaused.current = false; play(); }
+    }, { threshold: [0, 0.45, 0.6] });
     io.observe(el);
     return () => io.disconnect();
-  }, [exportMode, pause, list.length]);
+  }, [exportMode, ready, auto, pause, play, list.length]);
+  const soundOn = () => {
+    const a = audio.current;
+    setMuted(false); setCc(false);
+    if (a) { a.muted = false; if (!audioOk.current || a.paused) { audioOk.current = true; try { a.currentTime = tr.current; } catch { /* not loaded yet */ } a.play().catch(() => { audioOk.current = false; }); } }
+    if (!playingRef.current) play();
+  };
 
   // The clock: the narration audio when it plays, otherwise the system clock.
   useEffect(() => {
@@ -1567,22 +1626,14 @@ export function FilmPlayer({ className = '', exportMode = false }) {
     if (a && audioOk.current) { try { a.currentTime = v; } catch { /* not loaded yet */ } }
   }, [total]);
   const fromPointer = (e) => { const r = e.currentTarget.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * total); };
-  const toggle = () => { if (ended) { play(0); return; } if (playing) pause(); else play(started ? tr.current : 0); };
+  const toggle = () => { if (ended) { userPaused.current = false; play(0); return; } if (playing) { userPaused.current = true; pause(); } else { userPaused.current = false; play(started ? tr.current : 0); } };
   const full = () => { const el = box.current; if (!el) return; if (document.fullscreenElement) document.exitFullscreen?.(); else el.requestFullscreen?.(); };
 
   const film = <FilmCtx.Provider value={{ playing, exportMode }}><FilmFrame t={t} data={data} timeline={timeline} /></FilmCtx.Provider>;
   if (!list.length) return null;
   if (exportMode) return <div style={{ width: '100vw', height: '100vh' }}><Scaled fixedW={W} className="!bg-[#050916]">{film}</Scaled></div>;
 
-  if (data.videoUrl) {
-    return (
-      <div className={`overflow-hidden rounded-[28px] bg-black shadow-2xl ring-1 ring-white/10 ${className}`}>
-        {/youtube|youtu\.be|vimeo/.test(data.videoUrl)
-          ? <iframe src={data.videoUrl} title="Our story" className="aspect-video w-full" allow="autoplay; fullscreen" allowFullScreen />
-          : <video src={data.videoUrl} className="aspect-video w-full" controls playsInline poster={data.poster || undefined} />}
-      </div>
-    );
-  }
+  if (data.videoUrl) return <OwnVideo src={data.videoUrl} poster={data.poster} auto={data.autoplay !== false} className={className} />;
 
   const curIdx = Math.max(0, list.findIndex((c) => t < c.start + c.d));
   const chapterNo = (i) => String(list.slice(0, i + 1).filter((x) => x.kind !== 'logo').length).padStart(2, '0');
@@ -1601,6 +1652,11 @@ export function FilmPlayer({ className = '', exportMode = false }) {
             <div className="pointer-events-none absolute inset-x-0 bottom-[9%] flex justify-center px-6">
               <span className="max-w-[80%] rounded-lg bg-black/70 px-3 py-1.5 text-center text-[clamp(12px,1.6vw,19px)] leading-snug text-white">{caption.text}</span>
             </div>
+          )}
+          {playing && muted && audioSrc && (
+            <button type="button" onClick={soundOn} className="absolute left-1/2 top-4 z-10 -translate-x-1/2 flex items-center gap-2 rounded-full bg-white py-2 pl-3 pr-4 text-sm font-semibold text-[#0a1430] shadow-2xl ring-4 ring-white/20 transition hover:scale-[1.03]">
+              {icon(<><path d="M11 5 6 9H3v6h3l5 4z" /><path d="m22 9-6 6M16 9l6 6" /></>)}Turn sound on
+            </button>
           )}
           {(!started || ended) && (
             <button type="button" onClick={toggle} className="absolute inset-0 grid place-items-center bg-black/35 transition hover:bg-black/25">
@@ -1642,21 +1698,29 @@ export function FilmPlayer({ className = '', exportMode = false }) {
           </div>
         </div>
       </div>
-      <div key={curIdx} className="fade-in mt-4 rounded-2xl border border-white/10 bg-white/[.05] p-4 sm:hidden">
-        <div className="font-mono text-[11px] uppercase tracking-[.2em] text-sky-300">{cur.kind === 'logo' ? '' : `${chapterNo(curIdx)} · `}{cur.label}</div>
-        <div className="mt-1 font-semibold text-white">{cur.kind === 'work' ? 'Websites and apps we have built' : String(cur.title || '').replace(/\*/g, '')}</div>
-        {(caption?.text || cur.text) && <p className="mt-1 text-sm text-white/60">{caption?.text || cur.text}</p>}
+      <div key={curIdx} className={`fade-in mt-4 rounded-2xl p-4 text-left sm:hidden ${light ? 'bg-card ring-1 ring-line' : 'border border-white/10 bg-white/[.05]'}`}>
+        <div className={`font-mono text-[11px] uppercase tracking-[.2em] ${light ? 'text-primary' : 'text-sky-300'}`}>{cur.kind === 'logo' ? '' : `${chapterNo(curIdx)} · `}{cur.label}</div>
+        <div className={`mt-1 font-semibold ${light ? 'text-ink' : 'text-white'}`}>{cur.kind === 'work' ? 'Websites and apps we have built' : String(cur.title || '').replace(/\*/g, '')}</div>
+        {(caption?.text || cur.text) && <p className={`mt-1 text-sm ${light ? 'text-muted' : 'text-white/60'}`}>{caption?.text || cur.text}</p>}
       </div>
       <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1 sm:[&>*:first-child]:ml-auto sm:[&>*:last-child]:mr-auto">
         {list.map((c, n) => (
           <button key={c.start} type="button" onClick={() => play(c.start)}
-            className={`flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${n === curIdx && started ? 'bg-white text-[#0a1430]' : 'bg-white/[.07] text-white/70 ring-1 ring-white/10 hover:text-white'}`}>
+            className={`flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${n === curIdx && started ? (light ? 'bg-night text-white' : 'bg-white text-[#0a1430]') : light ? 'bg-card text-muted ring-1 ring-line hover:text-ink' : 'bg-white/[.07] text-white/70 ring-1 ring-white/10 hover:text-white'}`}>
             {c.kind !== 'logo' && <span className="font-mono text-[11px] opacity-60">{chapterNo(n)}</span>}{c.label}
           </button>
         ))}
       </div>
     </div>
   );
+}
+
+/** The film on its own, for the top of the About page. Nothing when the film is switched off. */
+export function AboutFilm({ className = '' }) {
+  const { content } = useContent();
+  const f = content.film || {};
+  if (f.enabled === false || (!(f.chapters || []).length && !f.videoUrl)) return null;
+  return <FilmPlayer className={className} light />;
 }
 
 /** About page section: a dark, cinematic band with the film. */

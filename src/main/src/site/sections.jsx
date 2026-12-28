@@ -6,9 +6,10 @@ import {
   Button, Container, ContactForm, IconBox, Pill, ProjectCard, Reveal, SectionHead, SmartLink, Stars, Title,
   contactChannels, phoneList, PhoneLinks, plain, telLink, useSection,
 } from './ui.jsx';
-import { BrowserFrame, Screen } from './mocks.jsx';
+import { BrowserFrame, ProjectScreen, Screen } from './mocks.jsx';
 import { CaseVisual, TypeBadge, typeIcon } from './casevisual.jsx';
 import { Showreel } from './showreel.jsx';
+import { isOnRequest, planInRegion, planPrice, useRegion } from '../lib/region.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -20,15 +21,16 @@ export function Hero() {
     <section className="hero-wash relative overflow-hidden pt-[72px]">
       <div className="lines-bg pointer-events-none absolute inset-0 opacity-60" />
       <Container className="relative pb-20 pt-16 text-center lg:pt-20">
-        <Reveal className="flex justify-center"><Pill>{h.eyebrow}</Pill></Reveal>
-        <Reveal as="h1" className="mx-auto mt-6 max-w-5xl text-[2.6rem] font-semibold leading-[1.04] tracking-tight text-balance sm:text-6xl lg:text-[76px]">
+        {/* The first screen is shown at once (no fade-in), so visitors see it as soon as the page draws. */}
+        <div className="flex justify-center"><Pill>{h.eyebrow}</Pill></div>
+        <h1 className="mx-auto mt-6 max-w-5xl text-[2.6rem] font-semibold leading-[1.04] tracking-tight text-balance sm:text-6xl lg:text-[76px]">
           {h.titleStart} <span className="text-brand">{h.highlight}</span> {h.titleEnd}
-        </Reveal>
-        <Reveal as="p" className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-muted sm:text-lg">{h.subtitle}</Reveal>
-        <Reveal className="mt-9 flex flex-wrap justify-center gap-3">
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-muted sm:text-lg">{h.subtitle}</p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
           {h.primaryCta?.label && <Button to={h.primaryCta.href} size="lg" icon="arrow">{h.primaryCta.label}</Button>}
           {h.secondaryCta?.label && <Button to={h.secondaryCta.href} variant="white" size="lg">{h.secondaryCta.label}</Button>}
-        </Reveal>
+        </div>
         <Reveal className="no-scrollbar -mx-5 mt-16 overflow-x-auto px-5">
           <div className="mx-auto flex w-max items-end justify-center gap-3 pb-4">
             {(h.tiles || []).map((t) => <HeroTile key={t.id} t={t} />)}
@@ -66,23 +68,40 @@ function HeroTile({ t }) {
 }
 
 /* ================================================================== Clients */
+const CLIENT_TONES = ['#1f6bff', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#14b8a6'];
+function ClientTile({ c, i }) {
+  const tone = CLIENT_TONES[i % CLIENT_TONES.length];
+  return (
+    <div className="flex h-20 w-60 shrink-0 items-center gap-3.5 rounded-2xl bg-card px-5 ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-soft">
+      {c.logo ? <img src={c.logo} alt={c.name} className="max-h-12 max-w-full object-contain" /> : (
+        <>
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl text-lg font-bold text-white" style={{ background: `linear-gradient(135deg, ${tone}, ${tone}bb)` }}>{(c.name || '?').slice(0, 1)}</span>
+          <span className="min-w-0"><span className="block truncate text-lg font-semibold tracking-tight text-ink">{c.name}</span>{c.industry && <span className="block truncate text-xs text-muted">{c.industry}</span>}</span>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function Clients() {
   const { content } = useContent();
   const sec = useSection('clients');
   const list = visible(content.clients);
   if (!list.length) return null;
-  const loop = [...list, ...list, ...list];
+  const half = list.length >= 12 ? Math.ceil(list.length / 2) : list.length;
+  const rows = half < list.length ? [list.slice(0, half), list.slice(half)] : [list];
   return (
-    <section className="bg-paper py-20">
-      <Container><SectionHead center title={sec.title} subtitle={sec.subtitle} className="!mb-10" /></Container>
-      <div className="mask-fade-x overflow-hidden">
-        <div className="flex w-max animate-marquee gap-4 hover:[animation-play-state:paused]">
-          {loop.map((c, i) => (
-            <div key={i} className="grid h-24 w-52 shrink-0 place-items-center rounded-2xl bg-card px-6 shadow-sm ring-1 ring-line">
-              {c.logo ? <img src={c.logo} alt={c.name} className="max-h-14 max-w-full object-contain" /> : <span className="text-xl font-bold tracking-tight text-ink/35">{c.name}</span>}
+    <section className="bg-paper py-24">
+      <Container><SectionHead center eyebrow={sec.eyebrow || 'Clients'} title={sec.title} subtitle={sec.subtitle} className="!mb-12" /></Container>
+      <div className="mask-fade-x space-y-4 overflow-hidden">
+        {rows.map((row, r) => {
+          const loop = [...row, ...row, ...row, ...row];
+          return (
+            <div key={r} className="flex w-max animate-marquee gap-4 hover:[animation-play-state:paused]" style={r ? { animationDirection: 'reverse', animationDuration: '55s' } : undefined}>
+              {loop.map((c, i) => <ClientTile key={i} c={c} i={(i % row.length) + r * half} />)}
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -476,22 +495,22 @@ export function AboutShort() {
   const sec = useSection('about');
   const a = content.about;
   const stats = content.settings.stats || [];
-  const imgs = (a.images || []).map((x) => (typeof x === 'string' ? x : x?.url)).filter(Boolean);
+  const imgs = aboutPictures(content);
   return (
     <section className="relative overflow-hidden bg-card py-24 lg:py-32">
       <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-tint3/60" />
       <Container className="relative grid items-center gap-14 lg:grid-cols-2">
         <Reveal className="grid grid-cols-[1.3fr_1fr] gap-3">
           <div className="space-y-3">
-            <div className="aspect-[4/3] overflow-hidden rounded-[28px] rounded-tl-[80px] bg-night">{imgs[0] ? <img src={imgs[0]} alt="" className="h-full w-full object-cover" /> : <Screen mock="erp" />}</div>
+            <div className="aspect-[4/3] overflow-hidden rounded-[28px] rounded-tl-[80px] bg-night">{imgs[0] ? <img src={imgs[0]} alt="" loading="lazy" className={shotCls(imgs[0])} /> : <Screen mock="erp" />}</div>
             <div className="grid grid-cols-[1fr_1.2fr] gap-3">
-              <div className="aspect-[3/4] overflow-hidden rounded-[28px] rounded-bl-[70px] bg-night">{imgs[1] ? <img src={imgs[1]} alt="" className="h-full w-full object-cover" /> : <Screen mock="workflow" />}</div>
+              <div className="aspect-[3/4] overflow-hidden rounded-[28px] rounded-bl-[70px] bg-night">{imgs[1] ? <img src={imgs[1]} alt="" loading="lazy" className={shotCls(imgs[1])} /> : <Screen mock="workflow" />}</div>
               <div className="flex flex-col justify-end rounded-[28px] rounded-t-[80px] bg-gradient-to-b from-tint3 to-tint p-5"><div className="text-4xl font-semibold">{stats[1]?.value}</div><div className="mt-1 text-sm text-muted">{stats[1]?.label}</div></div>
             </div>
           </div>
           <div className="space-y-3">
             <div className="flex aspect-square flex-col justify-center rounded-[28px] rounded-tr-[70px] bg-gradient-to-br from-tint3 to-tint2 p-5"><div className="text-4xl font-semibold">{stats[0]?.value}</div><div className="mt-1 text-sm text-muted">{stats[0]?.label}</div></div>
-            <div className="aspect-[3/4.4] overflow-hidden rounded-[28px] rounded-br-[80px] bg-night">{imgs[2] ? <img src={imgs[2]} alt="" className="h-full w-full object-cover" /> : <Screen mock="inbox-ai" />}</div>
+            <div className="aspect-[3/4.4] overflow-hidden rounded-[28px] rounded-br-[80px] bg-night">{imgs[2] ? <img src={imgs[2]} alt="" loading="lazy" className={shotCls(imgs[2])} /> : <Screen mock="inbox-ai" />}</div>
           </div>
         </Reveal>
         <div>
@@ -507,12 +526,21 @@ export function AboutShort() {
   );
 }
 
+/** Pictures for the About blocks: uploaded office/team photos first, then real screenshots of our websites. */
+export function aboutPictures(content) {
+  const own = (content.about?.images || []).map((x) => (typeof x === 'string' ? x : x?.url)).filter(Boolean);
+  const shots = visible(content.projects || []).filter((p) => p.featured && /^\/portfolio\/.+\.(jpe?g|png|webp)$/i.test(p.image || '')).map((p) => p.image);
+  return [...own, ...shots].slice(0, 3);
+}
+const shotCls = (src) => (/^\/portfolio\//.test(src) ? 'h-full w-full object-cover object-left-top' : 'h-full w-full object-cover');
+
 /* ================================================================== Founder */
 export function Founder() {
   const { content } = useContent();
   const sec = useSection('founder');
   const f = content.about?.founder;
-  if (!f?.quote) return null;
+  // Not shown until the founder's real name or photo is filled in (no "Founder Name" placeholder in public).
+  if (!f?.quote || (!f.photo && /^(founder name)?$/i.test((f.name || '').trim()))) return null;
   return (
     <section className="tint-wash relative overflow-hidden py-24 lg:py-28">
       <div className="pointer-events-none absolute -bottom-20 -right-16 size-60 rounded-full bg-tint3/70" />
@@ -561,16 +589,29 @@ export function Tech({ items }) {
 }
 
 /* ================================================================== Pricing */
-export function PlanCard({ plan }) {
+export function RegionSwitch({ region, setRegion, className = '' }) {
+  return (
+    <div className={`inline-flex rounded-full bg-card p-1 text-sm ring-1 ring-line ${className}`} role="group" aria-label="Price region">
+      {[['bd', 'Bangladesh (৳)'], ['intl', 'International ($)']].map(([id, label]) => (
+        <button key={id} type="button" onClick={() => setRegion(id)} aria-pressed={region === id} className={`rounded-full px-4 py-1.5 font-semibold transition ${region === id ? 'bg-ink text-paper' : 'text-muted hover:text-ink'}`}>{label}</button>
+      ))}
+    </div>
+  );
+}
+
+export function PlanCard({ plan, region = 'bd' }) {
   const pop = plan.popular;
-  const onRequest = /request|demo/i.test(plan.price);
+  const price = planPrice(plan, region);
+  const onRequest = isOnRequest(price);
+  const ask = `/contact?plan=${encodeURIComponent(`${plan.name} (${price}${region === 'intl' ? ', international' : ''})`)}`;
   return (
     <div className={`relative flex h-full flex-col rounded-[28px] p-7 ${pop ? 'bg-night text-white shadow-[0_40px_80px_-30px_rgba(6,11,38,.6)]' : 'bg-card ring-1 ring-line'}`}>
       {pop && <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]"><div className="absolute -right-20 -top-20 size-64 rounded-full bg-primary/40 blur-3xl" /></div>}
-      <div className="relative flex items-start justify-between gap-2"><h3 className="text-lg font-semibold">{plan.name}</h3>{pop && <span className="rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold">Most popular</span>}</div>
-      <p className={`relative mt-1 text-sm ${pop ? 'text-white/60' : 'text-muted'}`}>{plan.description}</p>
-      <div className="relative mt-6"><span className="text-3xl font-semibold tracking-tight">{plan.price}</span>{plan.period && <span className={`ml-1.5 text-sm ${pop ? 'text-white/60' : 'text-muted'}`}>{plan.period}</span>}</div>
-      <Button to={`/contact?plan=${encodeURIComponent(plan.name)}`} variant={pop ? 'brand' : 'dark'} className="relative mt-6 w-full" icon="arrow">{onRequest ? 'Request a price' : 'Get started'}</Button>
+      <div className="relative flex items-start justify-between gap-2"><h3 className="text-lg font-semibold">{plan.name}</h3>{pop && <span className="shrink-0 rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold">Most popular</span>}</div>
+      {plan.tech && <div className={`relative mt-1 font-mono text-[11px] font-semibold uppercase tracking-wider ${pop ? 'text-accent' : 'text-primary'}`}>{plan.tech}</div>}
+      <p className={`relative mt-2 text-sm ${pop ? 'text-white/60' : 'text-muted'}`}>{plan.description}</p>
+      <div className="relative mt-6"><span className="text-3xl font-semibold tracking-tight">{price}</span>{plan.period && !onRequest && <span className={`ml-1.5 text-sm ${pop ? 'text-white/60' : 'text-muted'}`}>{plan.period}</span>}</div>
+      <Button to={ask} variant={pop ? 'brand' : 'dark'} className="relative mt-6 w-full" icon="arrow">{onRequest ? 'Request a price' : 'Get started'}</Button>
       <ul className={`relative mt-7 space-y-3 border-t pt-6 ${pop ? 'border-white/10' : 'border-line'}`}>
         {(plan.features || []).map((f) => <li key={f} className="flex gap-2.5 text-sm"><Icon name="check" className={`mt-0.5 size-4 shrink-0 ${pop ? 'text-accent' : 'text-primary'}`} strokeWidth={2.6} />{f}</li>)}
       </ul>
@@ -582,16 +623,18 @@ export function PricingTeaser() {
   const { content } = useContent();
   const sec = useSection('pricing');
   const groups = content.pricingGroups || [];
-  const plans = visible(content.plans);
+  const [region, setRegion] = useRegion();
+  const plans = visible(content.plans).filter((p) => planInRegion(p, region));
   if (!groups.length) return null;
   return (
     <section className="bg-card py-24 lg:py-32">
       <Container>
         <SectionHead center eyebrow={sec.eyebrow} title={sec.title} subtitle={sec.subtitle} />
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="-mt-6 mb-8 flex justify-center"><RegionSwitch region={region} setRegion={setRegion} /></div>
+        <div className={`grid gap-4 md:grid-cols-2 ${groups.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
           {groups.map((g) => {
             const gp = plans.filter((p) => p.group === g.id);
-            const first = gp.find((p) => !/request|demo/i.test(p.price));
+            const first = gp.find((p) => !isOnRequest(planPrice(p, region)));
             const pop = gp.find((p) => p.popular) || gp[0];
             return (
               <Reveal key={g.id}>
@@ -599,7 +642,7 @@ export function PricingTeaser() {
                   <div className="flex items-start justify-between"><IconBox name={g.icon || 'tag'} className="size-10" /><Icon name="arrowUpRight" className="size-4 text-muted" /></div>
                   <h3 className="mt-6 font-semibold">{g.title}</h3>
                   <div className="mt-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">{first ? 'Starting from' : 'Pricing'}</div>
-                  <div className="text-3xl font-semibold tracking-tight">{first ? first.price : 'On request'}{first?.period && <span className="ml-1 text-sm font-normal text-muted">{first.period}</span>}</div>
+                  <div className="text-3xl font-semibold tracking-tight">{first ? planPrice(first, region).replace(/^From\s+/i, '') : 'On request'}{first?.period && <span className="ml-1 text-sm font-normal text-muted">{first.period}</span>}</div>
                   <ul className="mt-5 space-y-1.5 border-t border-line pt-5 text-sm text-muted">{(pop?.features || []).slice(0, 3).map((f) => <li key={f}>{f}</li>)}</ul>
                   <span className="mt-auto flex items-center gap-1 pt-6 text-sm font-semibold text-primary">See packages <Icon name="arrow" className="size-4 transition group-hover:translate-x-1" /></span>
                 </Link>
@@ -713,7 +756,8 @@ export function Contact({ source }) {
 }
 
 /* Live demo websites: full sites we built for different industries, each opens in a new tab. */
-export const isLiveDemo = (p) => (p.url || '').startsWith('/demos/') || p.urlLabel === 'Live demo';
+// "Live websites" section: set per project in the dashboard (showcase yes/no); empty = demo links (/demos/…) show automatically.
+export const isLiveDemo = (p) => (p.showcase === 'yes' ? true : p.showcase === 'no' ? false : (p.url || '').startsWith('/demos/') || p.urlLabel === 'Live demo');
 export function LiveDemos({ title, subtitle, eyebrow, className = 'bg-paper' }) {
   const { content } = useContent();
   const sec = useSection('demos');
@@ -728,7 +772,7 @@ export function LiveDemos({ title, subtitle, eyebrow, className = 'bg-paper' }) 
             <Reveal key={p.id} delay={(i % 3) * 80}>
               <a href={p.url} target="_blank" rel="noreferrer" className="group block">
                 <BrowserFrame url={p.domain || p.id} className="transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
-                  <div className="aspect-[16/10]"><Screen image={p.image} mock={p.mock} alt={p.title} /></div>
+                  <div className="aspect-[16/10]"><ProjectScreen project={p} /></div>
                 </BrowserFrame>
                 <div className="mt-4 flex items-start justify-between gap-3">
                   <div className="min-w-0">

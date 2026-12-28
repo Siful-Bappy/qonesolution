@@ -66,6 +66,11 @@
     capsule: function (o) { return frame('<g transform="rotate(-35 200 210)"><rect x="110" y="170" width="180" height="80" rx="40" fill="' + (o.c1 || '#ef4444') + '"/><rect x="200" y="170" width="90" height="80" rx="0" fill="#fff"/><rect x="200" y="170" width="90" height="80" rx="40" fill="#fff"/><rect x="200" y="170" width="40" height="80" fill="#fff"/><rect x="126" y="184" width="60" height="14" rx="7" fill="#fff" opacity=".4"/></g>', o); },
     box: function (o) { return frame('<path d="M110 150l90-40 90 40v150l-90 40-90-40z" fill="P#"/><path d="M110 150l90 40 90-40M200 190v150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>' + (o.label ? '<text x="155" y="260" text-anchor="middle" font-family="system-ui" font-size="15" font-weight="800" fill="#fff" transform="skewY(24) translate(0,-70)">' + esc(o.label) + '</text>' : ''), o); },
     sneaker: function (o) { return frame('<path d="M70 290q0-70 40-90l46 30 60-14 40 40 70 16q24 6 24 30v20H70z" fill="P#"/><path d="M70 300h280v20H70z" fill="#fff"/><path d="M160 240l20 26M190 232l18 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/>', o); },
+    solar: function (o) { var cells = ''; for (var r = 0; r < 6; r++) for (var c = 0; c < 4; c++) cells += '<rect x="' + (112 + c * 45) + '" y="' + (92 + r * 34) + '" width="41" height="30" rx="2" fill="P#"/>'; return frame('<g transform="translate(200 200) rotate(-8) translate(-200 -200)"><rect x="104" y="84" width="192" height="222" rx="6" fill="#cfd5de"/>' + cells + '<path d="M118 96h60l-30 200h-40z" fill="#fff" opacity=".10"/></g><path d="M196 300v48M170 348h60" stroke="#8b95a5" stroke-width="8" stroke-linecap="round"/>', o); },
+    inverter: function (o) { return frame('<rect x="122" y="80" width="156" height="250" rx="16" fill="P#"/><rect x="138" y="100" width="124" height="70" rx="8" fill="#0b1220"/><text x="200" y="135" text-anchor="middle" font-family="ui-monospace,monospace" font-size="22" font-weight="700" fill="#5eead4">' + esc(o.label || '5.2kW') + '</text><text x="200" y="156" text-anchor="middle" font-family="system-ui" font-size="10" fill="#94a3b8">' + esc(o.sub || 'PV · BAT · GRID') + '</text><circle cx="160" cy="200" r="7" fill="#22c55e"/><circle cx="185" cy="200" r="7" fill="#f59e0b"/><circle cx="210" cy="200" r="7" fill="#ffffff" opacity=".5"/><path d="M140 250h120M140 268h120M140 286h120" stroke="#000" stroke-opacity=".18" stroke-width="6" stroke-linecap="round"/><rect x="132" y="88" width="16" height="230" rx="8" fill="G#"/>', o); },
+    battery: function (o) { return frame('<rect x="112" y="118" width="176" height="226" rx="18" fill="P#"/><rect x="140" y="98" width="34" height="24" rx="4" fill="#475569"/><rect x="226" y="98" width="34" height="24" rx="4" fill="#475569"/><rect x="134" y="160" width="132" height="60" rx="8" fill="#fff" opacity=".92"/><text x="200" y="188" text-anchor="middle" font-family="system-ui" font-size="17" font-weight="800" fill="#0f172a">' + esc(o.label || 'LiFePO4') + '</text><text x="200" y="207" text-anchor="middle" font-family="system-ui" font-size="10" fill="#475569">' + esc(o.sub || '') + '</text><rect x="134" y="246" width="132" height="12" rx="6" fill="#000" opacity=".18"/><rect x="134" y="246" width="96" height="12" rx="6" fill="#22c55e"/><rect x="122" y="128" width="18" height="206" rx="9" fill="G#"/>', o); },
+    bulb: function (o) { return frame('<circle cx="200" cy="170" r="78" fill="P#"/><rect x="170" y="238" width="60" height="56" rx="8" fill="#cbd5e1"/><path d="M170 256h60M170 274h60" stroke="#94a3b8" stroke-width="5"/><rect x="182" y="294" width="36" height="20" rx="6" fill="#64748b"/><circle cx="176" cy="146" r="22" fill="#fff" opacity=".45"/>', o); },
+    book: function (o) { return frame('<rect x="128" y="62" width="150" height="232" rx="4" fill="#000" opacity=".16" transform="translate(10 8)"/><rect x="128" y="62" width="150" height="232" rx="4" fill="P#"/><rect x="128" y="62" width="12" height="232" fill="#000" opacity=".18"/><rect x="152" y="96" width="104" height="2" fill="#fff" opacity=".55"/><text x="204" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#fff"' + ((o.label || '').length > 12 ? ' textLength="112" lengthAdjust="spacingAndGlyphs"' : '') + '>' + esc(o.label || '') + '</text><text x="204" y="262" text-anchor="middle" font-family="system-ui" font-size="10" fill="#fff" opacity=".75">' + esc(o.sub || '') + '</text><rect x="152" y="240" width="104" height="1.5" fill="#fff" opacity=".4"/>', o); },
     leaf: function (o) { return frame('<path d="M110 320c0-130 80-210 190-210 0 130-70 210-190 210z" fill="P#"/><path d="M110 320L250 170" stroke="#fff" stroke-opacity=".5" stroke-width="5"/>', o); },
   };
 
@@ -98,7 +103,10 @@
     }).join('');
     $('.q1-total').textContent = money(sum());
   }
-  function art(p) { var f = ART[p.art] || ART.box; return f(Object.assign({ alt: p.name }, p.look || {})); }
+  // A real product photo when the product has one (p.photo or look.photo), otherwise the drawing.
+  function photo(o) { return '<img class="q1-ph" loading="lazy" decoding="async" src="' + esc(o.photo) + '" alt="' + esc(o.alt || '') + '"' + (o.pos ? ' style="object-position:' + esc(o.pos) + '"' : '') + '>'; }
+  function drawAny(kind, o) { return o.photo ? photo(o) : (ART[kind] || ART.box)(o); }
+  function art(p) { return drawAny(p.art, Object.assign({ alt: p.name, photo: p.photo, pos: p.pos }, p.look || {})); }
 
   /* ---------------- UI pieces ---------------- */
   function build() {
@@ -109,8 +117,9 @@
     bar.querySelector('button').onclick = function () { bar.remove(); sessionStorage.setItem('q1-demobar', 'off'); };
 
     var credit = $('[data-q1-credit]');
-    var html = '<span>Designed &amp; developed by</span><a href="' + AGENCY_URL + '" target="_blank" rel="noopener"><img src="' + LOGO + '" alt="">' + AGENCY_NAME + '</a>';
+    var html = '<span class="q1-credit-label">Developed by</span><a href="' + AGENCY_URL + '" target="_blank" rel="noopener" title="Websites, apps and AI by ' + AGENCY_NAME + '"><img src="' + LOGO + '" alt=""><span><b>Q1</b> Solution</span></a>';
     if (credit) { credit.classList.add('q1-credit'); credit.innerHTML = html; }
+    try { fetch('credits.html', { cache: 'no-store' }).then(function (r) { if (!r.ok) return; var a = document.createElement('a'); a.href = 'credits.html'; a.className = 'q1-photocredit'; a.textContent = 'Photo credits'; (credit || document.body).appendChild(a); }).catch(function () {}); } catch (e) {}
 
     var wrap = document.createElement('div');
     wrap.innerHTML =
@@ -131,6 +140,7 @@
       else if (t.hasAttribute('data-q1-dec')) { var b = cart.filter(function (x) { return x.id === t.getAttribute('data-q1-dec'); })[0]; setQty(b.id, b.q - 1); }
       else if (t.hasAttribute('data-q1-checkout')) { close(); notice(); }
       else if (t.hasAttribute('data-quick')) { e.preventDefault(); quick(t.getAttribute('data-quick')); }
+      else if (t.hasAttribute('data-demo-form') && t.tagName !== 'FORM') { e.preventDefault(); notice(t.getAttribute('data-demo-form') || 'form'); }
     });
     document.addEventListener('submit', function (e) {
       if (!e.target.hasAttribute('data-demo-form')) return;
@@ -170,6 +180,9 @@
       $$('[data-art]').forEach(function (el) { var p = find(el.getAttribute('data-art')); if (p) el.innerHTML = art(p); });
       build(); load(); render(); reveal();
     },
-    art: art, draw: function (kind, look) { return (ART[kind] || ART.box)(look || {}); }, money: money, add: add, toast: toast, modal: modal, notice: notice, esc: esc, products: function () { return cfg.products; },
+    // Update settings after init (e.g. currency, live prices) and redraw the cart.
+    set: function (o) { Object.assign(cfg, o || {}); render(); },
+    cart: function () { return cart.slice(); },
+    art: art, draw: function (kind, look) { return drawAny(kind, look || {}); }, money: money, add: add, toast: toast, modal: modal, notice: notice, esc: esc, products: function () { return cfg.products; },
   };
 })();

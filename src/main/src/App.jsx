@@ -6,8 +6,11 @@ import {
   AboutPage, CareersPage, ContactPage, Home, LegalPage, NotFound, PortfolioPage, PricingPage, ProductDetail,
   ProductsPage, ProjectDetail, ServiceDetail, ServicesPage, TeamPage, CaseStudiesPage,
 } from './site/pages.jsx';
-import { CaseStudyPage } from './site/casestudy.jsx';
-import { HirePage } from './site/hire.jsx';
+
+// Pages most visitors never open are loaded only when someone opens them.
+const CaseStudyPage = lazy(() => import('./site/casestudy.jsx').then((m) => ({ default: m.CaseStudyPage })));
+const HirePage = lazy(() => import('./site/hire.jsx').then((m) => ({ default: m.HirePage })));
+const OfferPage = lazy(() => import('./site/offer.jsx').then((m) => ({ default: m.OfferPage })));
 
 // The dashboard is loaded only when someone opens /admin, so visitors never download it.
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
@@ -27,6 +30,7 @@ function Site() {
       <Route path="/admin/*" element={<Suspense fallback={<Loader />}><AdminApp /></Suspense>} />
       {DevGallery && <Route path="/dev/mocks" element={<Suspense fallback={<Loader />}><DevGallery /></Suspense>} />}
       {DevFilm && <Route path="/dev/film" element={<Suspense fallback={<Loader />}><DevFilm /></Suspense>} />}
+      <Route path="/offer/:token" element={<Suspense fallback={<Loader />}><OfferPage /></Suspense>} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="services" element={<ServicesPage />} />
@@ -36,13 +40,13 @@ function Site() {
         <Route path="portfolio" element={<PortfolioPage />} />
         <Route path="portfolio/:id" element={<ProjectDetail />} />
         <Route path="case-studies" element={<CaseStudiesPage />} />
-        <Route path="case-study/:id" element={<CaseStudyPage />} />
+        <Route path="case-study/:id" element={<Suspense fallback={<Loader />}><CaseStudyPage /></Suspense>} />
         <Route path="pricing" element={<PricingPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="team" element={<TeamPage />} />
         <Route path="careers" element={<CareersPage />} />
         <Route path="contact" element={<ContactPage />} />
-        <Route path="hire-us" element={<HirePage />} />
+        <Route path="hire-us" element={<Suspense fallback={<Loader />}><HirePage /></Suspense>} />
         <Route path="legal/:id" element={<LegalPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>

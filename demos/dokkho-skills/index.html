@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>দক্ষ · চাকরি আর ফ্রিল্যান্সিংয়ের জন্য স্কিল শিখুন</title>
+<meta name="description" content="Dokkho online skills courses. Demo website developed by Q1 Solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%235b3df5'/><path d='M10 8h6a8 8 0 0 1 0 16h-6z' fill='none' stroke='white' stroke-width='3.2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/q1-kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#"><span class="mark">d</span>দক্ষ</a>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" placeholder="কী শিখতে চান? যেমন: ওয়েব ডেভেলপমেন্ট"></label>
+    <nav class="nav"><a href="#courses">কোর্সসমূহ</a><a href="#plus">দক্ষ প্লাস</a><a href="#call">কাউন্সেলিং</a></nav>
+    <div class="top-right">
+      <button class="icon-btn" data-open-cart aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11l2-8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg><b data-cart-count>0</b></button>
+      <button class="btn sm" data-demo-form>লগইন / সাইন আপ</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div data-reveal>
+      <span class="pill">🎯 চাকরি · ফ্রিল্যান্সিং · ক্যারিয়ার সুইচ</span>
+      <h1>নিজের গতিতে শিখুন,<br><span>আত্মবিশ্বাস</span> নিয়ে কাজ শুরু করুন।</h1>
+      <p>ইন্ডাস্ট্রির এক্সপার্টদের হাতে বানানো প্রজেক্টভিত্তিক কোর্স, সাথে মেন্টর সাপোর্ট, সিভি রিভিউ আর চাকরির খবর।</p>
+      <div class="cta"><a class="btn" href="#courses">কোর্সগুলো দেখুন</a><a class="btn line" href="#call">ফ্রি ক্যারিয়ার কাউন্সেলিং</a></div>
+      <div class="proof"><div class="faces"><i style="background:#5b3df5">রা</i><i style="background:#ff7a45">স</i><i style="background:#0ea5a4">তা</i><i style="background:#1f2937">+</i></div><span><b>২,৬৯,০০০+</b> শিক্ষার্থী এখন দক্ষ-তে শিখছে</span></div>
+    </div>
+    <div class="collage" data-reveal>
+      <div class="cl-course">
+        <div class="cl-thumb" id="heroThumb"></div>
+        <div class="cl-body"><small>CAREER TRACK · ৬ মাস</small><b>ফুল-স্ট্যাক ওয়েব ডেভেলপমেন্ট</b>
+          <div class="prog"><span style="width:64%"></span></div><div class="cl-meta"><span>মডিউল ৭/১১</span><span>৬৪%</span></div></div>
+      </div>
+      <div class="cl-cert"><span class="seal">✓</span><div><small>Verified certificate</small><b>UI/UX Design Fundamentals</b><em>Grade A · 92%</em></div></div>
+      <div class="cl-mentor"><span class="av">ফা</span><div><b>মেন্টর ফাহিম</b><p>তোমার প্রজেক্টের API অংশটা দারুণ হয়েছে! এখন authentication যোগ করো 👍</p></div></div>
+      <div class="cl-job"><small>নতুন চাকরি শেয়ার</small><b>Junior React Developer</b><span>ঢাকা · ৳৪৫–৬০k</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cats" id="courses">
+  <div class="wrap">
+    <div class="head" data-reveal><h2>কী শিখতে চান?</h2><p>বিষয় বেছে নিন, নিচের কোর্সগুলো সেই অনুযায়ী দেখাবে।</p></div>
+    <div class="cat-grid" id="cats"></div>
+  </div>
+</section>
+
+<section class="rowsec" id="tracks">
+  <div class="wrap">
+    <div class="rhead"><div><span class="kicker">CAREER TRACK</span><h2>শূন্য থেকে চাকরি পর্যন্ত</h2></div><div class="arrows" data-row="trackRow"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div></div>
+    <div class="row" id="trackRow"></div>
+  </div>
+</section>
+<section class="rowsec alt">
+  <div class="wrap">
+    <div class="rhead"><div><span class="kicker">FOUNDATION</span><h2>একটি স্কিল, ভালো করে</h2></div><div class="arrows" data-row="foundRow"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div></div>
+    <div class="row" id="foundRow"></div>
+  </div>
+</section>
+<section class="rowsec">
+  <div class="wrap">
+    <div class="rhead"><div><span class="kicker">FREE</span><h2>ফ্রি কোর্স দিয়ে শুরু করুন</h2></div></div>
+    <div class="row" id="freeRow"></div>
+    <p class="empty" id="empty" hidden>এই বিষয়ে এখনো কোর্স নেই। অন্য বিষয় দেখুন।</p>
+  </div>
+</section>
+
+<section class="impact">
+  <div class="wrap impact-in" data-reveal>
+    <div><span class="kicker light">প্রজেক্টভিত্তিক শেখা</span><h2>ভিডিও দেখে শেষ নয়, আসল কাজ করে শিখুন</h2><p>প্রতিটি কোর্সে রিয়েল-লাইফ প্রজেক্ট, যা দিয়ে আপনার পোর্টফোলিও তৈরি হবে।</p></div>
+    <div class="nums">
+      <div><b>৩,৬৯,০৮৬</b><span>মোট এনরোলমেন্ট</span></div>
+      <div><b>২,৬৯,৯৩৬</b><span>শিক্ষার্থী</span></div>
+      <div><b>১১,৩৩২</b><span>ভিডিও লেসন</span></div>
+      <div><b>৫৫</b><span>কোর্স ও ট্র্যাক</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stories">
+  <div class="wrap">
+    <div class="head" data-reveal><h2>শিক্ষার্থীদের কথা</h2><p>দক্ষ থেকে শিখে যারা চাকরি পেয়েছেন বা ফ্রিল্যান্সিং শুরু করেছেন।</p></div>
+    <div class="story-grid" id="stories" data-reveal></div>
+  </div>
+</section>
+
+<section class="call" id="call">
+  <div class="wrap call-in" data-reveal>
+    <div class="call-copy">
+      <span class="kicker">ফ্রি ক্যারিয়ার কাউন্সেলিং</span>
+      <h2>কোন কোর্স আপনার জন্য ঠিক, ১৫ মিনিটে জেনে নিন</h2>
+      <ul><li>আপনার বর্তমান স্কিল আর লক্ষ্য বুঝে পরামর্শ</li><li>কোন ট্র্যাকে কত সময় লাগবে, পরিষ্কার পরিকল্পনা</li><li>কোনো চাপ নেই, পুরোপুরি ফ্রি</li></ul>
+    </div>
+    <form class="book" data-demo-form="form">
+      <label>কোন বিষয়ে আগ্রহী?<select id="bookCourse"></select></label>
+      <label>তারিখ<div class="days" id="days"></div></label>
+      <label>সময়<div class="slots" id="slots"></div></label>
+      <label>মোবাইল নম্বর<input required placeholder="01XXXXXXXXX" inputmode="tel"></label>
+      <button class="btn wide">কল বুক করুন</button>
+    </form>
+  </div>
+</section>
+
+<section class="logos">
+  <div class="wrap"><p class="lhead">আমাদের শিক্ষার্থীরা কাজ করছেন যেসব প্রতিষ্ঠানে</p></div>
+  <div class="marquee"><div class="mtrack" id="logos"></div></div>
+</section>
+
+<section class="benefits" id="plus">
+  <div class="wrap">
+    <div class="head center" data-reveal><h2>দক্ষ-তে কেন শিখবেন?</h2></div>
+    <div class="ben-grid" id="benefits" data-reveal></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap final-in" data-reveal>
+    <h2>আজই শুরু করুন। প্রথম লেসন ফ্রি।</h2>
+    <div class="cta"><a class="btn white" href="#courses">সব কোর্স দেখুন</a><a class="btn ghost-w" href="#call">কল বুক করুন</a></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap cols">
+    <div><a class="logo light" href="#"><span class="mark">d</span>দক্ষ</a><p>দক্ষ বাংলাদেশের তরুণদের জন্য অনলাইন স্কিল প্ল্যাটফর্ম। শিখুন, প্রজেক্ট বানান, কাজ শুরু করুন।</p></div>
+    <div><b>কোর্স</b><a href="#tracks">ক্যারিয়ার ট্র্যাক</a><a href="#courses">ফাউন্ডেশন কোর্স</a><a href="#courses">ফ্রি কোর্স</a></div>
+    <div><b>সহায়তা</b><a href="tel:09600000000">09600-000000 (সকাল ৯টা–রাত ১০টা)</a><a href="#">support@dokkho.example</a><a href="#">প্লেসমেন্ট সাপোর্ট</a></div>
+    <div><b>নীতিমালা</b><a href="#">শর্তাবলি</a><a href="#">রিফান্ড নীতি</a><a href="#">গোপনীয়তা</a><span>ট্রেড লাইসেন্স: 000000 · E-TIN: 000000000000</span></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Dokkho (demo brand). All rights reserved.</span><span class="soc"><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">LinkedIn</a></span></div>
+  <div data-q1-credit></div>
+</footer>
+<script src="kit/q1-kit.js"></script><script src="app.js"></script>
+</body>
+</html>

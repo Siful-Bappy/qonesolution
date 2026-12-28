@@ -1,6 +1,6 @@
 # Q1 Solution demo websites
 
-Seven complete demo websites, one per industry. Each one shows prospects in that field what Q1 Solution can build for them. Every site carries a "Designed & developed by Q1 Solution" credit and a demo bar at the top. Checkout and forms show a "this is a demo" message and never send anything.
+Nineteen complete demo websites for different industries. Each one shows prospects in that field what Q1 Solution can build for them. Every site carries a "Designed & developed by Q1 Solution" credit and a demo bar at the top. Checkout and forms show a "this is a demo" message and never send anything.
 
 | Folder | Industry | What to try |
 |---|---|---|
@@ -11,10 +11,26 @@ Seven complete demo websites, one per industry. Each one shows prospects in that
 | `bazaro-marketplace/` | Multi-vendor marketplace | Flash sale, vouchers, category filter, seller signup |
 | `globalpath-study/` | Study abroad | Course finder, destinations, eligibility checker, counselling booking |
 | `sattva-yoga/` | Yoga & wellness | Weekly class schedule with booking, memberships, retreat, online classes |
+| `medhabi-learning/` | Online learning (Bangla/English) | Language switch, program tabs, SSC/HSC lesson browser, testimonials slider |
+| `dokkho-skills/` | Skills & career courses | Category filter, course rows, call booking with time slots, enrol cart |
+| `pathokbari-books/` | Online bookstore (Bangla) | Hero slider, pre-orders, bestsellers, book page with “read a little” preview |
+| `shajghor-fashion/` | Fashion & lifestyle marketplace | Flash sale countdown, wishlist, best sellers by tab, verified shops, follow |
+| `suryo-solar/` | Solar & electronics | Story viewer, solar kits, load calculator that sizes a system, category blocks |
+| `bhortihub-admission/` | University admission portal | Search, stream explorer, compare up to 3 universities, test status table, timed mock test |
+| `shustho-pharmacy/` | Online pharmacy (BD) | Search by generic name, strip/box packs, prescription upload, cheaper generic finder |
+| `hanbit-kbeauty-b2b/` | K-beauty B2B wholesale | MOQ & tier pricing, quote cart, currency switch, landed-cost shipping estimator, RFQ |
+| `nordhem-furniture/` | Furniture (Stockholm) | EUR/SEK/GBP switch, room filters, shop-the-room hotspots, design-studio booking |
+| `ember-oak/` | Restaurant (London) | Menu tabs, table booking with time slots, private dining enquiry, gift cards |
+| `maple-stone-realty/` | Real estate (Toronto) | Buy/rent search, listing gallery & viewing request, saved homes, mortgage calculator |
+| `costa-azul-resort/` | Resort hotel (Algarve) | Date & guest booking bar, seasonal prices, promo codes, room + extras cart, gallery |
 
 All sites are plain HTML, CSS and JavaScript. They need no build step and no server code, so they run on any Hostinger plan.
 
 ## Shared kit
+
+## Photos
+
+Sites with real photos keep them in their own `img/` folder. Most come from Burst by Shopify (free to use); some come from Wikimedia Commons under CC BY or CC BY-SA, which needs attribution. Each of these sites has a `credits.html` page listing every photo and its source, and the kit adds a "Photo credits" link to the footer automatically when that file exists. Keep `credits.html` up to date when you change photos.
 
 `_kit/` holds the parts every site shares: the demo bar, the credit, the cart drawer, pop-ups and the product drawings.
 

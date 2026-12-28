@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ShopDesk AI · Inbox</title><link rel="stylesheet" href="app.css">
+<style>
+.app{grid-template-columns:76px 330px 1fr 320px}
+.rail{background:#0b1020;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 0}
+.rail .brand i{width:38px;height:38px;border-radius:12px;font-size:16px}
+.rail span{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#94a3b8}
+.rail span.on{background:rgba(255,255,255,.1);color:#fff}
+.list{background:#fff;border-right:1px solid #e6eaf2;display:flex;flex-direction:column;min-height:0}
+.list header{padding:18px 18px 10px}.list h2{font-size:18px}
+.tabs{display:flex;gap:6px;margin-top:12px}.tabs span{font-size:12px;font-weight:600;border-radius:99px;padding:5px 10px;background:#f1f5f9;color:#475569}.tabs span.on{background:#0f172a;color:#fff}
+.conv{display:flex;gap:11px;padding:12px 18px;border-top:1px solid #f1f4f9}
+.conv.on{background:#f5f8ff;box-shadow:inset 3px 0 0 #2563eb}
+.conv b{font-size:13.5px}.conv p{font-size:12.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.ch{width:16px;height:16px;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:800;position:absolute;right:-3px;bottom:-3px;border:2px solid #fff}
+.wa{background:#22c55e}.fb{background:#2563eb}.web{background:#0f172a}.ig{background:#db2777}
+.chat{display:flex;flex-direction:column;min-height:0;background:#f5f7fb}
+.chat .top{gap:12px}
+.msgs{flex:1;padding:22px 28px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.m{max-width:62%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.5}
+.m.in{background:#fff;border:1px solid #e6eaf2;border-bottom-left-radius:5px}
+.m.out{align-self:flex-end;background:#2563eb;color:#fff;border-bottom-right-radius:5px}
+.m .meta{display:block;font-size:11px;opacity:.65;margin-top:5px}
+.ai{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.18);border-radius:99px;padding:1px 7px;margin-bottom:5px}
+.prod{align-self:flex-end;display:flex;gap:10px}
+.pc{width:190px;background:#fff;border:1px solid #e6eaf2;border-radius:14px;overflow:hidden}
+.pc img{width:100%;height:150px;object-fit:cover;display:block}
+.pc div{padding:9px 11px}.pc b{font-size:13px;display:block}.pc span{font-size:12.5px;color:#2563eb;font-weight:700}
+.pc em{font-style:normal;font-size:11.5px;color:#059669;display:block}
+.order{align-self:flex-end;background:#fff;border:1px solid #bbf7d0;border-radius:14px;padding:12px 14px;width:330px}
+.compose{margin:0 28px 22px;background:#fff;border:1px solid #e6eaf2;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;color:#94a3b8}
+.sugg{display:flex;gap:8px;margin:0 28px 10px}.sugg span{font-size:12.5px;background:#eef4ff;color:#1d4ed8;border-radius:99px;padding:6px 12px;font-weight:500}
+.side2{background:#fff;border-left:1px solid #e6eaf2;padding:20px;display:flex;flex-direction:column;gap:16px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13px}.kv span{color:#64748b}
+</style></head>
+<body>
+<div class="app">
+  <nav class="rail"><div class="brand" style="padding:0 0 8px"><i>S</i></div><span class="on" data-ic="chat"></span><span data-ic="users"></span><span data-ic="cart"></span><span data-ic="bolt"></span><span data-ic="chart"></span><span style="margin-top:auto" data-ic="cog"></span></nav>
+  <section class="list">
+    <header><div class="row"><h2>Inbox</h2><span class="pill g" style="margin-left:auto">AI on · 24/7</span></div>
+      <div class="tabs"><span class="on">All 128</span><span>AI handling 117</span><span>Needs you 3</span><span>Done</span></div></header>
+    <div id="convs"></div>
+  </section>
+  <section class="chat">
+    <div class="top"><div style="position:relative"><div class="av" style="background:#0ea5e9">NJ</div><span class="ch wa">W</span></div>
+      <div><b style="font-size:15px">Nusrat Jahan</b><div class="tiny muted">WhatsApp · +880 17•• ••• 214 · Dhaka</div></div>
+      <span class="pill v" style="margin-left:12px">AI agent replying</span>
+      <span class="chip" style="margin-left:auto" data-ic="users">Hand over to team</span></div>
+    <div class="msgs">
+      <div class="m in">আসসালামু আলাইকুম, এই জ্যাকেটটা কি L সাইজে আছে? কালার কি কি পাওয়া যাবে?<span class="meta">2:14 pm</span></div>
+      <div class="m out"><span class="ai">✦ AI</span><br>ওয়ালাইকুম আসসালাম! জি, Quilted Bomber Jacket এখন L সাইজে স্টকে আছে। ৩টি কালার পাবেন: Black, Olive আর Navy। দাম ৳3,450, ঢাকার ভিতরে ডেলিভারি ফ্রি 🙂<span class="meta">2:14 pm · answered in 3s</span></div>
+      <div class="prod">
+        <div class="pc"><img src="img/jacket-1.jpg" alt=""><div><b>Quilted Bomber · Black</b><span>৳3,450</span><em>● 14 in stock</em></div></div>
+        <div class="pc"><img src="img/jacket-2.jpg" alt=""><div><b>Quilted Bomber · Olive</b><span>৳3,450</span><em>● 6 in stock</em></div></div>
+      </div>
+      <div class="m in">Black টা L সাইজে দিন। ক্যাশ অন ডেলিভারি হবে? Mirpur 10 এ পাঠাবেন<span class="meta">2:16 pm</span></div>
+      <div class="m out"><span class="ai">✦ AI</span><br>অবশ্যই! অর্ডার কনফার্ম করেছি। আগামীকাল সন্ধ্যার মধ্যে Mirpur 10 এ পৌঁছে যাবে। পেমেন্ট ক্যাশ অন ডেলিভারি।<span class="meta">2:16 pm · answered in 2s</span></div>
+      <div class="order"><div class="row"><span class="pill g">✓ Order created</span><b style="margin-left:auto">#SD-4821</b></div>
+        <div class="row" style="margin-top:10px"><img class="thumb" src="img/jacket-1.jpg" alt=""><div style="flex:1"><b style="font-size:13px">Quilted Bomber · Black · L</b><div class="tiny muted">Cash on delivery · Mirpur 10, Dhaka</div></div><b>৳3,450</b></div>
+        <div class="tiny muted" style="margin-top:8px">Saved to Q ERP · Courier booked · Invoice sent on WhatsApp</div></div>
+    </div>
+    <div class="sugg"><span>Send size chart</span><span>Offer 5% on 2nd item</span><span>Share delivery tracking</span></div>
+    <div class="compose" data-ic="chat">Reply as team, or let AI continue… <span class="btn" style="margin-left:auto" data-ic="send">Send</span></div>
+  </section>
+  <aside class="side2">
+    <div class="card" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;border:0">
+      <div class="tiny" style="opacity:.8">Today, handled by AI</div><b style="font-size:30px;letter-spacing:-.02em">94%</b>
+      <div class="tiny" style="opacity:.85">117 of 124 chats · avg. reply 4s · 38 orders</div></div>
+    <div><h3 style="font-size:14px;margin-bottom:10px">Customer</h3>
+      <div class="kv"><span>Name</span><b>Nusrat Jahan</b><span>Orders</span><b>4 · ৳11,820</b><span>Last order</span><b>12 Nov</b><span>Language</span><b>Bangla</b><span>Tags</span><b><span class="pill b">Loyal</span> <span class="pill s">Dhaka</span></b></div></div>
+    <div><h3 style="font-size:14px;margin-bottom:10px">What the AI used</h3>
+      <div class="kv"><span>Stock</span><b>Q ERP · live</b><span>Prices</span><b>Catalogue v12</b><span>Policy</span><b>Delivery &amp; returns</b><span>Confidence</span><b style="color:#059669">High · 0.96</b></div></div>
+    <div style="margin-top:auto" class="card"><div class="row"><span class="av" style="background:#f59e0b">!</span><div><b style="font-size:13px">3 chats need you</b><div class="tiny muted">Refund request, bulk order, complaint</div></div></div></div>
+  </aside>
+</div>
+<script src="app.js"></script>
+<script>
+var c=[['NJ','Nusrat Jahan','wa','AI: অর্ডার কনফার্ম করেছি…','2:16','#0ea5e9',1],['MH','Mahmud Hasan','fb','Delivery charge Chattogram e koto?','2:11','#8b5cf6'],['SA','Sarah Ahmed','web','Do you ship to Sylhet by Friday?','2:05','#f43f5e'],['RK','Rakib Khan','wa','AI: Size M is back in stock 👍','1:58','#10b981'],['TI','Tasnim Islam','ig','Price koto? DM please','1:52','#f59e0b'],['JM','Jahid Mia','wa','Needs you · wants 40 pcs for office','1:47','#64748b'],['FR','Farzana Rahman','fb','AI: Return pickup booked for tomorrow','1:31','#0ea5e9'],['AK','Ayesha Khan','web','Is the olive colour true to photo?','1:20','#a855f7'],['SH','Shafiq Hossain','wa','AI: Your order #SD-4809 is on the way','1:02','#14b8a6']];
+document.getElementById('convs').innerHTML=c.map(function(r){return '<div class="conv'+(r[6]?' on':'')+'"><div style="position:relative"><div class="av" style="background:'+r[5]+'">'+r[0]+'</div><span class="ch '+r[2]+'">'+({wa:'W',fb:'M',web:'@',ig:'I'})[r[2]]+'</span></div><div style="min-width:0;flex:1"><div class="row"><b>'+r[1]+'</b><span class="tiny muted" style="margin-left:auto">'+r[4]+' pm</span></div><p>'+r[3]+'</p></div></div>'}).join('');
+</script>
+</body></html>

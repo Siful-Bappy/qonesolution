@@ -107,6 +107,11 @@ body { @apply bg-card text-ink font-sans antialiased; }
 .mask-fade-x { mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
 
 /* Gentle fade-in when a block comes into view (no jumping) */
+/* About → "Where we work" map */
+.reach-arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: reach-draw 1.6s ease-out forwards; }
+.reach-ping { transform-box: fill-box; transform-origin: center; animation: reach-ping 2.6s ease-out infinite; }
+@keyframes reach-draw { to { stroke-dashoffset: 0; } }
+@keyframes reach-ping { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
 .reveal { opacity: 0; transition: opacity .6s ease; }
 .reveal.in { opacity: 1; }
 .msg-pop { animation: pop .35s ease both; }

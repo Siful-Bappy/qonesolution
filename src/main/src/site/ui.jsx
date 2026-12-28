@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Icon } from '../lib/icons.jsx';
 import { useContent, visible } from '../lib/content.jsx';
 import { api } from '../lib/api.js';
-import { BrowserFrame, Screen } from './mocks.jsx';
+import { BrowserFrame, ProjectScreen } from './mocks.jsx';
 
 export const Container = ({ className = '', children }) => (
   <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>
@@ -142,7 +142,7 @@ export function ProjectCard({ project, index = 0 }) {
       {cs && <span className="mt-3 inline-flex w-fit items-center gap-1 text-xs font-semibold text-primary"><Icon name="file" className="size-3.5" />Read the case study</span>}
       <div className="relative mt-6 -mb-6 flex-1">
         <div className="relative aspect-[16/10] overflow-hidden rounded-t-xl border-4 border-b-0 border-night bg-night shadow-xl transition duration-500 group-hover:-translate-y-1.5">
-          <Screen image={project.image} mock={project.mock} alt={project.title} />
+          <ProjectScreen project={project} />
         </div>
       </div>
     </Link>
@@ -157,7 +157,7 @@ export function ProjectTile({ project }) {
   return (
     <div className="flex h-full flex-col rounded-[24px] bg-card p-3 ring-1 ring-line transition hover:shadow-soft">
       <BrowserFrame url={project.domain || `${project.id}.app`} className="!shadow-none">
-        <div className="aspect-[16/10]"><Screen image={project.image} mock={project.mock} alt={project.title} /></div>
+        <div className="aspect-[16/10]"><ProjectScreen project={project} /></div>
       </BrowserFrame>
       <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
         <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider"><span className="text-primary">{project.category}</span>{project.country && <span className="flex min-w-0 items-center gap-1 truncate normal-case tracking-normal text-muted"><Icon name="globe" className="size-3.5 shrink-0" /><span className="truncate">{project.country.split(/\s[·→]\s/)[0]}</span></span>}</div>

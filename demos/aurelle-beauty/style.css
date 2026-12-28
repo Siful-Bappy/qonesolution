@@ -72,3 +72,6 @@ h2{font-size:clamp(2.1rem,4vw,3.2rem);margin:0;line-height:1.05}.head p{color:va
 .quiz .bar{height:4px;background:var(--line);border-radius:4px;margin-bottom:1rem}.quiz .bar i{display:block;height:100%;background:var(--rose);border-radius:4px;transition:width .3s}
 @media (max-width:980px){.links{display:none}.nav{grid-template-columns:auto 1fr}.logo{font-size:1.7rem}.hero,.ingredients{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.routine,.quotes,.concern-result{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.card .add{opacity:1;transform:none}}
 @media (max-width:520px){.pill-btn{display:none}.quiz .opts{grid-template-columns:1fr}}
+/* real photos */
+.card .img .q1-ph{transition:transform .6s}.card:hover .img .q1-ph{transform:scale(1.04)}
+.big .q1-ph,.small .q1-ph,.ing-art .q1-ph{aspect-ratio:auto}
